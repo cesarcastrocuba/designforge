@@ -24,7 +24,7 @@ from collections.abc import Callable, Sequence
 from html import escape
 from pathlib import Path
 
-from . import design
+from . import design, sitechrome
 from .assets import asset_text
 from .themes import list_themes, load_theme, use_theme
 
@@ -158,7 +158,10 @@ SHOWCASE: dict[str, tuple[str, str, Sequence[str]]] = {
 def site_css() -> str:
     """The active theme's variables and fonts, then the documentation layout."""
 
-    return design.portal_theme_css() + "\n" + asset_text("site/docsite.css")
+    css = asset_text("site/docsite.css")
+    for name, value in design.BOOK_METRICS.items():
+        css = css.replace("{{" + name + "}}", value)
+    return design.portal_theme_css() + "\n" + css
 
 
 def export_site_theme(out: Path, theme: str | Path | None = None) -> list[Path]:
@@ -173,7 +176,15 @@ def export_site_theme(out: Path, theme: str | Path | None = None) -> list[Path]:
         files["favicon.svg"] = design.favicon_svg().encode("utf-8")
         credit = f"Look: DesignForge, theme {loaded.id}"
         files["theme.json"] = (
-            json.dumps({"id": loaded.id, "credit": credit}, indent=2) + "\n"
+            json.dumps(
+                {
+                    "id": loaded.id,
+                    "credit": credit,
+                    "icons": {name: sitechrome.nav_icon(name) for name in sitechrome.NAV_ICONS},
+                },
+                indent=2,
+            )
+            + "\n"
         ).encode("utf-8")
         for relative, data in sorted(files.items()):
             target = out / relative

@@ -653,6 +653,42 @@ def icon(name: str) -> str:
             + ICONS[name] + '</svg>')
 
 
+NAV_ICONS = (
+    "github",
+    "book",
+    "palette",
+    "collection",
+    "house",
+    "download",
+    "journal-text",
+    "file-earmark-text",
+    "shield-check",
+    "list-check",
+    "clock-history",
+    "people",
+    "diagram-3",
+    "gear",
+    "signpost-split",
+    "box-seam",
+    "chevron-down",
+)
+"""The Bootstrap Icons (1.13.1, MIT) that Quarto's navbar shows as a font, as inline SVG files, so
+a site without Quarto (CoreForge's docs-site generator) draws the same glyphs."""
+
+
+def nav_icon(name: str) -> str:
+    """One navbar icon as inline SVG, 16 px, in ``currentColor`` and hidden from assistive tech."""
+
+    if name not in NAV_ICONS:
+        raise KeyError(f"unknown navbar icon {name!r}; one of {', '.join(NAV_ICONS)}")
+    from .assets import asset_text
+
+    svg = asset_text(f"icons/bootstrap/{name}.svg").strip()
+    return re.sub(r"<svg\b", '<svg aria-hidden="true" focusable="false"', svg, count=1).replace(
+        "\n", ""
+    )
+
+
 # --- Table scroll wrappers ------------------------------------------------------------------
 
 _TABLE_CAPTION = re.compile(

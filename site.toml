@@ -4,53 +4,67 @@ title = "DesignForge"
 description = "The shared look of the forges: selectable themes, design tokens, fonts, stylesheets and look templates for HandbookForge, DocForge and MediaForge."
 url = "https://cesarcastrocuba.github.io/designforge/"
 repository = "https://github.com/cesarcastrocuba/designforge"
-footer = "DesignForge · MIT License · fonts SIL OFL 1.1"
+lead = "DesignForge · the shared look of the forges"
+footer = "Code: MIT License · fonts: SIL OFL 1.1"
 
 [[pages]]
 source = "README.md"
 title = "Overview"
+icon = "house"
 
 [[pages]]
 source = "docs/using.md"
 title = "Using it"
+icon = "signpost-split"
 
 [[pages]]
 source = "docs/site/themes.md"
 title = "Themes"
+menu = "Look"
+icon = "palette"
 output = "themes.html"
 
 [[pages]]
 source = "docs/site/colors.md"
 title = "Colours"
+menu = "Look"
 output = "colors.html"
 
 [[pages]]
 source = "docs/site/contrast.md"
 title = "Contrast"
+menu = "Look"
 output = "contrast.html"
 
 [[pages]]
 source = "docs/site/typography.md"
 title = "Typography"
+menu = "Look"
 output = "typography.html"
 
 [[pages]]
 source = "docs/site/components.md"
 title = "Components"
+menu = "Look"
 output = "components.html"
 
 [[pages]]
 source = "docs/decisions.md"
 title = "Decisions"
+menu = "Project"
+icon = "journal-text"
 
 [[pages]]
 source = "STATUS.md"
 title = "Status"
+menu = "Project"
 
 [[pages]]
 source = "CHANGELOG.md"
 title = "Changelog"
+menu = "Project"
 
 [[pages]]
 source = "NOTICE.md"
 title = "Licences"
+menu = "Project"

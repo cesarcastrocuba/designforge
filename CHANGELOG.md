@@ -5,6 +5,26 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-11
+
+One header and one footer for every forge site (`DF-DEC-003`).
+
+### Added
+
+- The navbar icons of the Handbook sites (Bootstrap Icons 1.13.1, MIT, 17 icons unmodified) as
+  inline SVG: `designforge.sitechrome.NAV_ICONS` and `nav_icon()`, exported in the site theme's
+  `theme.json` under `icons` for CoreForge's docs-site generator.
+
+### Changed
+
+- **Every published look:** the footer of every Quarto site (books, the library portal, the
+  HandbookForge site) is now the common footer: a full-width band in the navbar's surface tone with
+  a top rule, text centred on the navbar width at `.875rem`, and a bold `.footer-lead` line. It was
+  centred text on the page canvas.
+- The docs-site layout (`site/docsite.css`) draws the Quarto navbar of the Handbook sites (same
+  height, width, brand and link sizes, icons, right-aligned links, dropdown menus) and the same
+  common footer. `site_css()` now fills the layout's metric placeholders from `BOOK_METRICS`.
+
 ## [0.3.0] - 2026-12-11
 
 The Handbook site chrome (`DF-DEC-002`) and the contrast maths from CoreForge `0.7.0`.

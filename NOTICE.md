@@ -22,6 +22,7 @@ They are not covered by this repository's MIT license.
 | --- | --- | --- |
 | Inter Regular, SemiBold, Bold, Italic and Bold Italic | 4.1, <https://github.com/rsms/inter/releases/tag/v4.1> | SIL Open Font License 1.1, `assets/fonts/inter/OFL.txt` |
 | JetBrains Mono Regular, Bold and Italic | 2.304, <https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304> | SIL Open Font License 1.1, `assets/fonts/jetbrains-mono/OFL.txt` |
+| Bootstrap Icons (`assets/icons/bootstrap/*.svg`: 17 icons, unmodified) | 1.13.1, <https://github.com/twbs/icons/releases/tag/v1.13.1>, the version Quarto 1.11 ships as a font | MIT, © 2019-2024 The Bootstrap Authors, `assets/icons/bootstrap/LICENSE.txt` |
 | `assets/typst/typst-show.typ` | Portions adapted from the Quarto `typst-show` partial, © 2020-2024 Posit Software, PBC | MIT, notice kept in the file header |
 
 Inter is © 2016 The Inter Project Authors; JetBrains Mono is © The JetBrains Mono Project Authors.

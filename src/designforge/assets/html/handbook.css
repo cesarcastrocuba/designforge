@@ -571,6 +571,25 @@ body.search-palette-open { overflow: hidden; }
   grid-template-rows: [content-top] minmax(max-content, 1fr) [content-bottom] max-content [page-bottom];
 }
 .nav-footer > :is(.nav-footer-left, .nav-footer-right):not(:has(*)) { display: none; }
+/* The forges' common footer (DF-DEC-003): a full-width band in the navbar's surface tone, its text
+   on the navbar's width; the docs-site layout (site/docsite.css) draws the same footer. */
+footer.footer {
+  background: var(--surface);
+  color: var(--muted);
+  border-top: {{rule}} solid var(--border);
+}
+footer.footer .nav-footer {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  max-width: {{navbar-max}};
+  margin: 0 auto;
+  padding: {{gap-lg}};
+  font-size: .875rem;
+}
+footer.footer .nav-footer a { color: var(--accent); }
+footer.footer .nav-footer-center { font-size: inherit; line-height: 1.55; }
+footer.footer .footer-lead { color: var(--text); font-weight: 600; }
 @media (max-width: {{bp-phone}}) {
   .nav-footer .nav-footer-center { margin-block-start: 0; min-height: 0; }
 }

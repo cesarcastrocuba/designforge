@@ -42,8 +42,20 @@ coreforge-docsite site.toml --theme-dir _theme --out _site
 ```
 
 The site theme holds `site.css` (the theme's variables and fonts plus the documentation layout),
-the web fonts with their licences, `favicon.svg` and `theme.json`. This site is built that way;
-its showcase pages come from `python -m designforge.sitetheme showcase docs/site`.
+the web fonts with their licences, `favicon.svg` and `theme.json`, which carries the navbar icons
+as inline SVG. This site is built that way; its showcase pages come from
+`python -m designforge.sitetheme showcase docs/site`.
+
+Every forge site has the same header and footer (`DF-DEC-003`), whether Quarto or CoreForge's
+generator builds it:
+
+- **Header**: the Quarto navbar of the Handbook sites. Brand on the left; links on the right, each
+  with a Bootstrap icon, at the same height, size and spacing. In `site.toml`, a page names its
+  icon with `icon` (one of `designforge.sitechrome.NAV_ICONS`) and pages that share a `menu` go in
+  one dropdown. The repository link is last, with the GitHub icon.
+- **Footer**: a full-width band in the navbar's surface tone with a rule on top, its text centred
+  on the navbar's width. A bold lead line (`lead` in `site.toml`, `.footer-lead` in a Quarto
+  footer) names the site; the second line holds the licence, the source link and `llms.txt`.
 
 > [!TIP]
 > In Markdown, a GitHub alert such as `> [!NOTE]` becomes a callout of the theme, on GitHub and
