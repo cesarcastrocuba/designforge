@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
 ### Added
 
 - Site themes for CoreForge's docs-site generator (`coreforge[site]`):
