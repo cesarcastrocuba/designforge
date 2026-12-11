@@ -34,6 +34,13 @@ A forge installs DesignForge from Git at a released commit, like CoreForge:
 designforge @ git+https://github.com/cesarcastrocuba/designforge@<40-hex commit> # vX.Y.Z
 ```
 
+Documentation sites of the forges take their look from DesignForge: `python -m designforge.sitetheme
+export _theme` writes a site theme folder that CoreForge's docs-site generator applies
+(`coreforge-docsite site.toml --theme-dir _theme --out _site`). See
+[`docs/using.md`](docs/using.md) and the published site,
+<https://cesarcastrocuba.github.io/designforge/>, which shows every theme's colours, contrast pairs,
+typography and components.
+
 ## Adding a theme
 
 Create `src/designforge/themes/<id>/` with `theme.json` (`id`, `title`, `description`) and a
