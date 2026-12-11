@@ -5,6 +5,12 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `sitechrome.PLATFORM_LINK`: the Forge Platform home, which every site links from its header
+  (Forge Platform `PLAT-DEC-006`, Owner choice 2026-12-11). A navbar or drawer link whose text names
+  the platform gets the `bi-signpost-split` icon. HandbookForge and DocForge read the link from here.
+
 ### Changed
 
 - `DF-DEC-004`: DesignForge depends on `coreforge>=0.12.1` without a commit; the forge that installs

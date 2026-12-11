@@ -115,7 +115,10 @@ def phone_nav(previous: tuple[str, str] | None, following: tuple[str, str] | Non
     return "".join(parts)
 
 
-SITE_LINK_ICONS = (("github", "bi-github"), ("hub", "bi-house"), ("source", "bi-github"), ("download", "bi-download"),
+PLATFORM_LINK = ("Forge Platform", "https://cesarcastrocuba.github.io/forge-platform/")
+"""The platform home, linked from the header of every site (Forge Platform ``PLAT-DEC-006``)."""
+
+SITE_LINK_ICONS = (("platform", "bi-signpost-split"), ("github", "bi-github"), ("hub", "bi-house"), ("source", "bi-github"), ("download", "bi-download"),
                    ("guide", "bi-book"), ("design", "bi-palette"), ("library", "bi-collection"))
 
 
