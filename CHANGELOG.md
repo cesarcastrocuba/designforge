@@ -5,6 +5,11 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Shared stack: CoreForge 0.13.0 and DesignForge 0.5.0 (no CoreForge commit of its own,
+  DesignForge `DF-DEC-004`) where used; the generated stack block in `CONTRIBUTING.md` follows.
+
 ## [0.5.0] - 2026-12-11
 
 ### Added
