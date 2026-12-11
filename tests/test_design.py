@@ -168,7 +168,7 @@ class DesignTokenTests(unittest.TestCase):
         self.assertAlmostEqual(design.contrast_ratio("#000000", "#FFFFFF"), 21.0, places=6)
         self.assertAlmostEqual(design.contrast_ratio("#FFFFFF", "#FFFFFF"), 1.0, places=6)
         with self.assertRaises(ValueError):
-            design.relative_luminance("#FFF")
+            design.relative_luminance("#GGGGGG")
 
     def test_pyproject_ships_design_tokens(self) -> None:
         pyproject = tomllib.loads(
