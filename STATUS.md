@@ -10,7 +10,7 @@
 
 ## Next actions
 
-1. Pin `requirements-site.txt` to the CoreForge `0.7.0` release, merge the documentation site and
+1. Merge the documentation site (CoreForge `0.7.0`) and
    release `0.2.0` with `designforge.sitetheme` (Owner approval), so CoreForge's own site can use it.
 2. HandbookForge depends on DesignForge and removes its copies (`design.py`, tokens, fonts, styles,
    scripts, DOCX and Typst references), with byte-identical output.
