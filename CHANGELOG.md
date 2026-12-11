@@ -5,6 +5,12 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- `design.contrast_ratio` and `design.relative_luminance` come from CoreForge `0.7.0`
+  (`coreforge.contrast`) instead of a local copy; DesignForge now depends on CoreForge. `#RGB`
+  colours are accepted too.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

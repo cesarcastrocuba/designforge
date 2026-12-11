@@ -15,6 +15,8 @@ import json
 from pathlib import Path
 from typing import Any, Iterable
 
+from coreforge.contrast import contrast_ratio
+from coreforge.contrast import relative_luminance as relative_luminance  # re-exported
 from jsonschema import Draft202012Validator
 
 from .assets import asset_dir, asset_text
@@ -79,32 +81,6 @@ def validate_tokens(
     if motion["reveal_ms"] + motion["stagger_ms"] * motion["stagger_limit"] > 300:
         issues.append(Issue("$.motion", "card stagger exceeds the 300 ms budget"))
     return sorted(issues)
-
-
-def relative_luminance(value: str) -> float:
-    """Return the WCAG relative luminance of a ``#RRGGBB`` colour."""
-
-    digits = value.strip().lstrip("#")
-    if len(digits) != 6:
-        raise ValueError(f"expected a #RRGGBB colour, got {value!r}")
-    try:
-        channels = [int(digits[index:index + 2], 16) / 255 for index in (0, 2, 4)]
-    except ValueError as exc:
-        raise ValueError(f"expected a #RRGGBB colour, got {value!r}") from exc
-    linear = [
-        channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4
-        for channel in channels
-    ]
-    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
-
-
-def contrast_ratio(foreground: str, background: str) -> float:
-    """Return the WCAG contrast ratio between two ``#RRGGBB`` colours."""
-
-    lighter, darker = sorted(
-        (relative_luminance(foreground), relative_luminance(background)), reverse=True
-    )
-    return (lighter + 0.05) / (darker + 0.05)
 
 
 def _pointer(parts: Iterable[Any]) -> str:

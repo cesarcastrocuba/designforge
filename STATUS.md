@@ -15,6 +15,6 @@
    scripts, DOCX and Typst references), with byte-identical output.
 3. DocForge takes its web look and fonts from DesignForge instead of HandbookForge, removes its
    copied fonts and moves its diagram palette into the theme tokens.
-4. Token contrast and validation findings move to CoreForge's `contrast` and `Problem` once
-   CoreForge `0.7.0` is released.
+4. Token validation findings move to CoreForge's `Problem` (the contrast maths already comes from
+   CoreForge `0.7.0`).
 5. Later: more look templates (covers, PPTX references) and a second theme when a product needs it.
