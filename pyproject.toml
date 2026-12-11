@@ -11,8 +11,9 @@ requires-python = ">=3.14"
 license = { text = "MIT for code; bundled fonts and adapted styles keep the licenses in NOTICE.md" }
 dependencies = [
   "jsonschema>=4.10,<5",
-  # WCAG contrast from CoreForge (CF-DEC-005), tag v0.8.0.
-  "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@abc4600ef57a4b1514db5261de22c5851882282d", # v0.12.1
+  # WCAG contrast from CoreForge (CF-DEC-005). No commit here (DF-DEC-004): the forge that installs
+  # DesignForge pins CoreForge itself; this repository's CI pins it in requirements-coreforge.txt.
+  "coreforge>=0.12.1",
 ]
 
 [project.optional-dependencies]

@@ -5,11 +5,18 @@ forge installs it, picks a theme, publishes a documentation site with it and add
 
 ## Install
 
-A forge pins a released commit, like every other dependency of the project:
+A forge pins a released commit, like every other dependency of the project, and pins CoreForge
+next to it:
 
 ```text
 designforge @ git+https://github.com/cesarcastrocuba/designforge@<40-hex commit> # vX.Y.Z
+coreforge @ git+https://github.com/cesarcastrocuba/coreforge@<40-hex commit> # vX.Y.Z
 ```
+
+DesignForge's own requirement is `coreforge>=0.12.1`, with no commit (`DF-DEC-004`): pip and uv
+take the forge's pinned CoreForge for it, so a CoreForge release no longer needs a DesignForge
+release. Installed on its own, without a CoreForge requirement next to it, DesignForge cannot find
+CoreForge (it is not on PyPI).
 
 ## Pick a theme
 

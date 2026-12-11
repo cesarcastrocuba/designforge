@@ -5,6 +5,12 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- `DF-DEC-004`: DesignForge depends on `coreforge>=0.12.1` without a commit; the forge that installs
+  it pins CoreForge next to it, so a CoreForge release no longer forces a DesignForge release.
+  This repository's CI pins CoreForge in `requirements-coreforge.txt`.
+
 ## [0.4.3] - 2026-12-11
 
 ### Changed
