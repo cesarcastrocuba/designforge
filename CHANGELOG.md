@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-11
+
 One header and one footer for every forge site (`DF-DEC-003`).
 
 ### Added

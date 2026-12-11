@@ -8,4 +8,4 @@
 Decisions: ``CF-DEC-005`` in CoreForge (the theme lives here, not in CoreForge) and ``DF-DEC-001``.
 """
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
