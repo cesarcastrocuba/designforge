@@ -5,6 +5,12 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- CoreForge `0.8.0` (`0ea7652`) for the contrast maths and the documentation site, whose generator
+  draws the common header and footer. **Removed** the two `site/docsite.css` rules that kept
+  CoreForge `0.7.0` pages readable.
+
 ## [0.4.0] - 2026-12-11
 
 One header and one footer for every forge site (`DF-DEC-003`).
