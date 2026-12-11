@@ -249,3 +249,19 @@ class DesignTokenTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_book_and_portal_styles_use_central_values() -> None:
+    """Book and portal CSS take every colour and size from the tokens or the metrics.
+
+    HandbookForge checks the same rule on the files it installs; the docs-site layout (site/) is
+    not a book style.
+    """
+
+    assets = ROOT / "src" / "designforge" / "assets"
+    hex_colour = re.compile(r"#[0-9A-Fa-f]{6}")
+    dimension = re.compile(r"(?<![\w-])-?(?:\d*\.)?\d+(?:px|rem|em|ch|vw|ms|s)\b")
+    for path in [*(assets / "html").glob("*.css"), *(assets / "portal").glob("*.css")]:
+        source = path.read_text(encoding="utf-8")
+        assert hex_colour.findall(source) == [], path.name
+        assert dimension.findall(source) == [], path.name

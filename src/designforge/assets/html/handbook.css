@@ -585,7 +585,7 @@ footer.footer .nav-footer {
   max-width: {{navbar-max}};
   margin: 0 auto;
   padding: {{gap-lg}};
-  font-size: .875rem;
+  font-size: {{text-caption}};
 }
 footer.footer .nav-footer a { color: var(--accent); }
 footer.footer .nav-footer-center { font-size: inherit; line-height: 1.55; }

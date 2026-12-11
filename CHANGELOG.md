@@ -5,11 +5,21 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-11
+
+### Fixed
+
+- The common footer's text size comes from the metrics (`{{text-caption}}`, `.9rem`) instead of
+  a literal `.875rem` in `handbook.css`, which HandbookForge's design conformance check rejects.
+  The docs-site footer uses the same value. A new test checks that book and portal CSS have no
+  literal colours or sizes.
+
 ### Changed
 
-- CoreForge `0.8.0` (`0ea7652`) for the contrast maths and the documentation site, whose generator
-  draws the common header and footer. **Removed** the two `site/docsite.css` rules that kept
-  CoreForge `0.7.0` pages readable.
+- **Callers move to CoreForge `0.8.0`:** DesignForge now requires CoreForge `0.8.0` (`0ea7652`)
+  for the contrast maths, and its documentation site uses the same version, whose generator draws
+  the common header and footer. **Removed** the two `site/docsite.css` rules that kept CoreForge
+  `0.7.0` pages readable.
 
 ## [0.4.0] - 2026-12-11
 
