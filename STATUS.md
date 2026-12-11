@@ -12,8 +12,6 @@
 
 ## Next actions
 
-0. After CoreForge `0.8.0`: repin `requirements-site.txt` and delete the CoreForge `0.7.0` markup
-   rules in `site/docsite.css`.
 1. HandbookForge imports
    `designforge.sitechrome` and deletes `site_chrome.py`, its icons, table wrappers and portal
    `metadata.html`; DocForge does the same and stops installing HandbookForge.
