@@ -18,6 +18,9 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header { background: var(--surface); border-bottom: {{rule}} solid var(--border); position: sticky; top: 0; z-index: 5; }
 .site-bar { display: flex; align-items: center; gap: {{gap-lg}}; min-height: {{navbar-height}}; flex-wrap: wrap;
   padding-inline: calc({{gap-lg}} + 15px); } /* Quarto's navbar adds 15px around its container */
+/* CoreForge 0.7.0 markup (no .site-bar, flat links): kept until the sites run CoreForge 0.8.0. */
+.site-header > .site-wrap:not(.site-bar) { display: flex; align-items: center; gap: {{gap-lg}}; min-height: {{navbar-height}}; flex-wrap: wrap; }
+.site-nav:not(:has(ul)) { display: flex; flex-wrap: wrap; gap: {{gap-2xs}}; }
 .site-brand { font-family: var(--font-display); font-weight: 700; font-size: {{text-brand}}; letter-spacing: {{tracking-brand}};
   color: var(--heading); text-decoration: none; }
 .site-brand:hover { color: var(--accent); }
