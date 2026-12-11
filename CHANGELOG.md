@@ -5,6 +5,11 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- The documentation site links the Forge Platform home from its header (`[[links]]` in
+  `site.toml`, Forge Platform `PLAT-DEC-006`); it shows once the site builds with CoreForge 0.13.0.
+
 ### Changed
 
 - Shared stack: CoreForge 0.13.0 and DesignForge 0.5.0 (no CoreForge commit of its own,
