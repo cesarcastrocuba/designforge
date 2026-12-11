@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "designforge"
-version = "0.4.2"
+version = "0.4.3"
 description = "The shared look of the forges' sites and documents, in selectable themes"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -12,7 +12,7 @@ license = { text = "MIT for code; bundled fonts and adapted styles keep the lice
 dependencies = [
   "jsonschema>=4.10,<5",
   # WCAG contrast from CoreForge (CF-DEC-005), tag v0.8.0.
-  "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@9d1afd8582c81cbf6ea470cf54d2438dc735b16b", # v0.12.0
+  "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@abc4600ef57a4b1514db5261de22c5851882282d", # v0.12.1
 ]
 
 [project.optional-dependencies]

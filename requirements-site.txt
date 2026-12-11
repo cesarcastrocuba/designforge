@@ -1,3 +1,3 @@
 # Builds the documentation site (.github/workflows/pages.yml): CoreForge's docs-site generator.
 # Pinned to a released CoreForge commit.
-coreforge[site] @ git+https://github.com/cesarcastrocuba/coreforge@9d1afd8582c81cbf6ea470cf54d2438dc735b16b # v0.12.0
+coreforge[site] @ git+https://github.com/cesarcastrocuba/coreforge@abc4600ef57a4b1514db5261de22c5851882282d # v0.12.1
