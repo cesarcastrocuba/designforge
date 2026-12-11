@@ -5,6 +5,10 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
+The Handbook site chrome (`DF-DEC-002`) and the contrast maths from CoreForge `0.7.0`.
+
 ### Added
 
 - `designforge.sitechrome` (`DF-DEC-002`): the Handbook site chrome, moved from HandbookForge with
