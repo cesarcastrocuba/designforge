@@ -28,10 +28,12 @@ with use_theme("handbook"):                # or a folder with theme.json + token
     docx = design.docx_values()
 ```
 
-A forge installs DesignForge from Git at a released commit, like CoreForge:
+A forge installs DesignForge from Git at a released commit, next to its own pinned CoreForge
+(DesignForge asks for `coreforge>=0.12.1` without a commit, `DF-DEC-004`):
 
 ```text
 designforge @ git+https://github.com/cesarcastrocuba/designforge@<40-hex commit> # vX.Y.Z
+coreforge @ git+https://github.com/cesarcastrocuba/coreforge@<40-hex commit> # vX.Y.Z
 ```
 
 Documentation sites of the forges take their look from DesignForge: `python -m designforge.sitetheme

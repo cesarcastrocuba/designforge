@@ -11,6 +11,12 @@ use semantic versioning.
   (Forge Platform `PLAT-DEC-006`, Owner choice 2026-12-11). A navbar or drawer link whose text names
   the platform gets the `bi-signpost-split` icon. HandbookForge and DocForge read the link from here.
 
+### Changed
+
+- `DF-DEC-004`: DesignForge depends on `coreforge>=0.12.1` without a commit; the forge that installs
+  it pins CoreForge next to it, so a CoreForge release no longer forces a DesignForge release.
+  This repository's CI pins CoreForge in `requirements-coreforge.txt`.
+
 ## [0.4.3] - 2026-12-11
 
 ### Changed

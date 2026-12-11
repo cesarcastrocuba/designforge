@@ -23,7 +23,7 @@ jobs:
     uses: cesarcastrocuba/coreforge/.github/workflows/reusable-code.yml@abc4600ef57a4b1514db5261de22c5851882282d # v0.12.1
     with:
       enforce: true
-      install: python -m pip install -e .
+      install: python -m pip install -e . -r requirements-coreforge.txt
       # Installs on the stack's minimum Python (3.14) and runs this; see CoreForge sdlc/README.md.
       minimum-python-command: python -m compileall -q src && python -c "import designforge"
       ruff-select: E4,E7,E9,F,B,I
