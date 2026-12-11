@@ -28,7 +28,7 @@ jobs:
   release:
     permissions:
       contents: write # create the tag and its release
-    uses: cesarcastrocuba/coreforge/.github/workflows/reusable-release.yml@a8d5c9485108c8bdeadc16af3aa26fd62b7f601f # v0.11.0
+    uses: cesarcastrocuba/coreforge/.github/workflows/reusable-release.yml@9d1afd8582c81cbf6ea470cf54d2438dc735b16b # v0.12.0
     with:
       version: ${{ inputs.version }}
       sha: ${{ inputs.sha }}

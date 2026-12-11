@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "designforge"
-version = "0.4.1"
+version = "0.4.2"
 description = "The shared look of the forges' sites and documents, in selectable themes"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 license = { text = "MIT for code; bundled fonts and adapted styles keep the licenses in NOTICE.md" }
 dependencies = [
   "jsonschema>=4.10,<5",
   # WCAG contrast from CoreForge (CF-DEC-005), tag v0.8.0.
-  "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@0ea76526b67eb123cc4478b9249100c157ebcb29",
+  "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@9d1afd8582c81cbf6ea470cf54d2438dc735b16b", # v0.12.0
 ]
 
 [project.optional-dependencies]
@@ -52,14 +52,14 @@ designforge = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "B", "I"]
 
 [tool.mypy]
 files = ["src/designforge/themes.py", "src/designforge/assets.py", "src/designforge/validation.py"]
-python_version = "3.11"
+python_version = "3.14"
 strict = true
 ignore_missing_imports = true
 

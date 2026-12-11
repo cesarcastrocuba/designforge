@@ -5,6 +5,16 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-11
+
+### Changed
+
+- Python 3.14 (CoreForge `CF-DEC-009`): `requires-python = ">=3.14"`, CI, Ruff and mypy on 3.14.
+- Depends on CoreForge 0.12.0 (was 0.8.0); the workflows pin CoreForge 0.12.0, whose hygiene
+  check holds the repository to the shared stack (`CF-DEC-008`). `CONTRIBUTING.md` carries the
+  generated stack block (`coreforge stack-docs --write`).
+- Dependabot leaves forge pins (`cesarcastrocuba/*`) to the alignment pull requests.
+
 ## [0.4.1] - 2026-12-11
 
 ### Fixed
