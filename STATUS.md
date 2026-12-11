@@ -4,12 +4,12 @@
 | --- | --- |
 | Repository | Public, created by the Owner on 2026-12-11 (`CF-DEC-005` in CoreForge) |
 | Themes | `handbook` (default), imported from HandbookForge with history; selectable themes per `DF-DEC-001` |
-| Release | None yet; `0.1.0` follows the import |
+| Release | `0.1.0` prepared; tagged by the `release` workflow once the Owner approves |
 | Callers | None yet. HandbookForge and DocForge still use their own copies |
 
 ## Next actions
 
-1. Release `0.1.0`.
+1. Tag `0.1.0` with the `release` workflow (Owner approval).
 2. HandbookForge depends on DesignForge and removes its copies (`design.py`, tokens, fonts, styles,
    scripts, DOCX and Typst references), with byte-identical output.
 3. DocForge takes its web look and fonts from DesignForge instead of HandbookForge, removes its
