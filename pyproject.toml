@@ -11,8 +11,8 @@ requires-python = ">=3.11"
 license = { text = "MIT for code; bundled fonts and adapted styles keep the licenses in NOTICE.md" }
 dependencies = [
   "jsonschema>=4.10,<5",
-  # WCAG contrast from CoreForge (CF-DEC-005), tag v0.7.0.
-  "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@c898c25f87892e173887d4ed7a19f19de2e39892",
+  # WCAG contrast from CoreForge (CF-DEC-005), tag v0.8.0.
+  "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@0ea76526b67eb123cc4478b9249100c157ebcb29",
 ]
 
 [project.optional-dependencies]
