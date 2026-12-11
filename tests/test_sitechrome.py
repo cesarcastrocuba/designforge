@@ -116,6 +116,13 @@ class SharedMarkupTests(unittest.TestCase):
         self.assertIn('<i class="bi bi-github" aria-hidden="true"></i><span>Handbook Hub on GitHub</span>', links)
         self.assertEqual(site_chrome.site_links([("Elsewhere", "x.html")]).count("<i "), 0)
 
+    def test_the_platform_link_gets_its_signpost(self):
+        title, url = site_chrome.PLATFORM_LINK
+        self.assertEqual(url, "https://cesarcastrocuba.github.io/forge-platform/")
+        links = site_chrome.site_links([site_chrome.PLATFORM_LINK])
+        self.assertIn(f'<a href="{url}"><i class="bi bi-signpost-split" aria-hidden="true"></i>'
+                      f'<span>{title}</span></a>', links)
+
 
 class BookChromeTests(unittest.TestCase):
     def setUp(self):
