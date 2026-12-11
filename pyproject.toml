@@ -39,6 +39,7 @@ designforge = [
   "assets/html/*.js",
   "assets/html/*.svg",
   "assets/portal/*.css",
+  "assets/site/*.css",
   "assets/fonts/*/*.ttf",
   "assets/fonts/*/*.woff2",
   "assets/fonts/*/*.txt",

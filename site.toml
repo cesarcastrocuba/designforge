@@ -1,0 +1,56 @@
+# The DesignForge documentation site: built by CoreForge's docs-site generator with this
+# repository's own site theme (.github/workflows/pages.yml). docs/site/ is generated.
+title = "DesignForge"
+description = "The shared look of the forges: selectable themes, design tokens, fonts, stylesheets and look templates for HandbookForge, DocForge and MediaForge."
+url = "https://cesarcastrocuba.github.io/designforge/"
+repository = "https://github.com/cesarcastrocuba/designforge"
+footer = "DesignForge · MIT License · fonts SIL OFL 1.1"
+
+[[pages]]
+source = "README.md"
+title = "Overview"
+
+[[pages]]
+source = "docs/using.md"
+title = "Using it"
+
+[[pages]]
+source = "docs/site/themes.md"
+title = "Themes"
+output = "themes.html"
+
+[[pages]]
+source = "docs/site/colors.md"
+title = "Colours"
+output = "colors.html"
+
+[[pages]]
+source = "docs/site/contrast.md"
+title = "Contrast"
+output = "contrast.html"
+
+[[pages]]
+source = "docs/site/typography.md"
+title = "Typography"
+output = "typography.html"
+
+[[pages]]
+source = "docs/site/components.md"
+title = "Components"
+output = "components.html"
+
+[[pages]]
+source = "docs/decisions.md"
+title = "Decisions"
+
+[[pages]]
+source = "STATUS.md"
+title = "Status"
+
+[[pages]]
+source = "CHANGELOG.md"
+title = "Changelog"
+
+[[pages]]
+source = "NOTICE.md"
+title = "Licences"

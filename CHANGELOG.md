@@ -5,6 +5,16 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Site themes for CoreForge's docs-site generator (`coreforge[site]`):
+  `python -m designforge.sitetheme export DIR` writes `site.css` (theme variables, fonts and the
+  documentation layout for the generator's `site-*` and `callout` classes), the web fonts with
+  their licences, `favicon.svg` and `theme.json`; `showcase DIR` writes Markdown pages that show a
+  theme's colours, contrast pairs, typography, callouts and the list of themes.
+- The DesignForge documentation site (`site.toml`, `docs/using.md`, `pages` workflow), published at
+  <https://cesarcastrocuba.github.io/designforge/>.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
