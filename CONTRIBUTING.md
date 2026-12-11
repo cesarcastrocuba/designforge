@@ -35,5 +35,5 @@ or this table drift.
 | Python supported | 3.14 or later |
 | Python in CI | 3.14 |
 | Runner | ubuntu-24.04 |
-| CoreForge | v0.12.0 |
+| CoreForge | v0.12.1 |
 <!-- coreforge:stack:end -->

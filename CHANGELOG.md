@@ -5,6 +5,13 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-11
+
+### Changed
+
+- Depends on CoreForge 0.12.1 (was 0.12.0), so a product can pin CoreForge 0.12.1 next to
+  DesignForge: pip refuses two CoreForge commits in one environment.
+
 ## [0.4.2] - 2026-12-11
 
 ### Changed
