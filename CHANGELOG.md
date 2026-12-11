@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-11
+
 ### Added
 
 - `sitechrome.PLATFORM_LINK`: the Forge Platform home, which every site links from its header

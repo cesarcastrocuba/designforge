@@ -4,7 +4,7 @@
 | --- | --- |
 | Repository | Public, created by the Owner on 2026-12-11 (`CF-DEC-005` in CoreForge) |
 | Themes | `handbook` (default), imported from HandbookForge with history; selectable themes per `DF-DEC-001` |
-| Release | `0.4.1` (footer size from the metrics), after `0.4.0` (`96c5415`, common header and footer, `DF-DEC-003`), `0.3.0` (`0074b6a`, site chrome), `0.2.0` (`b219744`, site themes and the documentation site) and `0.1.0` (`540e8ef`) |
+| Release | `0.5.0` (CoreForge without a pinned commit, `DF-DEC-004`; Forge Platform header link), after `0.4.3` and `0.4.2` (Python 3.14, CoreForge 0.12), `0.4.1` (footer size from the metrics), `0.4.0` (`96c5415`, common header and footer, `DF-DEC-003`), `0.3.0` (`0074b6a`, site chrome), `0.2.0` (`b219744`, site themes and the documentation site) and `0.1.0` (`540e8ef`) |
 | Documentation site | `pages` workflow builds it with CoreForge's docs-site generator and the exported site theme; deploys from `main` to <https://cesarcastrocuba.github.io/designforge/> |
 | Site chrome | `designforge.sitechrome`, moved from HandbookForge with history (`DF-DEC-002`); HandbookForge and DocForge switch to it from `0.3.0` |
 | Common header and footer | `DF-DEC-003`: docs sites draw the Quarto navbar with icons; one footer band for Quarto and docs sites; from `0.4.0` |
