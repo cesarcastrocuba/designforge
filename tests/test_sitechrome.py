@@ -1,17 +1,12 @@
-"""The reading chrome written into the built HTML (change 0130)."""
+"""The reading chrome written into the built HTML (change 0130), moved from HandbookForge."""
 from __future__ import annotations
 
-from pathlib import Path
 import re
-import sys
 import tempfile
 import unittest
+from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-import support  # noqa: E402,F401
-
-from handbookforge import site_chrome  # noqa: E402
+from designforge import sitechrome as site_chrome
 
 BOOK_PAGE = """<!DOCTYPE html>
 <html><head><title>Two – Probe Book</title></head>
@@ -233,8 +228,6 @@ class PortalChromeTests(unittest.TestCase):
         self.assertNotIn('rel="expect"', html)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 TWO_SECTIONS = """<nav id="quarto-sidebar" class="sidebar collapse">
@@ -331,3 +324,52 @@ class OfflineTests(unittest.TestCase):
             site_chrome.apply_book_site(root)
             self.assertEqual((root / "search-index.js").read_text(encoding="utf-8"),
                              'window.handbookSearchIndex = [{"title": "A"}];\n')
+
+
+class SharedPiecesTests(unittest.TestCase):
+    """The icons, table wrappers and repository link the forges' sites share."""
+
+    def test_icon_is_an_inline_svg_in_current_colour(self):
+        svg = site_chrome.icon("star")
+        self.assertTrue(svg.startswith('<svg class="icon"'))
+        self.assertIn('stroke="currentColor"', svg)
+        self.assertIn('aria-hidden="true"', svg)
+        with self.assertRaises(KeyError):
+            site_chrome.icon("no-such-icon")
+
+    def test_a_bare_table_gets_a_labelled_wrapper_once(self):
+        html = "<p>x</p><table><tr><th>Option</th></tr></table>"
+        marked, count = site_chrome.mark_table_scrollers_html(html)
+        self.assertEqual(count, 1)
+        self.assertIn('class="handbook-table-scroller handbook-table-scroller--bare" aria-label="Option"', marked)
+        self.assertEqual(site_chrome.mark_table_scrollers_html(marked), (marked, 0))
+
+    def test_a_captioned_float_table_keeps_a_keyboard_stop(self):
+        html = ('<div id="tbl-a" aria-describedby="tbl-a-caption"><table><tr><td>1</td></tr></table>'
+                '<figcaption id="tbl-a-caption">Table 1: <em>Costs</em></figcaption></div>')
+        marked, count = site_chrome.mark_table_scrollers_html(html)
+        self.assertEqual(count, 1)
+        self.assertIn('tabindex="0" role="region" aria-label="Table 1: Costs"', marked)
+
+    def test_mark_table_scrollers_rewrites_only_pages_with_tables(self):
+        with tempfile.TemporaryDirectory() as temp:
+            site = Path(temp)
+            (site / "a.html").write_text("<table><tr><td>1</td></tr></table>", encoding="utf-8")
+            (site / "b.html").write_text("<p>no table</p>", encoding="utf-8")
+            self.assertEqual(site_chrome.mark_table_scrollers(site), 1)
+            self.assertEqual((site / "b.html").read_text(encoding="utf-8"), "<p>no table</p>")
+
+    def test_source_item_names_the_link_and_shows_a_given_count(self):
+        plain = site_chrome.source_item("https://github.com/o/r")
+        self.assertEqual(plain["href"], "https://github.com/o/r")
+        self.assertIn("[Source]{.source-link}[ on GitHub]{.visually-hidden}", plain["text"])
+        self.assertNotIn("star-count", plain["text"])
+        counted = site_chrome.source_item("https://github.com/o/r", 12000, "Code")
+        self.assertIn("[Code]{.source-link}", counted["text"])
+        self.assertIn("12000 stars", counted["text"])
+        self.assertIn("[★ 12k]", counted["text"])
+        self.assertEqual([site_chrome.compact(n) for n in (999, 1234, 1000, 12345)], ["999", "1.2k", "1k", "12k"])
+
+
+if __name__ == "__main__":
+    unittest.main()

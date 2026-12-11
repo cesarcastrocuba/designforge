@@ -5,6 +5,15 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `designforge.sitechrome` (`DF-DEC-002`): the Handbook site chrome, moved from HandbookForge with
+  its history (`site_chrome.py`, its tests and the portal `metadata.html`, now
+  `assets/portal/metadata.html`): build-time header, book sidebar, phone bars and offline search
+  runtime for Quarto sites, plus the shared stroke icons (`icon`), table scroll wrappers
+  (`mark_table_scrollers`, `mark_table_scrollers_html`) and the navbar repository link
+  (`source_item`, `compact`). HandbookForge and DocForge use it instead of their own code.
+
 ### Changed
 
 - `design.contrast_ratio` and `design.relative_luminance` come from CoreForge `0.7.0`

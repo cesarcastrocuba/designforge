@@ -14,7 +14,7 @@ Handbook library uses today.
 
 | Here (look) | In CoreForge (no look) | In each forge (content) |
 | --- | --- | --- |
-| Themes and their tokens, fonts and licences, base CSS, reading and portal layout CSS, shared scripts (theme switch, page transitions, table scrollers), favicon, DOCX reference, Typst style; later covers and PPTX references | `llms.txt`, sitemap, robots, head metadata, deployed-site check, WCAG contrast (`CF-DEC-005`) | HandbookForge: book template, profiles, portal pages, filters, editions. DocForge: document types, packs, case sites. MediaForge: video pipeline |
+| Themes and their tokens, fonts and licences, base CSS, reading and portal layout CSS, shared scripts (theme switch, page transitions, table scrollers), the Quarto site chrome (`designforge.sitechrome`: header, sidebar, phone bars, icons, table wrappers, repository link), favicon, DOCX reference, Typst style; later covers and PPTX references | `llms.txt`, sitemap, robots, head metadata, deployed-site check, WCAG contrast (`CF-DEC-005`) | HandbookForge: book template, profiles, portal pages, filters, editions. DocForge: document types, packs, case sites. MediaForge: video pipeline |
 
 ## Using it
 

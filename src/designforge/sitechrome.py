@@ -9,11 +9,17 @@ section spy.
 
 The transforms work on Quarto's own generated markup, whose shape is pinned with the Quarto
 version. Each one is idempotent and leaves a page it does not recognise unchanged.
+
+The chrome left HandbookForge for DesignForge (``DF-DEC-002``) so that every forge's Quarto site
+(the Handbook Hub, the books, DocForge's sites) draws the same header, sidebar and bars without
+installing HandbookForge. The same module carries the small pieces of markup those sites share:
+the stroke icons (:func:`icon`), the table scroll wrappers (:func:`mark_table_scrollers`) and the
+navbar repository link (:func:`source_item`).
 """
 from __future__ import annotations
 
-from html import escape, unescape
 import re
+from html import escape, unescape
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -386,7 +392,7 @@ def figure_alts(html: str) -> str:
         caption = re.search(r"<figcaption\b[^>]*>(.*?)</figcaption>", block, re.S)
         if caption and _FIGURE_IMG.search(block):
             text = _CAPTION_LABEL.sub("", plain_text(caption.group(1)))
-            block = _FIGURE_IMG.sub(lambda img: img.group(0)[:4] + f' alt="{_attr(text)}"' + img.group(0)[4:], block)
+            block = _FIGURE_IMG.sub(lambda img, text=text: img.group(0)[:4] + f' alt="{_attr(text)}"' + img.group(0)[4:], block)
         out.append(html[position:match.start()])
         out.append(block)
         position = end
@@ -616,3 +622,174 @@ def apply_portal_chrome(html: str, *, current: str | None, groups, order: Sequen
             following = (order[index + 1][0] + ".html", order[index + 1][1])
     html = _insert_top_bar(html, phone_bar(title, "index.html", "portal"))
     return _with_phone_nav(html, phone_nav(previous, following))
+
+
+# --- Stroke icons ---------------------------------------------------------------------------
+
+# Stroke icons drawn in currentColor, so they follow both themes and need no icon font: the web
+# font subsets do not carry symbols such as a check mark or a star.
+ICONS = {
+    'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    'hash': '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+    'layout': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/>',
+    'shield': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    'pin': '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
+    'design': '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+    'people': '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>',
+    'open': '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/>',
+    'editions': '<rect x="3" y="5" width="11" height="14" rx="1.5"/><path d="M17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5H17M7 9h3M7 13h3"/>',
+    'chapter': '<path d="M6 4h9a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M9 8h5M9 12h5M9 16h3"/>',
+    'spark': '<path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>',
+    'door': '<path d="M5 21V4a1 1 0 0 1 1-1h8v18"/><path d="M14 3l5 2v16l-5 1"/><circle cx="11" cy="12" r="1"/><path d="M3 21h17"/>',
+    'home': '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+    'pencil': '<path d="M4 20h4L20 8l-4-4L4 16z"/>',
+    'chevron': '<path d="M9 6l6 6-6 6"/>',
+    'download': '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',
+    'star': '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+}
+def icon(name: str) -> str:
+    return ('<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+            + ICONS[name] + '</svg>')
+
+
+# --- Table scroll wrappers ------------------------------------------------------------------
+
+_TABLE_CAPTION = re.compile(
+    r'<figcaption\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</figcaption>', re.S | re.I)
+_TABLE_WRAPPER = re.compile(
+    r'<div (?P<attrs>[^>]*\baria-describedby="(?P<id>[^"]+)"[^>]*)>'
+    r'(?P<lead>\s*)<table\b', re.I)
+_TABLE_TOKEN = re.compile(r'<table\b|</table\s*>', re.I)
+_TABLE_CAPTION_TAG = re.compile(r'<caption\b[^>]*>(.*?)</caption>', re.S | re.I)
+_TABLE_FIRST_HEADER = re.compile(r'<th\b[^>]*>(.*?)</th>', re.S | re.I)
+_SCROLLER_CLASS = 'handbook-table-scroller'
+
+
+def _caption_label(markup: str) -> str:
+    """The caption's text without tags, entities or repeated whitespace."""
+    text = unescape(re.sub(r'<[^>]+>', '', markup))
+    return " ".join(text.split())
+
+
+def _with_scroller_class(attrs: str) -> str:
+    """Add the scroll-wrapper class to a start tag's attributes without duplicating it."""
+    match = re.search(r'\bclass="([^"]*)"', attrs)
+    if match:
+        classes = match.group(1).split()
+        if _SCROLLER_CLASS in classes:
+            return attrs
+        classes.append(_SCROLLER_CLASS)
+        return attrs[:match.start()] + f'class="{" ".join(classes)}"' + attrs[match.end():]
+    return f'{attrs} class="{_SCROLLER_CLASS}"'
+
+
+def _table_spans(html: str) -> list[tuple[int, int]]:
+    """The spans of top-level tables; a table nested in a cell is inside its outer span."""
+    spans: list[tuple[int, int]] = []
+    depth = 0
+    start = 0
+    for match in _TABLE_TOKEN.finditer(html):
+        if match.group(0)[1] != '/':
+            if depth == 0:
+                start = match.start()
+            depth += 1
+        elif depth:
+            depth -= 1
+            if depth == 0:
+                spans.append((start, match.end()))
+    return spans
+
+
+def _table_label(table: str) -> str:
+    """The caption, else the first header cell, else a generic label."""
+    match = _TABLE_CAPTION_TAG.search(table) or _TABLE_FIRST_HEADER.search(table)
+    if match:
+        text = _caption_label(match.group(1))
+        if text:
+            return text
+    return 'Table'
+
+
+def _wrap_table(html: str, start: int, end: int, label: str) -> str:
+    # The new wrapper gets the label only: with JavaScript the script adds the stop when the
+    # wrapper overflows, and without it no invisible desktop stop appears for a table that had no
+    # wrapper before. Float wrappers keep the build-time attributes (today's no-JS behaviour).
+    opening = (f'<div class="{_SCROLLER_CLASS} {_SCROLLER_CLASS}--bare" '
+               f'aria-label="{escape(label, quote=True)}">')
+    return html[:start] + opening + html[start:end] + '</div>' + html[end:]
+
+
+def mark_table_scrollers_html(html: str) -> tuple[str, int]:
+    """Give every table a keyboard-reachable scroll wrapper and a region role.
+
+    Quarto wraps a captioned float table in ``<div aria-describedby="..."><table>``; other
+    tables (in callouts and bare prose) have no wrapper. The phone stylesheet makes the wrapper
+    the horizontal scroller, so both kinds get the ``handbook-table-scroller`` class, a caption
+    or first-header label, and the conservative ``tabindex``/``role`` defaults: a reader without
+    JavaScript keeps keyboard access, and ``table-scrollers.js`` removes the stop from wrappers
+    that do not overflow. A table nested in a cell stays inside its outer table's wrapper.
+    """
+    captions = {match.group(1): _caption_label(match.group(2))
+                for match in _TABLE_CAPTION.finditer(html)}
+    marked = 0
+
+    def mark(match: re.Match[str]) -> str:
+        nonlocal marked
+        attrs = match.group('attrs')
+        if 'tabindex=' in attrs:
+            return match.group(0)
+        marked += 1
+        label = captions.get(match.group('id')) or 'Table'
+        return (f'<div {_with_scroller_class(attrs)} tabindex="0" role="region" '
+                f'aria-label="{escape(label, quote=True)}">{match.group("lead")}<table')
+
+    html = _TABLE_WRAPPER.sub(mark, html)
+
+    prefix = re.compile(r'<div\b[^>]*\bclass="[^"]*' + _SCROLLER_CLASS + r'[^"]*"[^>]*>\s*$',
+                        re.I)
+    for start, end in reversed(_table_spans(html)):
+        if prefix.search(html[max(0, start - 1200):start]):
+            continue
+        html = _wrap_table(html, start, end, _table_label(html[start:end]))
+        marked += 1
+    return html, marked
+
+
+def mark_table_scrollers(directory: Path) -> int:
+    """Mark every table in the rendered HTML site; returns the count."""
+    marked = 0
+    for path in sorted(directory.rglob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        updated, count = mark_table_scrollers_html(html)
+        if count:
+            path.write_text(updated, encoding="utf-8")
+            marked += count
+    return marked
+
+
+# --- Repository link ------------------------------------------------------------------------
+
+def compact(count: int) -> str:
+    """1234 -> "1.2k", 12000 -> "12k", as GitHub shows large counts."""
+
+    if count < 1000:
+        return str(count)
+    if count < 10000:
+        return f"{count / 1000:.1f}".rstrip("0").rstrip(".") + "k"
+    return f"{count // 1000}k"
+
+
+def source_item(href: str, count: int | None = None, text: str = "Source") -> dict[str, str]:
+    """The navbar link to the repository, with the star count when one is given (change 0136).
+
+    One link replaces the former "Source" and "★ Star" pair, which both opened the repository.
+    Quarto parses the text as Markdown: ``.source-link`` lets CSS size the link as a 44 px touch
+    target and ``.star-count`` carries the baked-in count. The caller decides whether a count is
+    worth showing; ``None`` shows the link alone.
+    """
+
+    hidden = " on GitHub" if count is None else f" on GitHub, {count} {'star' if count == 1 else 'stars'}"
+    number = "" if count is None else f' [★ {compact(count)}]{{.star-count aria-hidden="true"}}'
+    # Quarto drops a navbar item's aria-label when it has no icon, so the name is visually hidden text.
+    return {"text": f"[{text}]{{.source-link}}[{hidden}]{{.visually-hidden}}{number}", "href": href}
