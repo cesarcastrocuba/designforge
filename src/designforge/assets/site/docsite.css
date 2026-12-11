@@ -77,7 +77,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* The forges' common footer (DF-DEC-003): a full-width band in the navbar's surface tone, its text
    on the navbar's width. handbook.css gives Quarto's footer the same look. */
-.site-footer { background: var(--surface); border-top: {{rule}} solid var(--border); color: var(--muted); font-size: .875rem;
+.site-footer { background: var(--surface); border-top: {{rule}} solid var(--border); color: var(--muted); font-size: {{text-caption}};
   text-align: center; padding: {{gap-lg}} 0; margin-top: 2rem; }
 .site-footer p { margin: 0 auto; max-width: none; line-height: 1.55; }
 .site-footer-lead { color: var(--text); font-weight: 600; }
