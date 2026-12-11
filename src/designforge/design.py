@@ -1,20 +1,24 @@
-"""The packaged semantic design tokens that every renderer must consume.
+"""The semantic design tokens of a theme, and the stylesheets, scripts and values built from them.
 
-Colour, type, spacing and contrast rules live in ``design/tokens.json`` so the portal, the book
-HTML, the Typst/PDF edition and the DOCX edition cannot drift into separate visual systems. The
-module only reads and validates data: it renders nothing, so a caller can adopt the contract
-without changing any output.
+Colour, type, spacing and contrast rules live in a theme's ``tokens.json``
+(``themes/<id>/tokens.json``; the default theme is ``handbook``), so the portal, the reading
+sites, the Typst/PDF edition and the DOCX edition cannot drift into separate visual systems.
+Every generator reads the active theme (:func:`designforge.themes.use_theme`); a caller that
+never selects one gets the default.
+
+Imported from HandbookForge's ``design.py`` with its history (``CF-DEC-005``).
 """
 
 from __future__ import annotations
 
-from importlib.resources import files as resource_files
 import json
 from pathlib import Path
 from typing import Any, Iterable
 
 from jsonschema import Draft202012Validator
 
+from .assets import asset_dir, asset_text
+from .themes import theme_dir
 from .validation import Issue, load_packaged_schema
 
 SCHEMES: tuple[str, ...] = ("light", "dark", "print")
@@ -26,22 +30,16 @@ MINIMUM_TEXT_CONTRAST = 4.5
 TOKENS_SCHEMA = "design-tokens.schema.json"
 
 
-def load_tokens(path: Path | None = None) -> dict[str, Any]:
-    """Load the packaged tokens, or an explicit file for tests and tooling."""
+def load_tokens(path: Path | None = None, *, theme: str | None = None) -> dict[str, Any]:
+    """Load the tokens of a theme (the active one by default), or an explicit file."""
 
     if path is None:
-        resource = resource_files("handbookforge").joinpath("design", "tokens.json")
-        try:
-            text = resource.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
-            raise ValueError(f"packaged design tokens are unreadable: {exc}") from exc
-        label = "packaged design tokens"
-    else:
-        try:
-            text = path.read_text(encoding="utf-8")
-        except OSError as exc:
-            raise ValueError(f"cannot read design tokens {path}: {exc}") from exc
-        label = str(path)
+        path = theme_dir(theme) / "tokens.json"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ValueError(f"cannot read design tokens {path}: {exc}") from exc
+    label = str(path)
 
     try:
         data = json.loads(text)
@@ -176,7 +174,7 @@ def _motion_highlight_issues(tokens: dict[str, Any]) -> list[Issue]:
     return issues
 
 
-# Web font assets, relative to ``render_data/fonts``. Each tuple is
+# Web font assets, relative to ``assets/fonts``. Each tuple is
 # (CSS family, relative path, weight, style).
 WEB_FONTS: tuple[tuple[str, str, int, str], ...] = (
     ("Inter", "inter/Inter-Regular.woff2", 400, "normal"),
@@ -217,9 +215,9 @@ BOOTSTRAP_ALIASES = (
 
 
 def font_assets() -> dict[str, bytes]:
-    """Return the packaged WOFF2 files keyed by their path below ``render_data/fonts``."""
+    """Return the packaged WOFF2 files keyed by their path below ``assets/fonts``."""
 
-    package = resource_files("handbookforge").joinpath("render_data", "fonts")
+    package = asset_dir("fonts")
     return {relative: package.joinpath(*relative.split("/")).read_bytes()
             for _family, relative, _weight, _style in WEB_FONTS}
 
@@ -227,7 +225,7 @@ def font_assets() -> dict[str, bytes]:
 def font_licenses() -> dict[str, bytes]:
     """Return the OFL license files that must travel with the web fonts."""
 
-    package = resource_files("handbookforge").joinpath("render_data", "fonts")
+    package = asset_dir("fonts")
     return {
         "inter/OFL.txt": package.joinpath("inter", "OFL.txt").read_bytes(),
         "jetbrains-mono/OFL.txt": package.joinpath("jetbrains-mono", "OFL.txt").read_bytes(),
@@ -375,7 +373,7 @@ BOOK_METRICS = {
 
 def book_layout_css() -> str:
     """Expand the packaged layout using central design measurements."""
-    css = resource_files("handbookforge").joinpath("render_data/html/handbook.css").read_text()
+    css = asset_text("html/handbook.css")
     for name, value in BOOK_METRICS.items():
         css = css.replace("{{" + name + "}}", value)
     return scale_css() + "\n" + css
@@ -559,23 +557,20 @@ READING_METRICS = {"focus-width": "3px", "focus-offset": "3px", "progress-height
 
 def table_scrollers_js() -> str:
     """The reading-site script that keeps only overflowing table wrappers in the tab order."""
-    return resource_files("handbookforge").joinpath(
-        "render_data/html/table-scrollers.js").read_text()
+    return asset_text("html/table-scrollers.js")
 
 def theme_transition_js() -> str:
     """The reading-site and portal script that reveals a theme change in a circle."""
-    return resource_files("handbookforge").joinpath(
-        "render_data/html/theme-transition.js").read_text()
+    return asset_text("html/theme-transition.js")
 
 def page_transition_js() -> str:
     """The reading-site and portal script that skips transitions for canonicalized hash links."""
-    return resource_files("handbookforge").joinpath(
-        "render_data/html/page-transition.js").read_text()
+    return asset_text("html/page-transition.js")
 
 
 def reading_css() -> str:
     """Expand the packaged reading controls from central geometry and motion tokens."""
-    css = resource_files("handbookforge").joinpath("render_data/html/reading.css").read_text()
+    css = asset_text("html/reading.css")
     tokens = load_tokens()
     values = dict(READING_METRICS)
     for name, value in tokens["motion"].items():
@@ -594,19 +589,11 @@ def reading_css() -> str:
 
 def favicon_svg() -> str:
     """Render the toolkit's original book mark from approved light palette roles."""
-    svg = resource_files("handbookforge").joinpath("render_data/html/favicon.svg").read_text()
+    svg = asset_text("html/favicon.svg")
     colors = load_tokens()["color"]
     for role in ("accent_solid", "on_solid"):
         svg = svg.replace("{{" + role + "}}", colors[role]["light"])
     return svg.replace("{{viewbox}}", READING_METRICS["favicon-viewbox"])
-
-
-def example_figure_svg() -> str:
-    """Generate original template artwork with portable, token-derived print colors."""
-    svg = resource_files("handbookforge").joinpath("render_data/figures/section-structure.svg").read_text()
-    for role in ("canvas", "text"):
-        svg = svg.replace("{{" + role + "}}", load_tokens()["color"][role]["print"])
-    return svg
 
 
 def _callout_contrast_issues(tokens: dict[str, Any]) -> list[Issue]:
@@ -655,7 +642,7 @@ PORTAL_METRICS = {'rule': '1px', 'column': '1180px', 'gutter': '24px', 'gap': '2
 
 def portal_layout_css() -> str:
     """Expand portal-only geometry; the shared book theme supplies type and palette."""
-    css=resource_files('handbookforge').joinpath('render_data/portal/portal.css').read_text()
+    css=asset_text("portal/portal.css")
     for name,value in PORTAL_METRICS.items():
         css=css.replace('{{'+name+'}}',value)
     return css

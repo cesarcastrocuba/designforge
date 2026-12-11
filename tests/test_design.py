@@ -3,17 +3,15 @@
 from __future__ import annotations
 
 import copy
-from pathlib import Path
 import io
 import re
-import sys
 import tomllib
 import unittest
+from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from designforge import design
 
-import support  # noqa: E402
-from handbookforge import design  # noqa: E402
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class DesignTokenTests(unittest.TestCase):
@@ -61,13 +59,13 @@ class DesignTokenTests(unittest.TestCase):
         self.assertIn("border-collapse: separate", html)
         self.assertIn("border-radius: var(--card-radius)", html)
         self.assertIn("background: var(--surface)", html)
-        typst = files("handbookforge").joinpath("render_data/typst/handbook-typst.typ").read_text()
+        typst = files("designforge").joinpath("assets/typst/handbook-typst.typ").read_text()
         self.assertNotIn("calc.even", typst)
         self.assertNotIn("hb-table-stripe", typst)
         self.assertIn("else { hb-surface }", typst)
         self.assertIn("stroke: (x: none, y: 0.5pt + hb-border)", typst)
         self.assertIn("handbook-fit-table(it, hb-card-radius)", typst)
-        table_fit = files("handbookforge").joinpath("render_data/typst/table-fit.typ").read_text()
+        table_fit = files("designforge").joinpath("assets/typst/table-fit.typ").read_text()
         self.assertIn("radius: radius, clip: true", table_fit)
         self.assertIn("breakable: full > limit", table_fit)
         self.assertEqual(design.docx_values()["surface"], tokens["color"]["surface"]["print"])
@@ -174,11 +172,11 @@ class DesignTokenTests(unittest.TestCase):
 
     def test_pyproject_ships_design_tokens(self) -> None:
         pyproject = tomllib.loads(
-            (support.TOOLS_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+            (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         )
-        package_data = pyproject["tool"]["setuptools"]["package-data"]["handbookforge"]
-        self.assertIn("design/*.json", package_data)
-        self.assertIn("render_data/fonts/*/*.woff2", package_data)
+        package_data = pyproject["tool"]["setuptools"]["package-data"]["designforge"]
+        self.assertIn("themes/*/*.json", package_data)
+        self.assertIn("assets/fonts/*/*.woff2", package_data)
 
     def test_brand_typeface_is_shared_across_media(self) -> None:
         brand = self.tokens["type"]["brand"]
