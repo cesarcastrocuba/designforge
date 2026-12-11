@@ -7,6 +7,7 @@
 | Release | `0.3.0` (site chrome, contrast from CoreForge `0.7.0`), after `0.2.0` (`b219744`, site themes and the documentation site) and `0.1.0` (`540e8ef`) |
 | Documentation site | `pages` workflow builds it with CoreForge's docs-site generator and the exported site theme; deploys from `main` to <https://cesarcastrocuba.github.io/designforge/> |
 | Site chrome | `designforge.sitechrome`, moved from HandbookForge with history (`DF-DEC-002`); HandbookForge and DocForge switch to it from `0.3.0` |
+| Common header and footer | `DF-DEC-003` (proposed): docs sites draw the Quarto navbar with icons; one footer band for Quarto and docs sites; release `0.4.0` after the Owner's OK |
 | Callers | HandbookForge (`0.2.0`: theme), DocForge (`0.2.0`: theme and fonts, PR 54 in DocForge) |
 
 ## Next actions

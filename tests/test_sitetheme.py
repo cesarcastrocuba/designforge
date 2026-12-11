@@ -7,18 +7,22 @@ from pathlib import Path
 
 import pytest
 
-from designforge import sitetheme
+from designforge import sitechrome, sitetheme
 from designforge.themes import list_themes
 
 # The classes of CoreForge's docs-site page template that the layout must style.
 TEMPLATE_CLASSES = (
     "site-header",
     "site-wrap",
+    "site-bar",
     "site-brand",
     "site-nav",
+    "site-menu",
+    "site-chevron",
     "site-source",
     "site-main",
     "site-footer",
+    "site-footer-lead",
     "site-skip",
     "callout",
     "callout-title",
@@ -32,10 +36,32 @@ def test_export_writes_a_complete_site_theme(tmp_path: Path) -> None:
     assert any(name.startswith("fonts/") and name.endswith(".woff2") for name in names)
     assert any(name.startswith("fonts/") and "OFL" in name.upper() for name in names)
     meta = json.loads((tmp_path / "theme.json").read_text(encoding="utf-8"))
+    icons = meta.pop("icons")
     assert meta == {"id": "handbook", "credit": "Look: DesignForge, theme handbook"}
+    assert set(icons) == set(sitechrome.NAV_ICONS)
+    assert all(
+        svg.startswith('<svg aria-hidden="true" focusable="false"') for svg in icons.values()
+    )
     css = (tmp_path / "site.css").read_text(encoding="utf-8")
     for name in TEMPLATE_CLASSES:
         assert f".{name}" in css, name
+    assert "{{" not in css and "}}" not in css
+
+
+def test_docs_site_header_uses_the_quarto_navbar_metrics() -> None:
+    from designforge import design
+
+    css = sitetheme.site_css()
+    metrics = design.BOOK_METRICS
+    for key in (
+        "navbar-height",
+        "navbar-max",
+        "text-brand",
+        "text-nav",
+        "nav-link-pad",
+        "bp-navbar-collapse",
+    ):
+        assert metrics[key] in css, key
 
 
 def test_site_css_references_only_exported_fonts(tmp_path: Path) -> None:

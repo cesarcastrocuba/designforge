@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import pytest
+
 from designforge import sitechrome as site_chrome
 
 BOOK_PAGE = """<!DOCTYPE html>
@@ -373,3 +375,14 @@ class SharedPiecesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_nav_icons_are_inline_svg_and_hidden_from_assistive_tech() -> None:
+    from designforge import sitechrome
+
+    for name in sitechrome.NAV_ICONS:
+        svg = sitechrome.nav_icon(name)
+        assert svg.startswith('<svg aria-hidden="true" focusable="false"'), name
+        assert "currentColor" in svg and "\n" not in svg, name
+    with pytest.raises(KeyError, match="unknown navbar icon"):
+        sitechrome.nav_icon("rocket")
