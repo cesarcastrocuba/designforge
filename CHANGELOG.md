@@ -5,6 +5,11 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The `pages` workflow calls CoreForge's `reusable-pages.yml` v0.14.0 (build, deploy from main, then `site-check` of the deployed pages).
+- Pins CoreForge v0.14.0 (`52c4c12`) and DesignForge v0.6.0 (`47f8503`) where used; the CONTRIBUTING stack table is regenerated.
+
 ## [0.6.0] - 2026-12-12
 
 ### Added
