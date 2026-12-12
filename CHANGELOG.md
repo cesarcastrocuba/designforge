@@ -5,6 +5,15 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-12
+
+### Added
+
+- `designforge.social.typst_card`: the Typst source of a book's social card (kicker, title, summary,
+  footer), moved from HandbookForge's `book_seo.py` so every social card of the forges is drawn in
+  DesignForge (wave 3 of the extraction plan, `CF-DEC-010` in CoreForge). Output is byte-identical
+  to the card HandbookForge drew.
+
 ### Changed
 
 - Pins CoreForge v0.15.0 (`7151176`), DesignForge v0.7.0 (`f375aff`) and DiagramForge v0.3.0 (`541d133`) where used; the CONTRIBUTING stack table is regenerated.
