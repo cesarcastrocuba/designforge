@@ -100,6 +100,9 @@ directly.
 - **Social card**: `python -m designforge.social --title ... --line ... --url ... --out og.png`
   (install `designforge[images]`) draws the 1200 x 630 card a site's Open Graph metadata points
   to, from the theme's colours and Inter. Sites commit the card; redraw it after a change of look.
+  A book's richer card (series kicker, title, summary, author, edition, licence) is
+  `designforge.social.typst_card(...)`: Typst source the book build compiles with Quarto's Typst at
+  every edition, so it needs no Pillow.
 - **Web fonts**: `python scripts/subset_web_fonts.py` regenerates the WOFF2 subsets from the
   committed TTF files.
 

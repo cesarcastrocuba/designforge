@@ -1,4 +1,4 @@
-"""Draw a site's 1200 x 630 social card (Open Graph image) from the theme's tokens and Inter.
+"""Draw the 1200 x 630 social cards (Open Graph images) of the forges from the theme's tokens and Inter.
 
 Every forge site shows the same card: the theme's light canvas, a solid accent band at the top, the
 site title in Inter Bold, a short accent rule, one to three lines of description and the site's
@@ -7,7 +7,13 @@ so the card carries no third-party asset. The cards are committed by the sites t
 module is how they are regenerated after a change of look (it replaces HandbookForge's
 ``scripts/generate_portal_og_image.py`` and DocForge's ``scripts/generate_social_images.py``).
 
-Drawing needs Pillow (``pip install "designforge[images]"``)::
+A book's card is richer (series kicker, title, summary, author, edition and licence) and is drawn
+by Typst, which Quarto bundles: :func:`typst_card` returns its source, and the book build compiles it
+with ``quarto typst compile --ppi 72 --font-path <Inter folder>`` (it replaces the copy in
+HandbookForge's ``book_seo.py``, ``CF-DEC-010``). Both cards share the canvas, the accent band and
+the type scale of the theme.
+
+Drawing the site card needs Pillow (``pip install "designforge[images]"``)::
 
     python -m designforge.social --title "Handbook Hub" \\
         --line "Independent technical handbooks" --line "published as verified releases." \\
@@ -51,6 +57,53 @@ def social_card(title: str, lines: Sequence[str], *, url: str = "", theme: str |
     if url:
         draw.text((MARGIN, 520), url, font=small_font, fill=colour["accent"]["light"])
     return image
+
+
+def _typst_str(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ").replace("\r", " ")
+    return f'"{escaped}"'
+
+
+def typst_card(
+    *,
+    title: str,
+    summary: str,
+    footer: Sequence[str] = (),
+    kicker: str = "Handbooks Hub",
+    theme: str | None = None,
+) -> str:
+    """Typst source of a book's 1200 x 630 card: kicker, title, summary and a footer line.
+
+    ``summary`` is used as given (trim it first); ``footer`` parts (author, edition, licence) are
+    joined with a middle dot, empty parts left out. The title shrinks for long titles.
+    """
+
+    colours = load_tokens(theme=theme)["color"]
+    title_size = 52 if len(title) <= 44 else (44 if len(title) <= 72 else 36)
+    footer_line = " · ".join(part for part in footer if part)
+    return "\n".join(
+        [
+            f'#set page(width: {WIDTH}pt, height: {HEIGHT}pt, margin: 0pt, fill: rgb("{colours["canvas"]["light"]}"))',
+            f'#set text(font: "Inter", fill: rgb("{colours["text"]["light"]}"), lang: "en")',
+            f'#place(top + left, rect(width: 100%, height: 14pt, fill: rgb("{colours["accent_solid"]["light"]}")))',
+            "#pad(x: 84pt, top: 82pt, bottom: 64pt)[",
+            "  #block(width: 100%, height: 100%, clip: true)[",
+            f'    #text(size: 17pt, weight: "bold", tracking: 1.4pt, fill: rgb("{colours["accent"]["light"]}"))'
+            f"[#{_typst_str((kicker or 'Handbooks Hub').upper())}]",
+            "    #v(22pt)",
+            f'    #text(size: {title_size}pt, weight: "bold", fill: rgb("{colours["heading"]["light"]}"))[#{_typst_str(title)}]',
+            "    #v(18pt)",
+            f'    #text(size: 23pt, fill: rgb("{colours["muted"]["light"]}"))[#{_typst_str(summary)}]',
+            "    #place(bottom + left)[",
+            f'      #line(length: 100%, stroke: 1.5pt + rgb("{colours["border"]["light"]}"))',
+            "      #v(16pt)",
+            f'      #text(size: 19pt, weight: "medium", fill: rgb("{colours["text"]["light"]}"))[#{_typst_str(footer_line)}]',
+            "    ]",
+            "  ]",
+            "]",
+            "",
+        ]
+    )
 
 
 def write_social_card(
