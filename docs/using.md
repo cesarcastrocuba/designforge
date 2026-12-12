@@ -68,6 +68,27 @@ generator builds it:
 > In Markdown, a GitHub alert such as `> [!NOTE]` becomes a callout of the theme, on GitHub and
 > on the site alike.
 
+## Stage the look for Quarto
+
+A Quarto site or book gets the handbook look from `designforge.quarto`:
+
+```python
+from designforge import quarto
+
+quarto.write_theme(project / "_theme")          # SCSS themes, html/*.css, fonts/
+html = quarto.html_format(
+    "_theme",
+    extra_css=["_theme/html/site.css"],         # the forge's own layer, after the theme
+    scripts=["handbook-search-palette", "handbook-reading-nav"],
+)
+```
+
+`html` holds the `format.html` keys (`theme`, `css`, `respect-user-color-scheme`,
+`include-in-header`, `include-after-body`). Name the stylesheets (`quarto.STYLES`) and scripts
+(`quarto.SCRIPTS`) in the order the site wants them; a forge with another folder layout calls
+`write_scss`, `write_styles`, `write_fonts`, `theme`, `metadata_header` and `script_includes`
+directly.
+
 ## Word files and social cards
 
 - **Word fonts**: `designforge.docx.embed_fonts_in_docx(data, ["Inter", "JetBrains Mono"])`

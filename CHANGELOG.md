@@ -5,6 +5,19 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-12
+
+### Added
+
+- `designforge.quarto`: stages the handbook look for a Quarto site or book in one place: the two
+  Bootstrap themes (`handbook-light.scss`, `handbook-dark.scss` on `cosmo`), the token preamble and
+  layout stylesheets under `html/`, the web fonts and licences under `fonts/`, the colour-scheme
+  metadata and the reading scripts by `<script>` id. `write_theme` writes a folder and `html_format`
+  returns the `format.html` keys that load it; the smaller functions (`write_scss`, `write_styles`,
+  `write_fonts`, `theme`, `metadata_header`, `script_includes`) serve a forge with another layout.
+  It replaces the staging code in HandbookForge (`build_staging`, `portal_quarto.stage_theme`) and
+  DocForge (`design/web.py`); DocForge's staged theme is byte-identical through it.
+
 ### Changed
 
 - The `pages` workflow calls CoreForge's `reusable-pages.yml` v0.14.0 (build, deploy from main, then `site-check` of the deployed pages).
