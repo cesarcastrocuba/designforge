@@ -5,6 +5,25 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-12
+
+### Added
+
+- `designforge.docx`: names the document fonts in a Word font table with their fallbacks and embeds
+  the bundled Inter and JetBrains Mono faces as obfuscated parts (`name_fonts`, `embed_fonts`,
+  `embed_fonts_in_docx`). Standard library only; it keeps the namespace declarations of the
+  original parts. It replaces HandbookForge's `docx_fonts.py` and DocForge's
+  `design/docx_fonts.py`; with HandbookForge's font-key salt its output is byte-identical on a
+  HandbookForge Word edition.
+- `designforge.reference_docx`: the generator of `assets/docx/reference.docx`, moved from
+  HandbookForge's `scripts/generate_reference_docx.py`; a test checks the packaged file against it
+  byte for byte.
+- `designforge.social` (extra `images`, Pillow): the sites' 1200 x 630 social card from the theme
+  tokens and Inter, `python -m designforge.social`. It redraws HandbookForge's portal card byte for
+  byte and replaces HandbookForge's and DocForge's own image scripts.
+- `scripts/subset_web_fonts.py`, moved from HandbookForge: rerunning it reproduces the committed
+  WOFF2 files.
+
 ### Changed
 
 - Shared stack: CoreForge 0.13.1 (`8b214ad`, registry with DiagramForge 0.2.0) where pinned; the

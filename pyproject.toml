@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "designforge"
-version = "0.5.0"
+version = "0.6.0"
 description = "The shared look of the forges' sites and documents, in selectable themes"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -17,8 +17,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Drawing the social card (designforge.social).
+images = ["pillow>=11"]
 dev = [
   "fonttools[woff]>=4.50",
+  "pillow>=11",
   "mypy>=1.10",
   "pytest>=8",
   "ruff>=0.6",

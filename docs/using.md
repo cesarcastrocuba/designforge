@@ -68,6 +68,20 @@ generator builds it:
 > In Markdown, a GitHub alert such as `> [!NOTE]` becomes a callout of the theme, on GitHub and
 > on the site alike.
 
+## Word files and social cards
+
+- **Word fonts**: `designforge.docx.embed_fonts_in_docx(data, ["Inter", "JetBrains Mono"])`
+  returns the Word file with those families named (with fallbacks such as Segoe UI and Consolas)
+  and their bundled faces embedded, so Word shows them on a machine without them. A forge that
+  already holds the package parts calls `embed_fonts(members, ...)` instead.
+- **DOCX reference**: `python -m designforge.reference_docx` regenerates
+  `assets/docx/reference.docx`, the styles Pandoc reads for the books' Word edition.
+- **Social card**: `python -m designforge.social --title ... --line ... --url ... --out og.png`
+  (install `designforge[images]`) draws the 1200 x 630 card a site's Open Graph metadata points
+  to, from the theme's colours and Inter. Sites commit the card; redraw it after a change of look.
+- **Web fonts**: `python scripts/subset_web_fonts.py` regenerates the WOFF2 subsets from the
+  committed TTF files.
+
 ## Add a theme
 
 1. Create `src/designforge/themes/<id>/` with `theme.json` (`id`, `title`, `description`) and
