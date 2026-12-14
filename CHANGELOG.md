@@ -7,6 +7,7 @@ use semantic versioning.
 
 ### Changed
 
+- Pins CoreForge v0.17.0 (`5e2e9eb`); the CONTRIBUTING stack table is regenerated. The code tier runs the "Architecture" and "Coverage" jobs of the platform's testing strategy (`PLAT-DEC-007`), report-only; CONTRIBUTING describes them.
 - Pins CoreForge v0.16.0 (`238e733`) and DesignForge v0.8.0 (`f9650df`) where used; the CONTRIBUTING stack table is regenerated.
 
 ## [0.8.0] - 2026-12-12
