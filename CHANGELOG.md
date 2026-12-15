@@ -5,6 +5,10 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- CoreForge `v0.20.0` (`9f5438c`) everywhere it is pinned; the documentation site gets its hero, breadcrumbs, "On this page", search and the 404 page (`CF-DEC-014`).
+
 ## [0.9.1] - 2026-12-15
 
 ### Fixed
