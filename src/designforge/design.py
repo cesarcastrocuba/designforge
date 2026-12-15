@@ -349,7 +349,9 @@ BOOK_METRICS = {
 
 def book_layout_css() -> str:
     """Expand the packaged layout using central design measurements."""
-    css = asset_text("html/handbook.css")
+    css = asset_text("html/handbook.css").replace(
+        "/* @include search-palette.css */\n", asset_text("html/search-palette.css")
+    )
     for name, value in BOOK_METRICS.items():
         css = css.replace("{{" + name + "}}", value)
     return scale_css() + "\n" + css

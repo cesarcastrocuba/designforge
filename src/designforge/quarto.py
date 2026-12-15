@@ -35,6 +35,7 @@ STYLES: dict[str, Callable[[], str]] = {
     "handbook.css": design.book_layout_css,
     "reading.css": design.reading_css,
     "portal.css": design.portal_layout_css,
+    "components.css": lambda: _site_components(),
 }
 """Stylesheets by file name, written under ``html/``."""
 
@@ -47,6 +48,12 @@ SCRIPTS: dict[str, Callable[[], str]] = {
     "handbook-reading-nav": lambda: asset_text("html/reading-nav.js"),
 }
 """Reading scripts by the ``id`` of the ``<script>`` element that carries them."""
+
+
+def _site_components() -> str:
+    from .sitetheme import components_css
+
+    return components_css()
 
 
 def scss_name(scheme: str) -> str:

@@ -48,9 +48,10 @@ python -m designforge.sitetheme export _theme --theme handbook
 coreforge-docsite site.toml --theme-dir _theme --out _site
 ```
 
-The site theme holds `site.css` (the theme's variables and fonts plus the documentation layout),
-the web fonts with their licences, `favicon.svg` and `theme.json`, which carries the navbar icons
-as inline SVG. This site is built that way; its showcase pages come from
+The site theme holds `site.css` (the theme's variables and fonts for both schemes, the
+documentation layout, the search dialog and the shared components), the web fonts with their
+licences, `favicon.svg`, `site.js` and `search-palette.js`, and `theme.json`, which carries the
+navbar icons as inline SVG and lists the scripts every page loads. This site is built that way; its showcase pages come from
 `python -m designforge.sitetheme showcase docs/site`.
 
 Every forge site has the same header and footer (`DF-DEC-003`), whether Quarto or CoreForge's
@@ -67,6 +68,24 @@ generator builds it:
 > [!TIP]
 > In Markdown, a GitHub alert such as `> [!NOTE]` becomes a callout of the theme, on GitHub and
 > on the site alike.
+
+Every product site also shares one set of components (`DF-DEC-005`), from
+`site/components.css`. CoreForge's generator draws the chrome ones from the Markdown; a page or a
+Quarto portal writes the others as HTML with the same classes:
+
+| Component | Class | Drawn by |
+| --- | --- | --- |
+| Hero with breadcrumbs, on a dark band | `site-hero`, `site-crumbs` | the generator, from a page's `# title` and first paragraph |
+| On this page | `site-toc` | the generator, on a page with five `##` sections or more |
+| Header tools: theme, search (Ctrl+K or /), phone menu | `site-tools`, `site-tool` | the generator, with `site.js` and `search-palette.js` |
+| Copy button on code, reading progress | `site-copy`, `site-progress` | `site.js` |
+| Page not found | `site-404` | the generator (`404.html`) |
+| Buttons (teal; amber on the band) | `site-btn`, `site-btn-ghost` | the page |
+| Feature and link cards | `site-cards`, `site-card` | the page |
+| Doors: a home page's main paths | `site-door` (dark: `site-card-dark`) | the page |
+| Questions | `site-qa` (a `<details>`) | the page |
+
+The books and the case sites keep their own reading look; they do not load these components.
 
 ## Stage the look for Quarto
 

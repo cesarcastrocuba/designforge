@@ -37,7 +37,15 @@ def test_export_writes_a_complete_site_theme(tmp_path: Path) -> None:
     assert any(name.startswith("fonts/") and "OFL" in name.upper() for name in names)
     meta = json.loads((tmp_path / "theme.json").read_text(encoding="utf-8"))
     icons = meta.pop("icons")
-    assert meta == {"id": "handbook", "credit": "Look: DesignForge, theme handbook"}
+    assert meta == {
+        "id": "handbook",
+        "credit": "Look: DesignForge, theme handbook",
+        "scripts": ["site.js", "search-palette.js"],
+    }
+    for script in sitetheme.SITE_SCRIPTS:
+        assert script in names
+        text = (tmp_path / script).read_text(encoding="utf-8")
+        assert "{{" not in text, script
     assert set(icons) == set(sitechrome.NAV_ICONS)
     assert all(
         svg.startswith('<svg aria-hidden="true" focusable="false"') for svg in icons.values()
@@ -115,3 +123,46 @@ def test_cli_exports_and_reports_unknown_themes(
     assert "5 file(s)" in capsys.readouterr().out
     assert sitetheme.main(["export", str(tmp_path / "x"), "--theme", "no-such-theme"]) == 2
     assert "sitetheme:" in capsys.readouterr().err
+
+
+def test_site_css_carries_the_shared_components_and_the_search_dialog() -> None:
+    css = sitetheme.site_css()
+    for name in (
+        "site-hero",
+        "site-crumbs",
+        "site-btn",
+        "site-card",
+        "site-door",
+        "site-qa",
+        "site-toc",
+        "site-copy",
+        "site-tools",
+        "site-menu-toggle",
+        "site-404",
+        "site-progress",
+        "search-palette-dialog",
+    ):
+        assert f".{name}" in css, name
+    # The site's toggle wins over the system preference, in both directions.
+    assert ":root[data-theme=dark]" in css
+    assert ":root:not([data-theme=light])" in css
+
+
+def test_books_keep_the_search_dialog_rules_they_always_had() -> None:
+    from designforge import design
+
+    book = design.book_layout_css()
+    assert "@include" not in book
+    assert sitetheme.search_palette_css() in book
+
+
+def test_quarto_portals_can_load_the_components() -> None:
+    from designforge import quarto
+
+    assert quarto.STYLES["components.css"]() == sitetheme.components_css()
+
+
+def test_site_script_inlines_its_icons() -> None:
+    js = sitetheme.site_js()
+    assert "{{" not in js
+    assert js.count("<svg") == 2

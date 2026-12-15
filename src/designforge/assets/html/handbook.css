@@ -465,43 +465,7 @@ body:has(.list-of-tables) #title-block-header .title { margin-bottom: {{gap-md}}
   }
 }
 
-/* Search command palette: a centred dialog over Quarto's own search index. */
-body.search-palette-open { overflow: hidden; }
-.search-palette { position: fixed; inset: 0; z-index: var(--z-dialog); display: flex; align-items: flex-start; justify-content: center; padding: {{gap-lg}} {{gap-md}}; background: color-mix(in srgb, var(--canvas) 72%, transparent); }
-.search-palette[hidden] { display: none; }
-.search-palette-dialog { display: flex; flex-direction: column; width: min({{palette-width}}, 100%); max-height: {{palette-max-height}}; margin-top: 8vh; overflow: hidden; background: var(--surface); border: {{rule}} solid var(--border); border-radius: var(--card-radius); box-shadow: 0 {{gap-sm}} {{gap-lg}} color-mix(in srgb, var(--text) 22%, transparent); }
-.search-palette-form { display: flex; align-items: center; gap: {{gap-sm}}; padding: {{gap-md}} {{gap-lg}}; border-bottom: {{rule}} solid var(--border); }
-.search-palette-icon { display: inline-grid; place-items: center; flex: none; width: var(--text-lg); color: var(--muted); font-size: var(--text-lg); }
-.search-palette-input { flex: 1; min-width: 0; min-height: {{touch-target}}; border: 0; outline: 0; background: transparent; color: var(--text); font-family: var(--font-sans); font-size: var(--text-md); }
-/* The dialog's form shows the focus ring once, around the whole field (change 0136). */
-/* The shared focus rule reaches the input through an id inside :is() (1,2,1); this selector is
-   (1,3,1), so the field keeps the single ring on its form. */
-:root #handbook-search-dialog input.search-palette-input:focus-visible { outline: 0; box-shadow: none; }
-.search-palette-form:has(.search-palette-input:focus-visible) { box-shadow: inset 0 0 0 {{rule-strong}} var(--accent); }
-.search-palette-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-.search-palette-input::placeholder { color: var(--muted); }
-.search-palette-close { min-width: {{touch-target}}; min-height: {{touch-target}}; border: {{rule}} solid var(--border); border-radius: var(--control-radius); background: var(--canvas); color: var(--muted); font-family: var(--font-sans); font-size: {{text-small}}; cursor: pointer; }
-.search-palette-close:focus-visible, .search-palette-result:focus-visible { outline: {{rule-strong}} solid var(--accent); outline-offset: {{edge}}; }
-.search-palette-panel { flex: 1; min-height: 0; overflow-y: auto; }
-.search-palette-status { margin: 0; padding: {{gap-lg}}; color: var(--muted); font-size: {{text-caption}}; }
-.search-palette-group { display: flex; justify-content: space-between; gap: {{gap-sm}}; padding: {{gap-sm}} {{gap-lg}} {{caption-gap}}; border-top: {{rule}} solid var(--border); color: var(--muted); font-size: {{text-small}}; font-weight: 700; letter-spacing: {{tracking-label}}; text-transform: uppercase; }
-.search-palette-group:first-child { border-top: 0; }
-.search-palette-count { font-variant-numeric: tabular-nums; }
-.search-palette-result { display: grid; gap: {{gap-xs}}; padding: {{pad-cell-x}} {{gap-lg}}; color: var(--text); text-decoration: none; border-inline-start: {{rule-strong}} solid transparent; }
-.search-palette-result.is-active { background: color-mix(in srgb, var(--callout-note-accent) 12%, var(--surface)); border-inline-start-color: var(--accent); }
-.search-palette-title { color: var(--heading); font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-medium); line-height: 1.3; }
-.search-palette-where { color: var(--muted); font-size: {{text-small}}; }
-.search-palette-excerpt { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: {{text-caption}}; line-height: {{text-list-heading}}; }
-/* The page a search result opens marks the query like the palette does: no inset, so a word stays whole. */
-#quarto-document-content mark, mark.search-match { padding: 0; border-radius: 0; background: var(--callout-warning-tint); color: inherit; }
-.search-palette-mark { padding: 0; border-radius: 0; background: var(--callout-warning-tint); color: var(--text); font-weight: var(--weight-medium); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.search-palette-footer { display: flex; justify-content: space-between; gap: {{gap-sm}}; padding: {{gap-sm}} {{gap-lg}}; border-top: {{rule}} solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums; font-size: {{text-small}}; }
-@media (max-width: {{bp-phone}}) {
-  .search-palette { padding: 0; }
-  .search-palette-dialog { width: 100%; height: {{viewport-height}}; max-height: none; margin-top: 0; border: 0; border-radius: 0; }
-  .search-palette-form { padding: {{pad-cell-x}} {{gap-md}}; }
-  .search-palette-footer { padding-bottom: calc({{gap-sm}} + env(safe-area-inset-bottom, 0)); }
-}
+/* @include search-palette.css */
 
 /* Built chapter header (changes 0122 and 0131): one column with the breadcrumb, the title and a
    grey metadata line, then one card with the sections beside the "when" rail. */
