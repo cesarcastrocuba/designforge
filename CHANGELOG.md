@@ -5,6 +5,12 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Removed
+
+- The portal's old guide cards (`.guide-grid`, `.guide-card`, `.guide-title`, `.guide-description`,
+  `.guide-arrow` in `portal/portal.css`): HandbookForge's site now uses the shared `site-card`
+  (`DF-DEC-005`). The reading layer's link underline now skips `.site-card` links instead.
+
 ### Changed
 
 - CoreForge `v0.20.0` (`9f5438c`) everywhere it is pinned; the documentation site gets its hero, breadcrumbs, "On this page", search and the 404 page (`CF-DEC-014`).

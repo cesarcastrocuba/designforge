@@ -74,14 +74,14 @@
   input, select {
     transition: outline-offset {{motion-fast-ms}} {{motion-easing}}, box-shadow {{motion-fast-ms}} {{motion-easing}};
   }
-  main a:not(.btn):not(.fmt):not(.anchorjs-link):not(.guide-card):not(.handbook-track-item > a) {
+  main a:not(.btn):not(.fmt):not(.anchorjs-link):not(.site-card):not(.handbook-track-item > a) {
     background-image: linear-gradient(currentColor, currentColor);
     background-position: left bottom;
     background-repeat: no-repeat;
     background-size: 0 {{motion-underline-px}};
     transition: color {{motion-fast-ms}} {{motion-easing}}, background-size {{motion-fast-ms}} {{motion-easing}};
   }
-  main a:not(.btn):not(.fmt):not(.anchorjs-link):not(.guide-card):not(.handbook-track-item > a):is(:hover, :focus-visible) { background-size: 100% {{motion-underline-px}}; }
+  main a:not(.btn):not(.fmt):not(.anchorjs-link):not(.site-card):not(.handbook-track-item > a):is(:hover, :focus-visible) { background-size: 100% {{motion-underline-px}}; }
   main :is(.btn, .fmt, button):is(:hover, :focus-visible) { translate: 0 calc(-1 * {{motion-lift-px}}); }
   .sidebar-item-container a, #TOC a {
     transition: color {{motion-fast-ms}} {{motion-easing}}, background-color {{motion-fast-ms}} {{motion-easing}},
@@ -161,10 +161,10 @@
     }
   }
 
-  #book-grid > .book, .guide-card {
+  #book-grid > .book {
     transition: translate {{motion-fast-ms}} {{motion-easing}}, box-shadow {{motion-fast-ms}} {{motion-easing}};
   }
-  #book-grid > .book:is(:hover, :has(:focus-visible)), .guide-card:is(:hover, :focus-visible) { translate: 0 calc(-1 * {{motion-lift-px}}); box-shadow: {{motion-shadow}}; }
+  #book-grid > .book:is(:hover, :has(:focus-visible)) { translate: 0 calc(-1 * {{motion-lift-px}}); box-shadow: {{motion-shadow}}; }
   .book:is(:hover, :has(:focus-visible)) .cover { position: relative; overflow: clip; }
   .book .cover::after {
     content: "";
