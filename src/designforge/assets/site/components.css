@@ -39,6 +39,9 @@ body > .site-hero, #quarto-header + .site-hero, .site-hero:has(+ #quarto-content
 .site-hero h1.title, #quarto-content ~ * .site-hero h1 { color: var(--on-band); }
 .site-hero code, .site-main .site-hero :not(pre) > code { background: rgb(255 255 255 / .14); color: inherit; }
 .site-hero .site-actions, .site-main .site-hero .site-actions { margin-top: 1.75rem; max-width: none; }
+/* A home hero may put a picture beside its text: .site-hero-in.site-hero-split > .site-hero-text + picture. */
+.site-hero-split { display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; }
+.site-hero-text { flex: 1 1 520px; min-width: 0; }
 .site-hero-home .site-hero-in { padding-block: 4.5rem 5rem; }
 .site-hero-home:has(+ .site-doors) .site-hero-in { padding-bottom: 9rem; }
 .site-hero-home h1, .site-main .site-hero-home h1 { font-size: clamp(2.6rem, 6vw, 4rem); max-width: 18ch; }
@@ -51,6 +54,22 @@ body > .site-hero, #quarto-header + .site-hero, .site-hero:has(+ #quarto-content
 .site-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--band-action); }
 .site-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); margin: 3rem 0 .25rem; }
 .site-eyebrow + h2 { margin-top: .25rem; }
+
+/* In a Quarto page the hero sits in the content column, under rules that style every h1, p and
+   link there; these keep the band's own colours and measure. */
+#quarto-document-content:has(> .site-hero:first-child) { margin-top: 0; padding-top: 0; }
+#quarto-document-content .site-hero h1 { color: var(--on-band); font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; margin: .8rem 0 1rem; border: 0; padding: 0; }
+#quarto-document-content .site-hero-home h1 { font-size: clamp(2.6rem, 6vw, 4rem); }
+#quarto-document-content .site-hero p { color: var(--band-lead); max-width: 62ch; }
+#quarto-document-content .site-hero a:not(.site-btn) { color: var(--on-band); }
+#quarto-document-content .site-hero .site-crumbs a { color: var(--band-soft); }
+#quarto-document-content .site-hero .site-btn-ghost { color: var(--on-band); }
+#quarto-document-content .site-hero .site-btn:not(.site-btn-ghost) { color: var(--on-band-action); }
+#quarto-document-content .site-card h3 { margin: 0; border: 0; padding: 0; color: var(--heading); }
+#quarto-document-content .site-card-dark h3 { color: var(--on-solid); }
+#quarto-document-content a.site-card { color: var(--text); text-decoration: none; }
+#quarto-document-content a.site-card-dark { color: var(--on-solid); }
+.site-hero-split > .hero-shelf { flex: 0 1 420px; min-width: 0; }
 
 /* Buttons: teal on the page, amber on the dark band. */
 .site-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.5rem 0 0; }
@@ -84,6 +103,18 @@ a.site-card:hover { text-decoration: none; border-color: var(--accent); transfor
 .site-card-dark .site-card-foot { color: var(--on-solid); border-color: color-mix(in srgb, var(--on-solid) 25%, transparent); }
 .site-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
 .site-hero + .site-doors { margin-top: -6rem; position: relative; }
+/* Rows never end with an orphan: three cards go 1 or 3 across, four and eight go 1, 2 or 4 across. */
+.site-doors:has(> :nth-child(3):last-child), .site-cards:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; }
+.site-cards:has(> :nth-child(4):last-child), .site-cards:has(> :nth-child(8):last-child) { grid-template-columns: 1fr; }
+@media (min-width: 600px) {
+  .site-cards:has(> :nth-child(4):last-child), .site-cards:has(> :nth-child(8):last-child) { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .site-doors:has(> :nth-child(3):last-child), .site-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1100px) {
+  .site-cards:has(> :nth-child(4):last-child), .site-cards:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, 1fr); }
+}
 .site-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none;
   background: rgba(var(--accent-rgb), .12); color: var(--accent); }
 .site-icon svg { width: 24px; height: 24px; }

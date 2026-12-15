@@ -590,7 +590,7 @@ def home_title(html: str) -> str:
     ``title-block-style: none`` still leaves Quarto's banner title in website pages, which would
     give the home two level-1 headings.
     """
-    if 'class="home-hero"' not in html:
+    if 'class="home-hero"' not in html and 'class="site-hero site-hero-home"' not in html:
         return html
     return _TITLE_BLOCK.sub("", html)
 
