@@ -5,6 +5,10 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The documentation site is built with CoreForge `v0.20.0` (`9f5438c`): hero, breadcrumbs, "On this page", search and the 404 page (`CF-DEC-014`).
+
 ### Fixed
 
 - The release SBOM step installs the pinned CoreForge before the package: CoreForge is not on
