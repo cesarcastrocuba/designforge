@@ -82,7 +82,7 @@ Quarto portal writes the others as HTML with the same classes:
 | Page not found | `site-404` | the generator (`404.html`) |
 | Buttons (teal; amber on the band) | `site-btn`, `site-btn-ghost` | the page |
 | Feature and link cards | `site-cards`, `site-card` | the page |
-| Doors: a home page's main paths | `site-door`, `site-door-dark` | the page |
+| Doors: a home page's main paths | `site-door` (dark: `site-card-dark`) | the page |
 | Questions | `site-qa` (a `<details>`) | the page |
 
 The books and the case sites keep their own reading look; they do not load these components.
