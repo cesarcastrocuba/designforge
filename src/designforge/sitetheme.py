@@ -5,9 +5,12 @@ a *site theme* folder. This module exports one for any DesignForge theme:
 
     python -m designforge.sitetheme export _theme [--theme handbook]
 
-writes ``site.css`` (the theme's variables, fonts and the documentation layout), the web fonts and
-their licences, ``favicon.svg`` and ``theme.json`` (the footer credit). The layout styles the
-classes of CoreForge's page template (``site-header``, ``site-nav``, ``callout``...).
+writes ``site.css`` (the theme's variables for both schemes, fonts, the documentation layout, the
+search dialog and the shared site components), the web fonts and their licences, ``favicon.svg``,
+``site.js`` and ``search-palette.js`` (theme toggle, phone menu, Copy buttons, reading progress and
+search, DF-DEC-005) and ``theme.json`` (the footer credit, the icons and the scripts to load). The
+layout styles the classes of CoreForge's page template (``site-header``, ``site-nav``,
+``site-hero``, ``callout``...).
 
     python -m designforge.sitetheme showcase docs/site [--theme handbook]
 
@@ -155,13 +158,64 @@ SHOWCASE: dict[str, tuple[str, str, Sequence[str]]] = {
 }
 
 
-def site_css() -> str:
-    """The active theme's variables and fonts, then the documentation layout."""
+SITE_SCRIPTS = ("site.js", "search-palette.js")
+"""The scripts a site theme ships, in the order a page loads them (``theme.json`` ``scripts``)."""
 
-    css = asset_text("site/docsite.css")
+
+def _metrics(css: str) -> str:
     for name, value in design.BOOK_METRICS.items():
         css = css.replace("{{" + name + "}}", value)
-    return design.portal_theme_css() + "\n" + css
+    return css
+
+
+def site_theme_css() -> str:
+    """Fonts and both schemes. ``html[data-theme]`` (the site's toggle) wins over the system."""
+
+    light = f"{design.css_variables('light')}\n{design._aliases('light')}"
+    dark = f"{design.css_variables('dark')}\n{design._aliases('dark')}"
+    return (
+        design.font_face_css("fonts/")
+        + f"\n:root{{\ncolor-scheme:light;\n{light}\n}}\n"
+        + "body{font-family:var(--font-sans);font-size:var(--body-size);color:var(--text);"
+        + "background:var(--canvas);line-height:var(--body-line)}\n"
+        + f":root[data-theme=dark]{{\ncolor-scheme:dark;\n{dark}\n}}\n"
+        + f"@media(prefers-color-scheme:dark){{\n:root:not([data-theme=light]){{\ncolor-scheme:dark;\n{dark}\n}}\n}}"
+    )
+
+
+def components_css() -> str:
+    """The shared site components (hero, crumbs, buttons, cards, doors, questions...): DF-DEC-005."""
+
+    return _metrics(asset_text("site/components.css"))
+
+
+def search_palette_css() -> str:
+    """The search dialog's styles, the same rules the Quarto sites carry in handbook.css."""
+
+    return _metrics(asset_text("html/search-palette.css"))
+
+
+def site_css() -> str:
+    """Fonts and both schemes, the type scale, the layout, the search dialog and the components."""
+
+    return "\n".join(
+        (
+            site_theme_css(),
+            design.scale_css(),
+            _metrics(asset_text("site/docsite.css")),
+            search_palette_css(),
+            components_css(),
+        )
+    )
+
+
+def site_js() -> str:
+    """The site behaviour script, with its two icons inlined."""
+
+    js = asset_text("site/site.js")
+    for name in ("clipboard", "check2"):
+        js = js.replace("{{icon-" + name + "}}", sitechrome.nav_icon(name))
+    return js
 
 
 def export_site_theme(out: Path, theme: str | Path | None = None) -> list[Path]:
@@ -174,6 +228,8 @@ def export_site_theme(out: Path, theme: str | Path | None = None) -> list[Path]:
         files.update({f"fonts/{k}": v for k, v in design.font_licenses().items()})
         files["site.css"] = site_css().encode("utf-8")
         files["favicon.svg"] = design.favicon_svg().encode("utf-8")
+        files["site.js"] = site_js().encode("utf-8")
+        files["search-palette.js"] = asset_text("html/search-palette.js").encode("utf-8")
         credit = f"Look: DesignForge, theme {loaded.id}"
         files["theme.json"] = (
             json.dumps(
@@ -181,6 +237,7 @@ def export_site_theme(out: Path, theme: str | Path | None = None) -> list[Path]:
                     "id": loaded.id,
                     "credit": credit,
                     "icons": {name: sitechrome.nav_icon(name) for name in sitechrome.NAV_ICONS},
+                    "scripts": list(SITE_SCRIPTS),
                 },
                 indent=2,
             )

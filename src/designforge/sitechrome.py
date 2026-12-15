@@ -674,6 +674,18 @@ NAV_ICONS = (
     "signpost-split",
     "box-seam",
     "chevron-down",
+    "search",
+    "circle-half",
+    "list",
+    "x-lg",
+    "clipboard",
+    "check2",
+    "arrow-right",
+    "shield-lock",
+    "journal-check",
+    "question-circle",
+    "rocket-takeoff",
+    "book-half",
 )
 """The Bootstrap Icons (1.13.1, MIT) that Quarto's navbar shows as a font, as inline SVG files, so
 a site without Quarto (CoreForge's docs-site generator) draws the same glyphs."""

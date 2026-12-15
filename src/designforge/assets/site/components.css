@@ -1,0 +1,147 @@
+/* DesignForge site components (DF-DEC-005): the parts every product site shares, whatever builds
+   it. CoreForge's docs-site generator draws the chrome parts (hero, crumbs, tools, contents, 404);
+   a Quarto portal or a forge's page generator writes the content parts (buttons, cards, doors,
+   questions) with the same classes. site.css carries this file after the layout; Quarto portals
+   load it as components.css. Books do not load it: their look is their own. */
+
+:root {
+  /* The dark band behind a hero; it stays dark in both schemes. */
+  --band: #0B3B3C;
+  --on-band: #F6F1E7;
+  --band-lead: #D6E7E4;
+  --band-soft: #8FC2BE;
+  --band-line: #3F7A7C;
+  --band-action: #E0A458;
+  --on-band-action: #1D2A2C;
+  /* The second accent (bronze): eyebrows, labels and figures beside the teal accent. */
+  --accent-2: var(--warn);
+  --site-max: 1240px;
+  --card-shadow: 0 1px 2px rgb(11 59 60 / .06);
+  --card-lift: 0 14px 34px rgb(11 59 60 / .16);
+}
+
+/* Hero: the page title, its lead and the breadcrumbs on a dark band across the window. */
+.site-hero { margin-inline: calc(50% - 50vw); background: var(--band); color: var(--on-band); }
+.site-main > .site-hero:first-child { margin-top: -2.5rem; margin-bottom: 2.5rem; }
+.site-hero-in { max-width: calc(var(--site-max) + 2 * {{gap-lg}}); margin: 0 auto; padding: 3.5rem {{gap-lg}} 4rem; }
+.site-hero h1, .site-main .site-hero h1 { color: var(--on-band); font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; font-weight: 700;
+  letter-spacing: -.02em; margin: .8rem 0 1rem; max-width: 22ch; border: 0; padding: 0; }
+.site-hero h1 em, .site-hero h1 span { color: var(--band-soft); font-style: normal; }
+.site-hero p, .site-main .site-hero p { color: var(--band-lead); font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 62ch; }
+.site-hero a:not(.site-btn) { color: var(--on-band); }
+.site-hero code { background: rgb(255 255 255 / .14); color: inherit; }
+.site-hero-home .site-hero-in { padding-block: 4.5rem 5rem; }
+.site-hero-home:has(+ .site-doors) .site-hero-in { padding-bottom: 9rem; }
+.site-hero-home h1, .site-main .site-hero-home h1 { font-size: clamp(2.6rem, 6vw, 4rem); max-width: 18ch; }
+.site-crumbs { font-family: var(--font-mono); font-size: .8rem; line-height: 1.4; color: var(--muted); margin: 0 0 .6rem; }
+.site-crumbs a { color: inherit; }
+.site-crumbs span + span::before, .site-crumbs a + span::before, .site-crumbs a + a::before { content: "/"; margin: 0 .45rem; opacity: .7; }
+.site-hero .site-crumbs, .site-hero .site-crumbs a { color: var(--band-soft); margin: 0; }
+.site-pill { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-mono); font-size: .8rem; color: var(--band-soft);
+  border: 1px solid var(--band-line); border-radius: 999px; padding: .35rem .9rem; }
+.site-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--band-action); }
+.site-eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); margin: 3rem 0 .25rem; }
+.site-eyebrow + h2 { margin-top: .25rem; }
+
+/* Buttons: teal on the page, amber on the dark band. */
+.site-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.5rem 0 0; }
+.site-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .7rem 1.25rem;
+  border-radius: 8px; border: 1px solid var(--accent-solid); background: var(--accent-solid); color: var(--on-solid); font-weight: 700;
+  font-size: .95rem; text-decoration: none; line-height: 1.2; }
+.site-btn:hover { text-decoration: none; filter: brightness(1.08); }
+.site-btn-ghost { background: transparent; color: var(--accent); }
+.site-hero .site-btn { background: var(--band-action); border-color: var(--band-action); color: var(--on-band-action); }
+.site-hero .site-btn-ghost { background: transparent; border-color: var(--band-soft); color: var(--on-band); }
+
+/* Cards: three kinds. A feature card explains, a link card leads to one page, a door is a main
+   path of the site and lifts out of the hero's band on a home page. */
+.site-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.25rem; margin: 1.5rem 0;
+  padding: 0; list-style: none; }
+.site-card { display: flex; flex-direction: column; gap: .7rem; margin: 0; padding: 1.5rem; max-width: none; background: var(--surface);
+  color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--card-shadow); }
+.site-card h3, .site-main .site-card h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.site-card p, .site-main .site-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+a.site-card { text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
+a.site-card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-3px); box-shadow: var(--card-lift); }
+.site-card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .9rem; padding-top: .9rem;
+  border-top: 1px solid var(--border); color: var(--accent); font-size: .9rem; font-weight: 600; }
+.site-card-foot svg { width: 16px; height: 16px; }
+.site-card-who { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
+.site-door { box-shadow: 0 10px 30px rgb(11 59 60 / .12); }
+.site-door-dark { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-solid); }
+.site-main .site-door-dark h3, .site-door-dark h3 { color: var(--on-solid); }
+.site-main .site-door-dark p, .site-door-dark p { color: color-mix(in srgb, var(--on-solid) 82%, transparent); }
+.site-door-dark .site-card-who { color: var(--band-action); }
+.site-door-dark .site-card-foot { color: var(--on-solid); border-color: color-mix(in srgb, var(--on-solid) 25%, transparent); }
+.site-hero + .site-doors, .site-hero + .site-cards.site-doors { margin-top: -6rem; position: relative; }
+.site-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none;
+  background: rgb(var(--accent-rgb) / .12); color: var(--accent); }
+.site-icon svg { width: 24px; height: 24px; }
+.site-door-dark .site-icon { background: rgb(255 255 255 / .14); color: var(--on-solid); }
+.site-tag { align-self: flex-start; font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px;
+  background: rgb(var(--accent-rgb) / .12); color: var(--accent); white-space: nowrap; }
+.site-chips { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .78rem; font-weight: 600; }
+.site-chips span { padding: .25rem .55rem; border-radius: 6px; background: var(--code); }
+
+/* Questions: a <details> card per question. */
+.site-qa { margin: .8rem 0; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--card-shadow); }
+.site-qa summary { cursor: pointer; list-style: none; padding: 1.1rem 3rem 1.1rem 1.3rem; font-weight: 650; font-size: 1.08rem; position: relative; color: var(--heading); }
+.site-qa summary::-webkit-details-marker { display: none; }
+.site-qa summary::after { content: "+"; position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--accent); }
+.site-qa[open] summary::after { content: "\2212"; }
+.site-qa[open] summary { border-bottom: 1px solid var(--border); }
+.site-qa > :not(summary) { margin: 1rem 1.3rem 1.2rem; color: var(--muted); }
+
+/* On this page: the sections of a long page, as a row of links under the hero. */
+.site-toc { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 2rem; padding: .9rem 1.1rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px; }
+.site-toc > span { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); margin-right: .4rem; }
+.site-toc a { font-size: .86rem; padding: .3rem .7rem; border-radius: 999px; background: rgb(var(--accent-rgb) / .08); color: var(--accent); text-decoration: none; }
+.site-toc a:hover { background: rgb(var(--accent-rgb) / .18); }
+
+/* Code: one light block with a border and a Copy button (site.js adds it). */
+.site-main pre { position: relative; }
+.site-copy { position: absolute; top: .5rem; right: .5rem; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .55rem;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--canvas); color: var(--muted); font: 500 .75rem/1 var(--font-sans);
+  cursor: pointer; opacity: .85; }
+.site-copy:hover, .site-copy:focus-visible { opacity: 1; color: var(--accent); border-color: var(--accent); }
+.site-copy svg { width: 13px; height: 13px; }
+
+/* Header tools: theme, search and, on a phone, the menu. Icon buttons, at the end of the bar. */
+.site-tools { display: flex; align-items: center; gap: 2px; }
+.site-tool { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 8px;
+  background: none; color: var(--text); cursor: pointer; }
+.site-tool:hover { background: var(--canvas); color: var(--accent); }
+.site-tool svg { width: 18px; height: 18px; }
+.site-menu-toggle { display: none; }
+
+/* Page not found. */
+.site-404 { text-align: center; padding: 3rem 0 4rem; }
+.site-404 b { display: block; font-family: var(--font-display); font-size: clamp(4rem, 12vw, 8rem); line-height: 1; color: var(--accent); }
+.site-404 .site-actions { justify-content: center; }
+
+/* Reading progress, at the top of the window. */
+.site-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  background: var(--accent-solid); z-index: var(--z-progress, 2000); pointer-events: none; }
+
+/* Page transitions between pages of the same site. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-main { view-transition-name: site-content; }
+  ::view-transition-old(site-content) { animation: 120ms ease-in both site-page-out; }
+  ::view-transition-new(site-content) { animation: 220ms ease-out both site-page-in; }
+  @keyframes site-page-out { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes site-page-in { from { opacity: 0; transform: translateY(8px); } }
+}
+
+@media (max-width: {{bp-navbar-collapse}}) {
+  html.js .site-menu-toggle { display: inline-flex; }
+  html.js .site-header:not([data-open]) .site-nav { display: none; }
+  .site-hero + .site-doors { margin-top: -4rem; }
+  .site-hero-home:has(+ .site-doors) .site-hero-in { padding-bottom: 7rem; }
+}
+@media print {
+  .site-tools, .site-copy, .site-progress { display: none; }
+  .site-hero { margin-inline: 0; background: none; color: var(--text); }
+}

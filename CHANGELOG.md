@@ -5,7 +5,27 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Shared site components (`DF-DEC-005`): `site/components.css` (hero with breadcrumbs, buttons,
+  feature and link cards, doors, questions, "On this page", Copy buttons, header tools, not-found
+  page, reading progress, page transitions, the dark band and the bronze second accent
+  `--accent-2`). The docs-site theme carries it in `site.css`; Quarto portals load it as
+  `components.css` (`designforge.quarto.STYLES`).
+- The site theme export writes `site.js` (theme toggle, phone menu, Copy buttons, reading progress)
+  and `search-palette.js`, and lists them in `theme.json` `scripts`; `site.css` carries the search
+  dialog, and `html[data-theme]` switches the scheme ahead of the system preference.
+- Twelve more Bootstrap Icons in the site theme (`search`, `circle-half`, `list`, `x-lg`,
+  `clipboard`, `check2`, `arrow-right`, `shield-lock`, `journal-check`, `question-circle`,
+  `rocket-takeoff`, `book-half`).
+
 ### Changed
+
+- Docs sites read wide: a 1240 px column, 17 px text without a measure, headings 48/28/20 px bold
+  with no rule above a section, nav links in ink with the current page in the accent, light code
+  blocks with a border and the Copy button. Changes every docs site's look.
+- The search dialog's rules move from `html/handbook.css` to `html/search-palette.css`;
+  `handbook.css` includes them, so the books' stylesheet is byte-identical.
 
 - Pins CoreForge v0.19.0 (`c4ab4f0`: security tests, blocking architecture and coverage checks, `PLAT-DEC-007`) where used; the generated blocks are refreshed. Releases attach a CycloneDX SBOM and build-provenance attestations; Architecture and Coverage now block.
 - CoreForge v0.18.0 and the documentation checks (`PLAT-DEC-008`): the hygiene "Documentation"
