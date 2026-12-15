@@ -15,6 +15,11 @@ use semantic versioning.
 - The site theme export writes `site.js` (theme toggle, phone menu, Copy buttons, reading progress)
   and `search-palette.js`, and lists them in `theme.json` `scripts`; `site.css` carries the search
   dialog, and `html[data-theme]` switches the scheme ahead of the system preference.
+- `sitechrome.hero_html` and `sitechrome.quarto_hero`: the shared hero for Quarto pages. A
+  rendered page's title block (title, subtitle or description, optional author and date facts)
+  moves into a full-width `site-hero` band between the navbar and the page's columns, with
+  breadcrumbs, extra facts and buttons; HandbookForge and DocForge use it for their portals and a
+  book's web home page.
 - Twelve more Bootstrap Icons in the site theme (`search`, `circle-half`, `list`, `x-lg`,
   `clipboard`, `check2`, `arrow-right`, `shield-lock`, `journal-check`, `question-circle`,
   `rocket-takeoff`, `book-half`).

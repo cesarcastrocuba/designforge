@@ -393,3 +393,36 @@ def test_nav_icons_are_inline_svg_and_hidden_from_assistive_tech() -> None:
         assert "currentColor" in svg and "\n" not in svg, name
     with pytest.raises(KeyError, match="unknown navbar icon"):
         sitechrome.nav_icon("rocket")
+
+
+QUARTO_PAGE = """<body><header id="quarto-header"></header>
+<div id="quarto-content" class="page-columns"><main id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title"><h1 class="title">Handbook <em>Authoring</em></h1>
+<p class="subtitle lead">A practical guide</p></div>
+<div class="quarto-title-meta"><div><div class="quarto-title-meta-heading">Author</div>
+<div class="quarto-title-meta-contents"><p>A. Writer</p></div></div>
+<div><div class="quarto-title-meta-heading">Published</div>
+<div class="quarto-title-meta-contents"><p class="date">December 2026</p></div></div></div>
+</header>
+<p>Body.</p></main></div></body>"""
+
+
+def test_quarto_hero_moves_the_title_block_into_a_full_width_band() -> None:
+    html = site_chrome.quarto_hero(
+        QUARTO_PAGE,
+        crumbs=[("Library", "https://e.org/"), ("Handbook", None)],
+        meta=True,
+        extra_meta=[("Edition", "1.0.0")],
+        actions=[("Start reading", "intro.html", False), ("Downloads", "dl.html", True)],
+        home=True,
+    )
+    assert "title-block-header" not in html
+    band = html[html.index('<section class="site-hero site-hero-home">') : html.index('<div id="quarto-content"')]
+    assert '<a href="https://e.org/">Library</a><span aria-current="page">Handbook</span>' in band
+    assert '<h1 class="title">Handbook <em>Authoring</em></h1><p class="site-hero-lead">A practical guide</p>' in band
+    assert "<dt>Author</dt><dd>A. Writer</dd>" in band and "<dt>Edition</dt><dd>1.0.0</dd>" in band
+    assert '<a class="site-btn site-btn-ghost" href="dl.html">Downloads</a>' in band
+    assert html.index("site-hero") < html.index("<p>Body.</p>")
+    assert site_chrome.quarto_hero(html) == html  # once only
+    assert site_chrome.quarto_hero("<p>no title</p>") == "<p>no title</p>"

@@ -29,6 +29,14 @@
 .site-hero h1 em, .site-hero h1 span { color: var(--band-soft); font-style: normal; }
 .site-hero p, .site-main .site-hero p { color: var(--band-lead); font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 62ch; }
 .site-hero a:not(.site-btn) { color: var(--on-band); }
+.site-hero-lead { color: var(--band-lead); font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 62ch; }
+.site-hero-meta { display: flex; flex-wrap: wrap; gap: .6rem 2.2rem; margin: 1.6rem 0 0; font-size: .92rem; color: var(--band-lead); }
+.site-hero-meta div { margin: 0; }
+.site-hero-meta dt { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--band-action); }
+.site-hero-meta dd { margin: .15rem 0 0; }
+/* Quarto pages: the band sits between the navbar and the page's columns. */
+body > .site-hero, #quarto-header + .site-hero, .site-hero:has(+ #quarto-content) { margin-inline: 0; }
+.site-hero h1.title, #quarto-content ~ * .site-hero h1 { color: var(--on-band); }
 .site-hero code, .site-main .site-hero :not(pre) > code { background: rgb(255 255 255 / .14); color: inherit; }
 .site-hero .site-actions, .site-main .site-hero .site-actions { margin-top: 1.75rem; max-width: none; }
 .site-hero-home .site-hero-in { padding-block: 4.5rem 5rem; }

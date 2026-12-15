@@ -844,3 +844,90 @@ def source_item(href: str, count: int | None = None, text: str = "Source") -> di
     number = "" if count is None else f' [★ {compact(count)}]{{.star-count aria-hidden="true"}}'
     # Quarto drops a navbar item's aria-label when it has no icon, so the name is visually hidden text.
     return {"text": f"[{text}]{{.source-link}}[{hidden}]{{.visually-hidden}}{number}", "href": href}
+
+
+# --- Shared hero for Quarto pages (DF-DEC-005) ------------------------------------------------
+
+_HERO_BLOCK = re.compile(r'<header id="title-block-header"[^>]*>.*?</header>\s*', re.S)
+_TITLE = re.compile(r'<h1 class="title"[^>]*>(.*?)</h1>', re.S)
+_SUBTITLE = re.compile(r'<p class="subtitle[^"]*">(.*?)</p>', re.S)
+_DESCRIPTION = re.compile(r'<div class="description">\s*(.*?)\s*</div>', re.S)
+_META = re.compile(
+    r'<div class="quarto-title-meta-heading">(.*?)</div>\s*<div class="quarto-title-meta-contents">(.*?)</div>',
+    re.S,
+)
+
+
+def hero_html(
+    title: str,
+    lead: str = "",
+    *,
+    crumbs: Sequence[tuple[str, str | None]] = (),
+    meta: Sequence[tuple[str, str]] = (),
+    actions: Sequence[tuple[str, str, bool]] = (),
+    home: bool = False,
+) -> str:
+    """The shared hero band: breadcrumbs, the title (HTML), a lead, facts and buttons.
+
+    ``crumbs`` are ``(text, href)`` pairs, the last one usually without a link; ``meta`` are
+    ``(label, value)`` facts; ``actions`` are ``(text, href, ghost)`` buttons. Text is escaped;
+    ``title`` and ``lead`` are HTML.
+    """
+
+    parts = []
+    if crumbs:
+        items = "".join(
+            f'<a href="{_attr(href)}">{escape(text)}</a>' if href else f'<span aria-current="page">{escape(text)}</span>'
+            for text, href in crumbs
+        )
+        parts.append(f'<nav class="site-crumbs" aria-label="Breadcrumb">{items}</nav>')
+    parts.append(f'<h1 class="title">{title}</h1>')
+    if lead:
+        parts.append(f'<p class="site-hero-lead">{lead}</p>')
+    if meta:
+        facts = "".join(f"<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>" for label, value in meta)
+        parts.append(f'<dl class="site-hero-meta">{facts}</dl>')
+    if actions:
+        buttons = "".join(
+            f'<a class="site-btn{" site-btn-ghost" if ghost else ""}" href="{_attr(href)}">{escape(text)}</a>'
+            for text, href, ghost in actions
+        )
+        parts.append(f'<p class="site-actions">{buttons}</p>')
+    kind = " site-hero-home" if home else ""
+    return f'<section class="site-hero{kind}"><div class="site-hero-in">{"".join(parts)}</div></section>\n'
+
+
+def quarto_hero(
+    html: str,
+    *,
+    crumbs: Sequence[tuple[str, str | None]] = (),
+    meta: bool = False,
+    extra_meta: Sequence[tuple[str, str]] = (),
+    actions: Sequence[tuple[str, str, bool]] = (),
+    home: bool = False,
+) -> str:
+    """Move a rendered Quarto page's title block into the shared hero, across the whole window.
+
+    The title, the subtitle (or the description) as the lead and, with ``meta``, the author and
+    date facts leave the title block; the band goes between the navbar and the page's columns.
+    A page without a title block, or one already done, is returned unchanged.
+    """
+
+    if 'class="site-hero' in html:
+        return html
+    block = _HERO_BLOCK.search(html)
+    anchor = html.find('<div id="quarto-content"')
+    if not block or anchor < 0:
+        return html
+    header = block.group(0)
+    title = _TITLE.search(header)
+    if not title:
+        return html
+    lead_match = _SUBTITLE.search(header) or _DESCRIPTION.search(header)
+    lead = " ".join(lead_match.group(1).split()) if lead_match else ""
+    facts = [(plain_text(k), plain_text(v)) for k, v in _META.findall(header)] if meta else []
+    facts = [(k, v) for k, v in facts if k and v] + list(extra_meta)
+    band = hero_html(title.group(1).strip(), lead, crumbs=crumbs, meta=facts, actions=actions, home=home)
+    html = html[: block.start()] + html[block.end() :]
+    anchor = html.find('<div id="quarto-content"')
+    return html[:anchor] + band + html[anchor:]
