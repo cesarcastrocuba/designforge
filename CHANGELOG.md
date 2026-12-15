@@ -9,13 +9,13 @@ use semantic versioning.
 
 - CoreForge `v0.20.0` (`9f5438c`) everywhere it is pinned; the documentation site gets its hero, breadcrumbs, "On this page", search and the 404 page (`CF-DEC-014`).
 
+## [0.9.1] - 2026-12-15
+
 ### Fixed
 
-- The release SBOM step installs the pinned CoreForge before the package: CoreForge is not on
-  PyPI, so `pip install .` alone could not resolve it and the 0.9.0 release run stopped before
-  tagging.
-- A card's title may be an `h2` as well as an `h3`, so the doors right under a page's `h1` keep the
-  heading outline whole.
+- Accessibility of the shared site components, found by HandbookForge's visual audit: the label of a
+  dark card is in the card's text colour (contrast was 3.5:1 light and 2.4:1 dark), the hero's fact
+  labels are 12 px (were 11.2 px) and breadcrumb links are at least 24 px tall.
 
 ## [0.9.0] - 2026-12-15
 
@@ -52,6 +52,14 @@ use semantic versioning.
   `CONTRIBUTING.md` and a Documentation line in the pull request template.
 - Pins CoreForge v0.17.0 (`5e2e9eb`); the CONTRIBUTING stack table is regenerated. The code tier runs the "Architecture" and "Coverage" jobs of the platform's testing strategy (`PLAT-DEC-007`), report-only; CONTRIBUTING describes them.
 - Pins CoreForge v0.16.0 (`238e733`) and DesignForge v0.8.0 (`f9650df`) where used; the CONTRIBUTING stack table is regenerated.
+
+### Fixed
+
+- The release SBOM step installs the pinned CoreForge before the package: CoreForge is not on
+  PyPI, so `pip install .` alone could not resolve it and the first 0.9.0 release run stopped
+  before tagging.
+- A card's title may be an `h2` as well as an `h3`, so the doors right under a page's `h1` keep the
+  heading outline whole.
 
 ## [0.8.0] - 2026-12-12
 

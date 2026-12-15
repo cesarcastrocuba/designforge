@@ -32,7 +32,7 @@
 .site-hero-lead { color: var(--band-lead); font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 62ch; }
 .site-hero-meta { display: flex; flex-wrap: wrap; gap: .6rem 2.2rem; margin: 1.6rem 0 0; font-size: .92rem; color: var(--band-lead); }
 .site-hero-meta div { margin: 0; }
-.site-hero-meta dt { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--band-action); }
+.site-hero-meta dt { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--band-action); }
 .site-hero-meta dd { margin: .15rem 0 0; }
 /* Quarto pages: the band sits between the navbar and the page's columns. */
 body > .site-hero, #quarto-header + .site-hero, .site-hero:has(+ #quarto-content) { margin-inline: 0; }
@@ -46,7 +46,7 @@ body > .site-hero, #quarto-header + .site-hero, .site-hero:has(+ #quarto-content
 .site-hero-home:has(+ .site-doors) .site-hero-in { padding-bottom: 9rem; }
 .site-hero-home h1, .site-main .site-hero-home h1 { font-size: clamp(2.6rem, 6vw, 4rem); max-width: 18ch; }
 .site-crumbs { font-family: var(--font-mono); font-size: .8rem; line-height: 1.4; color: var(--muted); margin: 0 0 .6rem; }
-.site-crumbs a { color: inherit; }
+.site-crumbs a { color: inherit; display: inline-block; padding-block: .3rem; }
 .site-crumbs span + span::before, .site-crumbs a + span::before, .site-crumbs a + a::before { content: "/"; margin: 0 .45rem; opacity: .7; }
 .site-hero .site-crumbs, .site-hero .site-crumbs a { color: var(--band-soft); margin: 0; }
 .site-pill { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-mono); font-size: .8rem; color: var(--band-soft);
@@ -99,7 +99,7 @@ a.site-card:hover { text-decoration: none; border-color: var(--accent); transfor
 .site-card-dark { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--on-solid); }
 .site-main .site-card-dark :is(h2, h3), .site-card-dark :is(h2, h3) { color: var(--on-solid); }
 .site-main .site-card-dark p, .site-card-dark p { color: color-mix(in srgb, var(--on-solid) 82%, transparent); }
-.site-card-dark .site-card-who { color: var(--band-action); }
+.site-card-dark .site-card-who { color: var(--on-solid); }
 .site-card-dark .site-card-foot { color: var(--on-solid); border-color: color-mix(in srgb, var(--on-solid) 25%, transparent); }
 .site-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
 .site-hero + .site-doors { margin-top: -6rem; position: relative; }
