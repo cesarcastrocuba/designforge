@@ -10,6 +10,8 @@ use semantic versioning.
 - The release SBOM step installs the pinned CoreForge before the package: CoreForge is not on
   PyPI, so `pip install .` alone could not resolve it and the 0.9.0 release run stopped before
   tagging.
+- A card's title may be an `h2` as well as an `h3`, so the doors right under a page's `h1` keep the
+  heading outline whole.
 
 ## [0.9.0] - 2026-12-15
 
