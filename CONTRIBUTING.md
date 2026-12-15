@@ -55,7 +55,7 @@ the Documentation check fails when they drift (`PLAT-DEC-008`).
 
 | Product | Version |
 | --- | --- |
-| DesignForge (this repository) | 0.8.0 |
+| DesignForge (this repository) | 0.9.0 |
 | CoreForge | v0.19.0 |
 <!-- coreforge:versions:end -->
 

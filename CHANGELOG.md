@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-15
+
 ### Added
 
 - Shared site components (`DF-DEC-005`): `site/components.css` (hero with breadcrumbs, buttons,
