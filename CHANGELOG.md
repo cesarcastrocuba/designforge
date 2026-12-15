@@ -5,6 +5,12 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- The release SBOM step installs the pinned CoreForge before the package: CoreForge is not on
+  PyPI, so `pip install .` alone could not resolve it and the 0.9.0 release run stopped before
+  tagging.
+
 ## [0.9.0] - 2026-12-15
 
 ### Added

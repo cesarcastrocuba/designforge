@@ -39,4 +39,7 @@ jobs:
         pyproject.toml
         src/designforge/__init__.py
       # A CycloneDX SBOM of the released package, attached and attested (CoreForge CF-DEC-013).
-      sbom-install: python -m pip install .
+      # CoreForge is not on PyPI: install the pinned release first so `.` resolves its dependency.
+      sbom-install: >-
+        python -m pip install
+        "coreforge @ git+https://github.com/cesarcastrocuba/coreforge@c4ab4f01ca9819c9e5212117caf9191abb1bcae2" .
