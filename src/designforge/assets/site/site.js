@@ -12,17 +12,17 @@
   /* Theme: light or dark, stored per site; without a stored choice the system preference holds. */
   const dark = () => root.dataset.theme === 'dark'
     || (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelectorAll('[data-site-theme]').forEach((button) => {
-    const label = () => button.setAttribute('aria-pressed', String(dark()));
+  const buttons = document.querySelectorAll('[data-site-theme]');
+  const label = () => buttons.forEach((button) => button.setAttribute('aria-pressed', String(dark())));
+  /* theme-transition.js wraps this in the circle reveal the Quarto sites use; alone, it is instant. */
+  window.siteToggleTheme = () => {
+    const next = dark() ? 'light' : 'dark';
+    root.dataset.theme = next;
     label();
-    button.addEventListener('click', () => {
-      const next = dark() ? 'light' : 'dark';
-      const apply = () => { root.dataset.theme = next; label(); };
-      try { localStorage.setItem(KEY, next); } catch (error) { /* private mode: not stored */ }
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (document.startViewTransition && !reduce) document.startViewTransition(apply); else apply();
-    });
-  });
+    try { localStorage.setItem(KEY, next); } catch (error) { /* private mode: not stored */ }
+  };
+  label();
+  buttons.forEach((button) => button.addEventListener('click', () => window.siteToggleTheme()));
 
   /* Phone menu: the toggle shows and hides the navigation; Escape closes it. */
   const header = document.querySelector('.site-header');
@@ -60,16 +60,4 @@
     pre.append(button);
   });
 
-  /* Reading progress: a thin bar that fills as the page scrolls; only on pages that scroll. */
-  const bar = document.createElement('div');
-  bar.className = 'site-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.append(bar);
-  const progress = () => {
-    const room = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (room > 0 ? Math.min(1, window.scrollY / room) : 0) + ')';
-  };
-  window.addEventListener('scroll', progress, { passive: true });
-  window.addEventListener('resize', progress);
-  progress();
 })();

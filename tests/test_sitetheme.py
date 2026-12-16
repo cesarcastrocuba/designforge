@@ -40,7 +40,7 @@ def test_export_writes_a_complete_site_theme(tmp_path: Path) -> None:
     assert meta == {
         "id": "handbook",
         "credit": "Look: DesignForge, theme handbook",
-        "scripts": ["site.js", "search-palette.js"],
+        "scripts": ["site.js", "theme-transition.js", "search-palette.js"],
     }
     for script in sitetheme.SITE_SCRIPTS:
         assert script in names
@@ -139,7 +139,6 @@ def test_site_css_carries_the_shared_components_and_the_search_dialog() -> None:
         "site-tools",
         "site-menu-toggle",
         "site-404",
-        "site-progress",
         "search-palette-dialog",
     ):
         assert f".{name}" in css, name
@@ -166,3 +165,31 @@ def test_site_script_inlines_its_icons() -> None:
     js = sitetheme.site_js()
     assert "{{" not in js
     assert js.count("<svg") == 2
+
+
+def test_site_and_reading_css_share_one_motion_layer():
+    """DF-DEC-006: the docs sites and the Quarto sites carry the same motion rules."""
+    from designforge import design
+
+    motion = design.motion_css()
+    assert "{{" not in motion
+    assert motion in sitetheme.site_css()
+    reading = design.reading_css()
+    assert "@include" not in reading and "{{" not in reading
+    for rule in ("animation-timeline: scroll(root block)", ".site-cards > .site-card",
+                 "[data-site-theme]", "view-transition-name: site-content",
+                 "html.handbook-theme-transition .site-main"):
+        assert rule in motion, rule
+        assert rule in reading, rule
+    assert ".site-progress" not in sitetheme.site_css()
+
+
+def test_theme_reveal_wraps_both_toggles():
+    from designforge import design
+
+    js = design.theme_transition_js()
+    assert ".quarto-color-scheme-toggle, [data-site-theme]" in js
+    assert "window.siteToggleTheme" in js
+    site = sitetheme.site_js()
+    assert "window.siteToggleTheme = " in site
+    assert "startViewTransition" not in site and "site-progress" not in site

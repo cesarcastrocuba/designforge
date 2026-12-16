@@ -26,14 +26,7 @@
   ::view-transition-group(root) { animation: none; }
   ::view-transition-old(handbook-content) { animation: {{motion-page-out-ms}} {{motion-page-easing}} both handbook-page-out; }
   ::view-transition-new(handbook-content) { animation: {{motion-page-in-ms}} {{motion-page-easing}} both handbook-page-in; }
-  @keyframes handbook-page-out {
-    from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY({{motion-entry-px}}); }
-  }
-  @keyframes handbook-page-in {
-    from { opacity: 0; transform: translateY(calc(-1 * {{motion-entry-px}})); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  /* handbook-page-out and handbook-page-in are in motion.css. */
   /* The 0118 theme reveal animates the whole root in a circle. Keep the content in the root
      snapshot for that same-document transition so the circle also reveals the content. */
   /* The phone bars are groups of their own (change 0130): a named group paints above the root, so
@@ -56,141 +49,7 @@
   @view-transition { navigation: none; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* A mode change is interaction feedback, not a first-paint palette animation. */
-  :root:has(.quarto-color-scheme-toggle:is(:hover, :focus)) :is(
-    body, #quarto-header, .navbar, .sidebar, #title-block-header, footer.footer, .nav-footer,
-    .callout, .callout-title, .callout-title-container, .book, .book p, .cover, .tag, #results,
-    h1, h2, h3, h4, h5, h6, figcaption, caption, code, pre, .sourceCode, .sourceCode span, tr, td, th, input, select) {
-    transition: color {{motion-fast-ms}} {{motion-easing}}, background-color {{motion-fast-ms}} {{motion-easing}},
-                border-color {{motion-fast-ms}} {{motion-easing}}, outline-offset {{motion-fast-ms}} {{motion-easing}},
-                box-shadow {{motion-fast-ms}} {{motion-easing}}, translate {{motion-fast-ms}} {{motion-easing}};
-  }
-  a, button, summary {
-    transition: color {{motion-fast-ms}} {{motion-easing}}, background-color {{motion-fast-ms}} {{motion-easing}},
-                outline-offset {{motion-fast-ms}} {{motion-easing}}, box-shadow {{motion-fast-ms}} {{motion-easing}},
-                translate {{motion-fast-ms}} {{motion-easing}};
-  }
-  input, select {
-    transition: outline-offset {{motion-fast-ms}} {{motion-easing}}, box-shadow {{motion-fast-ms}} {{motion-easing}};
-  }
-  main a:not(.btn):not(.fmt):not(.anchorjs-link):not(.site-card):not(.handbook-track-item > a) {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: left bottom;
-    background-repeat: no-repeat;
-    background-size: 0 {{motion-underline-px}};
-    transition: color {{motion-fast-ms}} {{motion-easing}}, background-size {{motion-fast-ms}} {{motion-easing}};
-  }
-  main a:not(.btn):not(.fmt):not(.anchorjs-link):not(.site-card):not(.handbook-track-item > a):is(:hover, :focus-visible) { background-size: 100% {{motion-underline-px}}; }
-  main :is(.btn, .fmt, button):is(:hover, :focus-visible) { translate: 0 calc(-1 * {{motion-lift-px}}); }
-  .sidebar-item-container a, #TOC a {
-    transition: color {{motion-fast-ms}} {{motion-easing}}, background-color {{motion-fast-ms}} {{motion-easing}},
-                border-color {{motion-fast-ms}} {{motion-easing}};
-  }
-  input:focus-visible { box-shadow: 0 0 0 {{motion-underline-px}} var(--accent); }
-  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
-    details::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      transition: block-size {{motion-normal-ms}} {{motion-easing}},
-                  content-visibility {{motion-normal-ms}} {{motion-easing}} allow-discrete;
-    }
-    details[open]::details-content { block-size: auto; }
-  }
-
-  /* Keep the established cover entrance and its resting compositing unchanged. */
-  @supports (animation-timeline: view()) {
-    @keyframes handbook-cover-reveal {
-      from { opacity: 0; transform: translateY({{motion-cover-entry-px}}); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .handbook-cover {
-      animation: handbook-cover-reveal {{motion-progress-easing}} both;
-      animation-timeline: view();
-      animation-range: entry 0% entry {{motion-cover-entry-end-percent}}%;
-    }
-  }
-
-  /* View progress triggers play a clock animation once; scrolling back cannot rewind it. A whole
-     section is never revealed (change 0142): until its trigger fires it is held at its first frame,
-     so a jump that the trigger missed left every paragraph of the section invisible. */
-  @supports (animation-timeline: view()) and (animation-trigger: --handbook-reveal play-once) {
-    @property --handbook-reveal-alpha { syntax: "<number>"; inherits: false; initial-value: 1; }
-    @property --handbook-reveal-offset { syntax: "<number>"; inherits: false; initial-value: 0; }
-    @keyframes handbook-object-reveal {
-      from { position: relative; --handbook-reveal-alpha: 0; --handbook-reveal-offset: 1; }
-      to { position: relative; --handbook-reveal-alpha: 1; --handbook-reveal-offset: 0; }
-    }
-    @keyframes handbook-reveal {
-      from { opacity: 0; transform: translateY({{motion-entry-px}}); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    main .callout, main figure, main table:has(caption), .card {
-      trigger-scope: --handbook-reveal;
-      timeline-trigger: --handbook-reveal view() cover 0% cover 100%;
-      animation: handbook-reveal {{motion-reveal-ms}} {{motion-enter-easing}};
-      animation-trigger: --handbook-reveal play-once;
-    }
-    /* Position only during entry; positioned mobile callouts lost outside list markers at rest. */
-    main .callout, main figure, main table:has(caption), #book-grid > .book {
-      opacity: var(--handbook-reveal-alpha);
-      top: calc({{motion-entry-px}} * var(--handbook-reveal-offset));
-    }
-    main .callout, main figure, main table:has(caption) { animation-name: handbook-object-reveal; }
-    .card { animation-fill-mode: forwards; }
-    #book-grid > .book { animation: handbook-object-reveal {{motion-reveal-ms}} {{motion-enter-easing}} backwards; }
-    @supports (animation-delay: calc(sibling-index() * {{motion-stagger-ms}})) {
-      #book-grid > .book { animation-delay: calc(min(sibling-index() - 1, {{motion-stagger-limit}}) * {{motion-stagger-ms}}); }
-    }
-  }
-  @supports (animation-timeline: scroll()) {
-    @keyframes handbook-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0 0 auto;
-      height: {{progress-height}};
-      background: linear-gradient(to right, var(--accent-solid), var(--accent));
-      z-index: var(--z-progress);
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: handbook-progress {{motion-progress-easing}} both;
-      animation-timeline: scroll(root block);
-      pointer-events: none;
-    }
-  }
-
-  #book-grid > .book {
-    transition: translate {{motion-fast-ms}} {{motion-easing}}, box-shadow {{motion-fast-ms}} {{motion-easing}};
-  }
-  #book-grid > .book:is(:hover, :has(:focus-visible)) { translate: 0 calc(-1 * {{motion-lift-px}}); box-shadow: {{motion-shadow}}; }
-  .book:is(:hover, :has(:focus-visible)) .cover { position: relative; overflow: clip; }
-  .book .cover::after {
-    content: "";
-    display: none;
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--on-solid) {{motion-highlight-percent}}%, transparent), transparent);
-    opacity: 0;
-  }
-  @keyframes handbook-sweep {
-    from { opacity: 0; translate: calc(-1 * {{motion-sweep-percent}}%) 0; }
-    50% { opacity: 1; }
-    to { opacity: 0; translate: {{motion-sweep-percent}}% 0; }
-  }
-  .book:is(:hover, :has(:focus-visible)) .cover::after {
-    display: block;
-    animation: handbook-sweep {{motion-sweep-ms}} {{motion-easing}};
-  }
-  @keyframes handbook-count { from { color: var(--accent); } }
-  #quarto-document-content:has(#search:focus-visible) #results,
-  #quarto-document-content:has(button:not([data-filter="all"])[aria-pressed="true"]) #results {
-    animation: handbook-count {{motion-normal-ms}} {{motion-easing}};
-  }
-}
+/* @include motion.css */
 
 /* Quarto repeats book.description in the title block; the cover has its own summary. */
 .quarto-title-block .description { display: none; }

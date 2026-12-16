@@ -77,8 +77,10 @@ Quarto portal writes the others as HTML with the same classes:
 | --- | --- | --- |
 | Hero with breadcrumbs, on a dark band | `site-hero`, `site-crumbs` | the generator, from a page's `# title` and first paragraph |
 | On this page | `site-toc` | the generator, on a page with five `##` sections or more |
-| Header tools: theme, search (Ctrl+K or /), phone menu | `site-tools`, `site-tool` | the generator, with `site.js` and `search-palette.js` |
-| Copy button on code, reading progress | `site-copy`, `site-progress` | `site.js` |
+| Header tools: theme (revealed in a circle), search (Ctrl+K or /), phone menu | `site-tools`, `site-tool` | the generator, with `site.js`, `theme-transition.js` and `search-palette.js` |
+| Copy button on code | `site-copy` | `site.js` |
+| Motion: page transition, scroll reveals, link underline, button lift, reading progress | (shared `motion.css`, also in the Quarto sites' `reading.css`) | `site.css` (`DF-DEC-006`) |
+| A diagram that turns to light lines in dark mode | `site-diagram` (on the `<figure>`) | the page |
 | Page not found | `site-404` | the generator (`404.html`) |
 | Buttons (teal; amber on the band) | `site-btn`, `site-btn-ghost` | the page |
 | Feature and link cards | `site-cards`, `site-card` | the page |

@@ -158,7 +158,7 @@ SHOWCASE: dict[str, tuple[str, str, Sequence[str]]] = {
 }
 
 
-SITE_SCRIPTS = ("site.js", "search-palette.js")
+SITE_SCRIPTS = ("site.js", "theme-transition.js", "search-palette.js")
 """The scripts a site theme ships, in the order a page loads them (``theme.json`` ``scripts``)."""
 
 
@@ -205,6 +205,7 @@ def site_css() -> str:
             _metrics(asset_text("site/docsite.css")),
             search_palette_css(),
             components_css(),
+            design.motion_css(),
         )
     )
 
@@ -230,6 +231,7 @@ def export_site_theme(out: Path, theme: str | Path | None = None) -> list[Path]:
         files["favicon.svg"] = design.favicon_svg().encode("utf-8")
         files["site.js"] = site_js().encode("utf-8")
         files["search-palette.js"] = asset_text("html/search-palette.js").encode("utf-8")
+        files["theme-transition.js"] = design.theme_transition_js().encode("utf-8")
         credit = f"Look: DesignForge, theme {loaded.id}"
         files["theme.json"] = (
             json.dumps(

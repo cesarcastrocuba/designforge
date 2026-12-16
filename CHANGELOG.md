@@ -5,6 +5,24 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- One motion layer for every site (`DF-DEC-006`): `html/motion.css` (moved out of `reading.css`, which
+  includes it) is also in the docs-site `site.css`, so the platform and the CoreForge, DesignForge,
+  DiagramForge and MediaForge sites get the Quarto sites' theme reveal in a circle from the toggle
+  (`theme-transition.js`, now in the site theme for both toggles), link underline, button lift,
+  animated `details`, scroll reveal of callouts, figures, tables and cards, and the CSS progress bar.
+  Quarto portals also reveal `site-card` grids. Books render as before.
+
+### Added
+
+- `site-diagram`: a figure of a DiagramForge diagram turns to light lines in dark mode.
+
+### Removed
+
+- `site.js`'s own progress bar and theme fade, and `site-progress` and the docs-site page
+  transition in `components.css`: `motion.css` replaces them.
+
 ### Removed
 
 - The portal's old guide cards (`.guide-grid`, `.guide-card`, `.guide-title`, `.guide-description`,

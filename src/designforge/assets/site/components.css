@@ -162,19 +162,7 @@ a.site-card:hover { text-decoration: none; border-color: var(--accent); transfor
 .site-404 b { display: block; font-family: var(--font-display); font-size: clamp(4rem, 12vw, 8rem); line-height: 1; color: var(--accent); }
 .site-404 .site-actions { justify-content: center; }
 
-/* Reading progress, at the top of the window. */
-.site-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
-  background: var(--accent-solid); z-index: var(--z-progress, 2000); pointer-events: none; }
-
-/* Page transitions between pages of the same site. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  .site-main { view-transition-name: site-content; }
-  ::view-transition-old(site-content) { animation: 120ms ease-in both site-page-out; }
-  ::view-transition-new(site-content) { animation: 220ms ease-out both site-page-in; }
-  @keyframes site-page-out { to { opacity: 0; transform: translateY(-6px); } }
-  @keyframes site-page-in { from { opacity: 0; transform: translateY(8px); } }
-}
+/* Motion (theme reveal, page transition, reveals, progress bar) is shared: html/motion.css. */
 
 @media (max-width: {{bp-navbar-collapse}}) {
   html.js .site-menu-toggle { display: inline-flex; }
@@ -183,6 +171,15 @@ a.site-card:hover { text-decoration: none; border-color: var(--accent); transfor
   .site-hero-home:has(+ .site-doors) .site-hero-in { padding-bottom: 7rem; }
 }
 @media print {
-  .site-tools, .site-copy, .site-progress { display: none; }
+  .site-tools, .site-copy { display: none; }
   .site-hero { margin-inline: 0; background: none; color: var(--text); }
+}
+
+/* A diagram drawn for a light page (DiagramForge's transparent style) turns to light lines in dark
+   mode, as the books' figures do (handbook.css, handbook-raster). */
+@media screen {
+  :root[data-theme=dark] .site-diagram img, body.quarto-dark .site-diagram img { filter: invert(1) hue-rotate(180deg); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]):not(:has(body.quarto-light)) .site-diagram img { filter: invert(1) hue-rotate(180deg); }
+  }
 }
