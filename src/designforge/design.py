@@ -546,9 +546,8 @@ def page_transition_js() -> str:
     return asset_text("html/page-transition.js")
 
 
-def reading_css() -> str:
-    """Expand the packaged reading controls from central geometry and motion tokens."""
-    css = asset_text("html/reading.css")
+def _motion_values() -> dict[str, str]:
+    """The reading geometry and the motion tokens, as the ``{{name}}`` substitutions of the CSS."""
     tokens = load_tokens()
     values = dict(READING_METRICS)
     for name, value in tokens["motion"].items():
@@ -560,9 +559,26 @@ def reading_css() -> str:
     red, green, blue = (int(shadow["color"][offset:offset + 2], 16) for offset in (1, 3, 5))
     geometry = " ".join(str(shadow[name]) + "px" for name in ("x_px", "y_px", "blur_px", "spread_px"))
     values["motion-shadow"] = geometry + f" rgb({red} {green} {blue} / {shadow['alpha']})"
-    for name, value in values.items():
+    return values
+
+
+def _expand_motion(css: str) -> str:
+    for name, value in _motion_values().items():
         css = css.replace("{{" + name + "}}", value)
-    return scale_css() + "\n" + css
+    return css
+
+
+def motion_css() -> str:
+    """The shared motion of every site (DF-DEC-006), expanded from the motion tokens."""
+    return _expand_motion(asset_text("html/motion.css"))
+
+
+def reading_css() -> str:
+    """Expand the packaged reading controls from central geometry and motion tokens."""
+    css = asset_text("html/reading.css").replace(
+        "/* @include motion.css */\n", asset_text("html/motion.css")
+    )
+    return scale_css() + "\n" + _expand_motion(css)
 
 
 def favicon_svg() -> str:

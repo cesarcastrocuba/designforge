@@ -1,6 +1,7 @@
-/* Reveal a theme change in a circle that grows from the toggle button. Quarto owns the stored
-   preference, the toggle icon and the two stylesheets; this script only wraps its toggle so the
-   whole theme change becomes one root view transition. A browser without View Transitions, or a
+/* Reveal a theme change in a circle that grows from the toggle button, on every site of the theme
+   (DF-DEC-006). On a Quarto site Quarto owns the stored preference, the toggle icon and the two
+   stylesheets; on a docs site site.js owns them (window.siteToggleTheme). This script only wraps
+   the toggle so the whole theme change becomes one root view transition. A browser without View Transitions, or a
    reader who asks for reduced motion, gets Quarto's normal instant switch. The content-only
    cross-document page transition is CSS in reading.css; the theme class keeps the content in the
    root snapshot for this same-document reveal. */
@@ -13,11 +14,9 @@
   const themeClass = 'handbook-theme-transition';
   let switching = false;
 
-  const applyTheme = () => {
-    if (typeof window.quartoToggleColorScheme !== 'function') return false;
-    window.quartoToggleColorScheme();
-    return true;
-  };
+  const TOGGLES = '.quarto-color-scheme-toggle, [data-site-theme]';
+  const toggleFor = (button) => (button.matches('[data-site-theme]')
+    ? window.siteToggleTheme : window.quartoToggleColorScheme);
 
   const centre = (button) => {
     const box = button.getBoundingClientRect();
@@ -30,7 +29,7 @@
     return { x, y, radius };
   };
 
-  const reveal = (button) => {
+  const reveal = (button, applyTheme) => {
     const { x, y, radius } = centre(button);
     document.documentElement.classList.add(themeClass);
     let transition;
@@ -61,10 +60,9 @@
 
   document.addEventListener('click', (event) => {
     if (event.button !== 0) return;
-    const target = event.target instanceof Element
-      ? event.target.closest('.quarto-color-scheme-toggle')
-      : null;
-    if (!target || typeof window.quartoToggleColorScheme !== 'function') return;
+    const target = event.target instanceof Element ? event.target.closest(TOGGLES) : null;
+    const applyTheme = target ? toggleFor(target) : null;
+    if (typeof applyTheme !== 'function') return;
     event.preventDefault();
     event.stopImmediatePropagation();
     if (switching) return;
@@ -72,6 +70,6 @@
       applyTheme();
       return;
     }
-    reveal(target);
+    reveal(target, () => { applyTheme(); });
   }, true);
 })();
