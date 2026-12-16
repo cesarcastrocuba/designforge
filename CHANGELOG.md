@@ -5,6 +5,13 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- A `site-card` below the fold was held invisible until its scroll trigger fired (0.9.2 put card grids
+  on the staggered object reveal): a jump, a print or a full-page capture showed empty space, and
+  HandbookForge's visual audit measured contrast 1:1. Site cards now only rise into place when
+  they scroll into view; they never fade, so they are always visible.
+
 ## [0.9.2] - 2026-12-16
 
 ### Changed

@@ -176,7 +176,8 @@ def test_site_and_reading_css_share_one_motion_layer():
     assert motion in sitetheme.site_css()
     reading = design.reading_css()
     assert "@include" not in reading and "{{" not in reading
-    for rule in ("animation-timeline: scroll(root block)", ".site-cards > .site-card",
+    assert ".site-cards > .site-card" not in motion  # never held invisible before its trigger
+    for rule in ("animation-timeline: scroll(root block)", "@keyframes site-card-rise",
                  "[data-site-theme]", "view-transition-name: site-content",
                  "html.handbook-theme-transition .site-main"):
         assert rule in motion, rule

@@ -72,22 +72,32 @@
       from { opacity: 0; transform: translateY({{motion-entry-px}}); }
       to { opacity: 1; transform: translateY(0); }
     }
-    main .callout, main figure, main table:has(caption), .card, .site-card {
+    main .callout, main figure, main table:has(caption), .card {
       trigger-scope: --handbook-reveal;
       timeline-trigger: --handbook-reveal view() cover 0% cover 100%;
       animation: handbook-reveal {{motion-reveal-ms}} {{motion-enter-easing}};
       animation-trigger: --handbook-reveal play-once;
     }
     /* Position only during entry; positioned mobile callouts lost outside list markers at rest. */
-    main .callout, main figure, main table:has(caption), #book-grid > .book, .site-cards > .site-card {
+    main .callout, main figure, main table:has(caption), #book-grid > .book {
       opacity: var(--handbook-reveal-alpha);
       top: calc({{motion-entry-px}} * var(--handbook-reveal-offset));
     }
     main .callout, main figure, main table:has(caption) { animation-name: handbook-object-reveal; }
     .card { animation-fill-mode: forwards; }
-    #book-grid > .book, .site-cards > .site-card { animation: handbook-object-reveal {{motion-reveal-ms}} {{motion-enter-easing}} backwards; }
+    #book-grid > .book { animation: handbook-object-reveal {{motion-reveal-ms}} {{motion-enter-easing}} backwards; }
     @supports (animation-delay: calc(sibling-index() * {{motion-stagger-ms}})) {
-      #book-grid > .book, .site-cards > .site-card { animation-delay: calc(min(sibling-index() - 1, {{motion-stagger-limit}}) * {{motion-stagger-ms}}); }
+      #book-grid > .book { animation-delay: calc(min(sibling-index() - 1, {{motion-stagger-limit}}) * {{motion-stagger-ms}}); }
+    }
+    /* A site card only rises into place, it never fades: a triggered animation holds its first frame
+       until the card scrolls into view, and a card held at opacity 0 would be missing from a jump, a
+       print or a full-page capture. */
+    @keyframes site-card-rise { from { translate: 0 calc(3 * {{motion-entry-px}}); } }
+    .site-card {
+      trigger-scope: --site-card-rise;
+      timeline-trigger: --site-card-rise view() cover 0% cover 100%;
+      animation: site-card-rise {{motion-normal-ms}} {{motion-enter-easing}};
+      animation-trigger: --site-card-rise play-once;
     }
   }
   @supports (animation-timeline: scroll()) {
