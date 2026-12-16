@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-16
+
 ### Changed
 
 - One motion layer for every site (`DF-DEC-006`): `html/motion.css` (moved out of `reading.css`, which
@@ -13,6 +15,7 @@ use semantic versioning.
   (`theme-transition.js`, now in the site theme for both toggles), link underline, button lift,
   animated `details`, scroll reveal of callouts, figures, tables and cards, and the CSS progress bar.
   Quarto portals also reveal `site-card` grids. Books render as before.
+- CoreForge `v0.20.0` (`9f5438c`) everywhere it is pinned; the documentation site gets its hero, breadcrumbs, "On this page", search and the 404 page (`CF-DEC-014`).
 
 ### Added
 
@@ -22,16 +25,10 @@ use semantic versioning.
 
 - `site.js`'s own progress bar and theme fade, and `site-progress` and the docs-site page
   transition in `components.css`: `motion.css` replaces them.
-
-### Removed
-
 - The portal's old guide cards (`.guide-grid`, `.guide-card`, `.guide-title`, `.guide-description`,
   `.guide-arrow` in `portal/portal.css`): HandbookForge's site now uses the shared `site-card`
   (`DF-DEC-005`). The reading layer's link underline now skips `.site-card` links instead.
 
-### Changed
-
-- CoreForge `v0.20.0` (`9f5438c`) everywhere it is pinned; the documentation site gets its hero, breadcrumbs, "On this page", search and the 404 page (`CF-DEC-014`).
 
 ## [0.9.1] - 2026-12-15
 
