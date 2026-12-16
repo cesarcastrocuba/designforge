@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-16
+
 ### Fixed
 
 - A `site-card` below the fold was held invisible until its scroll trigger fired (0.9.2 put card grids
