@@ -475,6 +475,9 @@ body:has(.list-of-tables) #title-block-header .title { margin-bottom: {{gap-md}}
 .handbook-chapter-crumb b { color: var(--text); font-weight: 700; }
 .handbook-chapter-meta { display: flex; flex-wrap: wrap; align-items: center; gap: {{gap-xs}} {{gap-md}}; margin: {{gap-sm}} 0 {{gap-md}}; color: var(--muted); font-size: {{text-small}}; font-variant-numeric: tabular-nums; }
 .handbook-meta-item { display: inline-flex; align-items: center; gap: {{gap-xs}}; }
+/* A link in the metadata line (the study page) is a pointer target: 24 px tall at least (WCAG 2.5.8). */
+a.handbook-meta-item { min-height: {{touch-target-min}}; color: var(--accent); text-decoration: none; }
+a.handbook-meta-item:hover { text-decoration: underline; }
 .handbook-meta-item svg { width: {{icon-sm}}; height: {{icon-sm}}; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* The track and the rail share the card evenly; the rail never narrows below its width token (change 0136). */
 .handbook-chapter-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax({{chapter-rail-width}}, 1fr); gap: {{gap-lg}}; padding: {{gap-md}} {{pad-tight}}; border: {{rule}} solid var(--border); border-radius: var(--card-radius); background: var(--canvas); }
