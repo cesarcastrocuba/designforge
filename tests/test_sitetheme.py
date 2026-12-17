@@ -37,6 +37,9 @@ def test_export_writes_a_complete_site_theme(tmp_path: Path) -> None:
     assert any(name.startswith("fonts/") and "OFL" in name.upper() for name in names)
     meta = json.loads((tmp_path / "theme.json").read_text(encoding="utf-8"))
     icons = meta.pop("icons")
+    family = meta.pop("family")
+    assert family["menu"] == "Forges" and family["icon"] == "signpost-split"
+    assert [(site["title"], site["url"]) for site in family["sites"]] == list(sitechrome.FAMILY)
     assert meta == {
         "id": "handbook",
         "credit": "Look: DesignForge, theme handbook",

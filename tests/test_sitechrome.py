@@ -426,3 +426,20 @@ def test_quarto_hero_moves_the_title_block_into_a_full_width_band() -> None:
     assert html.index("site-hero") < html.index("<p>Body.</p>")
     assert site_chrome.quarto_hero(html) == html  # once only
     assert site_chrome.quarto_hero("<p>no title</p>") == "<p>no title</p>"
+
+
+def test_the_family_menu_lists_every_site_with_the_platform_first():
+    item = site_chrome.family_menu()
+    assert item["text"] == "Forges" and item["icon"] == "signpost-split"
+    names = [entry["text"] for entry in item["menu"]]
+    assert names[0] == "Forge Platform"
+    assert {"CoreForge", "DesignForge", "DiagramForge", "HandbookForge", "DocForge", "MediaForge", "Handbook Hub"} <= set(names)
+    assert all(entry["href"].startswith("https://cesarcastrocuba.github.io/") for entry in item["menu"])
+
+
+def test_the_footer_family_line_marks_the_current_site_without_a_link():
+    line = site_chrome.family_footer("https://cesarcastrocuba.github.io/mediaforge")
+    assert line.startswith('<span class="site-footer-family">')
+    assert '<span aria-current="page">MediaForge</span>' in line
+    assert 'href="https://cesarcastrocuba.github.io/mediaforge/"' not in line
+    assert line.count("<a ") == len(site_chrome.FAMILY) - 1

@@ -183,3 +183,7 @@ a.site-card:hover { text-decoration: none; border-color: var(--accent); transfor
     :root:not([data-theme=light]):not(:has(body.quarto-light)) .site-diagram img { filter: invert(1) hue-rotate(180deg); }
   }
 }
+
+/* The footer's family line (DF-DEC-009): every site of the family, on docs sites and Quarto sites. */
+.site-footer-family { display: block; margin-block-start: .35rem; }
+.site-footer-family [aria-current="page"] { color: var(--text); font-weight: 600; }

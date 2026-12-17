@@ -118,6 +118,39 @@ def phone_nav(previous: tuple[str, str] | None, following: tuple[str, str] | Non
 PLATFORM_LINK = ("Forge Platform", "https://cesarcastrocuba.github.io/forge-platform/")
 """The platform home, linked from the header of every site (Forge Platform ``PLAT-DEC-006``)."""
 
+_PAGES = "https://cesarcastrocuba.github.io/"
+FAMILY_MENU = "Forges"
+"""The header menu that links every site of the family (``DF-DEC-009``)."""
+FAMILY = (
+    ("Forge Platform", _PAGES + "forge-platform/"),
+    ("CoreForge", _PAGES + "coreforge/"),
+    ("DesignForge", _PAGES + "designforge/"),
+    ("DiagramForge", _PAGES + "diagramforge/"),
+    ("HandbookForge", _PAGES + "handbookforge/"),
+    ("DocForge", _PAGES + "docforge/"),
+    ("MediaForge", _PAGES + "mediaforge/"),
+    ("Handbook Hub", HUB_URL),
+)
+"""Every site of the family, in the order of the header's Forges menu and the footer's line."""
+
+
+def family_menu() -> dict[str, object]:
+    """The Forges menu as a Quarto navbar item: the platform first, then each product site."""
+    return {"text": FAMILY_MENU, "icon": "signpost-split",
+            "menu": [{"text": text, "href": href} for text, href in FAMILY]}
+
+
+def family_footer(current: str = "") -> str:
+    """The footer's family line: a link to every site, the current one (by URL) as plain text."""
+    parts = []
+    for text, href in FAMILY:
+        if current and current.rstrip("/") == href.rstrip("/"):
+            parts.append(f'<span aria-current="page">{escape(text)}</span>')
+        else:
+            parts.append(f'<a href="{_attr(href)}">{escape(text)}</a>')
+    return f'<span class="site-footer-family">{" · ".join(parts)}</span>'
+
+
 SITE_LINK_ICONS = (("platform", "bi-signpost-split"), ("github", "bi-github"), ("hub", "bi-house"), ("source", "bi-github"), ("download", "bi-download"),
                    ("guide", "bi-book"), ("design", "bi-palette"), ("library", "bi-collection"))
 
