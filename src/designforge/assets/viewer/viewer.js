@@ -209,6 +209,7 @@
       else if (key === "Home") show(0);
       else if (key === "End") show(items.length - 1);
       else if (key === "n" || key === "N") toggleNotes();
+      else if (key === "Escape" && !notes.hidden) toggleNotes();
       else if (key === "f" || key === "F") toggleFull();
       else return;
       event.preventDefault();

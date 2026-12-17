@@ -10,8 +10,8 @@
   color: var(--text);
 }
 .site-viewer:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
-.site-viewer-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
-.site-viewer-with-notes .site-viewer-main { grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); }
+/* The slide always takes the full width; the notes float over its lower right corner. */
+.site-viewer-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .site-viewer-stage {
   margin: 0;
   aspect-ratio: var(--viewer-aspect);
@@ -29,13 +29,23 @@
 .site-viewer-enter .site-viewer-image { animation: site-viewer-in 0.22s ease-out; }
 @keyframes site-viewer-in { from { opacity: 0.35; } to { opacity: 1; } }
 .site-viewer-notes {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: min(24rem, calc(100% - 1.5rem));
+  max-height: 55%;
+  overflow: auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 1rem;
-  font-size: 0.95rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
   line-height: 1.5;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  opacity: 0.97;
+  animation: site-viewer-notes-in 0.18s ease-out;
 }
+@keyframes site-viewer-notes-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 0.97; transform: none; } }
 .site-viewer-notes-text { margin: 0.4rem 0 0; white-space: pre-line; }
 .site-viewer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .site-viewer-group {
@@ -92,12 +102,13 @@
 .site-viewer-fullscreen .site-viewer-stage { max-height: calc(100vh - 7rem); width: auto; margin: 0 auto; }
 .site-viewer-fullscreen .site-viewer-main { justify-items: center; }
 @media (max-width: 760px) {
-  .site-viewer-with-notes .site-viewer-main { grid-template-columns: minmax(0, 1fr); }
+  .site-viewer-notes { position: static; width: auto; max-height: none; margin-top: 0.75rem; box-shadow: none; }
   .site-viewer-thumbs { order: 3; flex-basis: 100%; }
   .site-viewer-group:last-child { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-viewer-enter .site-viewer-image { animation: none; }
+  .site-viewer-notes { animation: none; }
   .site-viewer-btn { transition: none; }
 }
 @media print {

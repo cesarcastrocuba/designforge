@@ -131,7 +131,7 @@ directly.
 
 The viewer shows a document's slides one at a time in the browser, with the theme's look in both
 schemes, a control bar (previous, next, thumbnails, speaker notes, full screen, downloads), the
-keyboard (arrows, Page Up and Page Down, Home, End, `N` for notes, `F` for full screen), swipes on a
+keyboard (arrows, Page Up and Page Down, Home, End, `N` for notes, which float over the slide so it keeps the full width, Escape to close them, `F` for full screen), swipes on a
 phone and a `#slide-N` address for each slide (`DF-DEC-007`). A forge describes the document in a
 *viewer manifest*, checked against [`schemas/viewer.schema.json`](../src/designforge/schemas/viewer.schema.json):
 
