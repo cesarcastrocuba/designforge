@@ -460,8 +460,11 @@
       ui.stage.textContent = "";
       const box = node("div", "site-viewer-question");
       box.appendChild(node("span", "site-viewer-kind", item.kind ? String(item.kind) : t.question + " " + (i + 1)));
-      if (item.context) box.appendChild(node("span", "site-viewer-context", String(item.context)));
       const prompt = node("p", "site-viewer-question-text", String(item.question || ""));
+      if (item.context) {
+        prompt.appendChild(document.createTextNode(" "));
+        prompt.appendChild(node("span", "site-viewer-context", "(" + String(item.context) + ")"));
+      }
       prompt.id = "site-viewer-q-" + i;
       box.appendChild(prompt);
       const list = node("div", "site-viewer-options");

@@ -172,8 +172,8 @@ Two more modes show study material, with the same bar, keys and full screen:
   click or Space, then marks it *I know it* (`2`) or *show it again later* (`1`, which sends it to
   the end of the pile); `S` shuffles. A bar counts the cards learned. Address `#card-N`.
 - `quiz`: multiple choice. Each item has `question`, `options` (two to six) and `answer` (the index
-  of the right option), and may have `kind`, `context` (where the question comes from, shown before
-  answering), `explanation` (shown after answering), `cite` and `link`. The reader answers with a click,
+  of the right option), and may have `kind`, `context` (where the question comes from, shown in brackets
+  after the question), `explanation` (shown after answering), `cite` and `link`. The reader answers with a click,
   `1`-`6` or `A`-`F`; the answer is final and shows the right option and where to read more. After
   the last question the viewer shows the score and the sections to reread. Address `#question-N`.
 
