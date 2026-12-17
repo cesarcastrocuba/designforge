@@ -129,6 +129,14 @@
             "maximum": 5,
             "description": "quiz: index of the right option."
           },
+          "context": {
+            "type": "string",
+            "description": "quiz: where the question comes from, shown before answering."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "quiz: shown after answering; one line per paragraph."
+          },
           "cite": {
             "type": "string",
             "description": "Where the item comes from, such as section 6.2.2."

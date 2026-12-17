@@ -97,7 +97,8 @@ def _fallback(manifest: dict[str, Any]) -> str:
         else:
             options = "".join(f"<li>{escape(option)}</li>" for option in item["options"])
             right = escape(item["options"][item["answer"]])
-            parts.append(f"<li>{escape(item['question'])}<ol type=\"A\">{options}</ol><em>{right}</em></li>")
+            why = f"<br>{escape(item['explanation'])}" if item.get("explanation") else ""
+            parts.append(f"<li>{escape(item['question'])}<ol type=\"A\">{options}</ol><em>{right}</em>{why}</li>")
     return f"<noscript><ol>{''.join(parts)}</ol></noscript>"
 
 

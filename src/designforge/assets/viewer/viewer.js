@@ -460,6 +460,7 @@
       ui.stage.textContent = "";
       const box = node("div", "site-viewer-question");
       box.appendChild(node("span", "site-viewer-kind", item.kind ? String(item.kind) : t.question + " " + (i + 1)));
+      if (item.context) box.appendChild(node("span", "site-viewer-context", String(item.context)));
       const prompt = node("p", "site-viewer-question-text", String(item.question || ""));
       prompt.id = "site-viewer-q-" + i;
       box.appendChild(prompt);
@@ -494,6 +495,7 @@
           feedback.appendChild(document.createTextNode(" "));
           feedback.appendChild(src);
         }
+        if (item.explanation) box.appendChild(node("p", "site-viewer-explanation", String(item.explanation)));
       }
       return buttons;
     }
