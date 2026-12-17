@@ -129,6 +129,10 @@ directly.
 
 ## Show a document in the viewer
 
+The viewer is for the inner parts of a book or a document that have no web page of their own: a
+deck's slides, flashcards and a quiz. A book or a document that has its own web page is linked
+there; the viewer does not show its pages (`DF-DEC-008`).
+
 The viewer shows a document's slides one at a time in the browser, with the theme's look in both
 schemes, a control bar (previous, next, thumbnails, speaker notes, full screen, downloads), the
 keyboard (arrows, Page Up and Page Down, Home, End, `N` for notes, which float over the slide so it keeps the full width, Escape to close them, `F` for full screen), swipes on a
@@ -167,10 +171,6 @@ each one only while it has the focus.
 
 Two more modes show study material, with the same bar, keys and full screen:
 
-- `pages`: a document's pages, an image each (`image`, optional `title`, `text`, `notes`), shown
-  like slides but fitted to the screen height, portrait by default (`aspect` 210:297), with page
-  thumbnails. The notes button appears only when a page has notes. Address `#page-N`. Use it to
-  leaf through a PDF edition or a case document in the browser.
 - `cards`: flashcards. Each item has `front` and `back`, and may have `kind` (a label such as
   Term), `cite` (such as `6.2.2`) and `link` (where to read more). The reader flips a card with a
   click or Space, then marks it *I know it* (`2`) or *show it again later* (`1`, which sends it to

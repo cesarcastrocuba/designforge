@@ -5,6 +5,14 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-17
+
+### Removed
+
+- Viewer mode `pages` (`DF-DEC-008`): a book or a document that has its own web page is linked
+  there, not shown as pictures of its PDF pages. The viewer keeps the inner parts that have no page
+  of their own: `slides`, `cards` and `quiz`. A manifest with mode `pages` no longer validates.
+
 ## [0.10.0] - 2026-12-17
 
 ### Added

@@ -180,12 +180,10 @@ def test_related_links_are_checked_and_listed_without_scripts() -> None:
     assert "site-viewer-refs" in js and '"refs"' in js
 
 
-def test_pages_mode_shows_a_documents_pages(tmp_path: Path) -> None:
+def test_pages_mode_is_gone(tmp_path: Path) -> None:
+    # DF-DEC-008: a book or a document with its own web page is linked there, not shown as pictures.
     data = {"schema": "designforge.viewer/1", "mode": "pages", "title": "Report",
-            "items": [{"image": "pages/1.png"}, {"image": "pages/2.png", "notes": "Second"}]}
-    assert viewer.manifest_problems(data) == []
-    assert viewer.manifest_problems({**data, "items": [{"front": "F", "back": "B"}]})
-    viewer.write_viewer(tmp_path / "doc", data)
-    page = (tmp_path / "doc" / "index.html").read_text(encoding="utf-8")
-    assert 'data-viewer-hash="page"' in page and '<img src="pages/1.png"' in page
-    assert '"pages"' in viewer.viewer_js() and ".site-viewer-mode-pages" in viewer.viewer_css()
+            "items": [{"image": "pages/1.png"}]}
+    assert any(problem.startswith("mode") for problem in viewer.manifest_problems(data))
+    assert "pages" not in viewer.MODES
+    assert '"pages"' not in viewer.viewer_js() and ".site-viewer-mode-pages" not in viewer.viewer_css()

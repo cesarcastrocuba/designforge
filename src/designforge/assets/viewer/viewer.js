@@ -1,4 +1,4 @@
-/* DesignForge viewer (DF-DEC-007): one component that shows a document's pages in the browser.
+/* DesignForge viewer (DF-DEC-007): one component that shows a book's or document's inner parts in the browser.
  *
  * Modes: slides (an image each, thumbnails, speaker notes), cards (flashcards to flip, with a
  * pile to repeat) and quiz (multiple choice, a score and the sections to reread).
@@ -38,7 +38,7 @@
       question: "Question", quiz: "Quiz", score: "Score", right: "Right.", wrong: "Not quite. The answer is",
       read: "Read", result: "Result", scored: "You answered {right} of {total} right.", reread: "Sections to reread",
       allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result.",
-      refs: "References", close: "Close", page: "Page", pages: "Pages"
+      refs: "References", close: "Close"
     },
     es: {
       prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa",
@@ -49,10 +49,10 @@
       question: "Pregunta", quiz: "Cuestionario", score: "Puntuación", right: "Correcto.", wrong: "No exactamente. La respuesta es",
       read: "Leer", result: "Resultado", scored: "Has acertado {right} de {total}.", reread: "Secciones para releer",
       allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado.",
-      refs: "Referencias", close: "Cerrar", page: "Página", pages: "Páginas"
+      refs: "Referencias", close: "Cerrar"
     },
   };
-  const MODES = new Set(["slides", "pages", "cards", "quiz"]);
+  const MODES = new Set(["slides", "cards", "quiz"]);
   const LETTERS = "ABCDEF";
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -123,11 +123,11 @@
     root.classList.add("site-viewer-ready", "site-viewer-mode-" + data.mode);
     root.setAttribute("tabindex", "0");
     root.setAttribute("role", "region");
-    root.setAttribute("aria-roledescription", data.mode === "slides" || data.mode === "pages" ? "carousel" : data.mode === "cards" ? t.cards : t.quiz);
+    root.setAttribute("aria-roledescription", data.mode === "slides" ? "carousel" : data.mode === "cards" ? t.cards : t.quiz);
     root.setAttribute("aria-label", String(data.title || t.thumbs));
 
     const main = node("div", "site-viewer-main");
-    const stage = node(data.mode === "slides" || data.mode === "pages" ? "figure" : "div", "site-viewer-stage");
+    const stage = node(data.mode === "slides" ? "figure" : "div", "site-viewer-stage");
     main.appendChild(stage);
 
     const bar = node("div", "site-viewer-bar");
@@ -275,14 +275,12 @@
   }
 
   // Slides: an image each, with thumbnails and speaker notes.
-  // Slides (a deck) and pages (a document's pages, portrait by default) share one stage.
   function mountSlides(root, data, base, single, t) {
     const items = data.items;
-    const isPages = data.mode === "pages";
-    const label = isPages ? t.page : t.slide;
-    const aspect = String(data.aspect || (isPages ? "210:297" : "16:9")).split(":").map(Number);
+    const label = t.slide;
+    const aspect = String(data.aspect || "16:9").split(":").map(Number);
     if (aspect.length === 2 && aspect[0] > 0 && aspect[1] > 0) root.style.setProperty("--viewer-aspect", aspect[0] + " / " + aspect[1]);
-    const hashName = root.getAttribute("data-viewer-hash") || (single ? (isPages ? "page" : "slide") : "");
+    const hashName = root.getAttribute("data-viewer-hash") || (single ? "slide" : "");
     const ui = shell(root, data, base, t);
     root.setAttribute("aria-roledescription", "carousel");
     const img = node("img", "site-viewer-image");
@@ -297,7 +295,7 @@
 
     const thumbs = node("div", "site-viewer-thumbs");
     thumbs.setAttribute("role", "group");
-    thumbs.setAttribute("aria-label", isPages ? t.pages : t.thumbs);
+    thumbs.setAttribute("aria-label", t.thumbs);
     ui.middle.replaceWith(thumbs);
     const thumbButtons = items.map((item, index) => {
       const b = node("button", "site-viewer-thumb");
@@ -314,9 +312,7 @@
     });
     const notesBtn = button("site-viewer-notes-toggle", "notes", t.notes, "N");
     notesBtn.setAttribute("aria-pressed", "false");
-    // The notes button appears only when some item has notes (always for a deck's slides).
-    const hasNotes = !isPages || items.some((item) => item.notes);
-    if (hasNotes) ui.tools.insertBefore(notesBtn, ui.tools.firstChild);
+    ui.tools.insertBefore(notesBtn, ui.tools.firstChild);
 
     let current = -1;
     function show(index, focusThumb) {
@@ -358,7 +354,7 @@
       else if (key === "ArrowLeft" || key === "PageUp") show(current - 1);
       else if (key === "Home") show(0);
       else if (key === "End") show(items.length - 1);
-      else if ((key === "n" || key === "N") && hasNotes) toggleNotes();
+      else if ((key === "n" || key === "N")) toggleNotes();
       else if (key === "Escape" && !notes.hidden) toggleNotes();
       else return false;
       return true;
