@@ -127,6 +127,68 @@ directly.
 - **Web fonts**: `python scripts/subset_web_fonts.py` regenerates the WOFF2 subsets from the
   committed TTF files.
 
+## Show a document in the viewer
+
+The viewer shows a document's slides one at a time in the browser, with the theme's look in both
+schemes, a control bar (previous, next, thumbnails, speaker notes, full screen, downloads), the
+keyboard (arrows, Page Up and Page Down, Home, End, `N` for notes, which float over the slide so it keeps the full width, Escape to close them, `F` for full screen), swipes on a
+phone and a `#slide-N` address for each slide (`DF-DEC-007`). A forge describes the document in a
+*viewer manifest*, checked against [`schemas/viewer.schema.json`](../src/designforge/schemas/viewer.schema.json):
+
+```json
+{
+  "schema": "designforge.viewer/1",
+  "mode": "slides",
+  "title": "Identity architecture: briefing deck",
+  "language": "en",
+  "aspect": "16:9",
+  "downloads": [{"href": "deck.pptx", "format": "pptx", "label": "PowerPoint"}],
+  "items": [
+    {"image": "slides/slide-01.png", "width": 1600, "height": 900,
+     "title": "Identity Architecture", "text": "The words of the slide", "notes": "Speaker notes"}
+  ]
+}
+```
+
+Paths are relative to the manifest. Each item's `text` is the image's text alternative and what a
+search finds. Then:
+
+```python
+from designforge import viewer
+
+viewer.manifest_problems(manifest)          # [] when valid, else "path: message" lines
+viewer.write_viewer(out_dir, manifest)      # index.html, viewer.json, viewer.css, viewer.js, fonts/
+html = viewer.viewer_markup(manifest)       # a fragment for a page that loads viewer.css and viewer.js
+```
+
+`write_viewer` makes a folder that works on its own (open `index.html`, or publish it); the images
+stay the caller's and must sit at the paths the manifest names. A page with several viewers keys
+each one only while it has the focus.
+
+Two more modes show study material, with the same bar, keys and full screen:
+
+- `pages`: a document's pages, an image each (`image`, optional `title`, `text`, `notes`), shown
+  like slides but fitted to the screen height, portrait by default (`aspect` 210:297), with page
+  thumbnails. The notes button appears only when a page has notes. Address `#page-N`. Use it to
+  leaf through a PDF edition or a case document in the browser.
+- `cards`: flashcards. Each item has `front` and `back`, and may have `kind` (a label such as
+  Term), `cite` (such as `6.2.2`) and `link` (where to read more). The reader flips a card with a
+  click or Space, then marks it *I know it* (`2`) or *show it again later* (`1`, which sends it to
+  the end of the pile); `S` shuffles. A bar counts the cards learned. Address `#card-N`.
+- `quiz`: multiple choice. Each item has `question`, `options` (two to six) and `answer` (the index
+  of the right option), and may have `kind`, `context` (where the question comes from, shown in brackets
+  after the question), `explanation` (shown after answering), `cite` and `link`. The reader answers with a click,
+  `1`-`6` or `A`-`F`; the answer is final and shows the right option and where to read more. After
+  the last question the viewer shows the score and the sections to reread. Address `#question-N`.
+
+Any mode may carry `related`: groups (`title`, `links`) of links (`title`, `href`, optional `meta`
+such as "3 references") to the sections, chapters, other books, worked cases and study material
+around the document. The bar then shows a References button (bookmarks icon, key `R`) that opens
+them in a panel over the stage; `Esc` closes it.
+
+Without scripts, cards and questions show as a plain list with their answers, and the related links
+as lists under their group titles.
+
 ## Add a theme
 
 1. Create `src/designforge/themes/<id>/` with `theme.json` (`id`, `title`, `description`) and

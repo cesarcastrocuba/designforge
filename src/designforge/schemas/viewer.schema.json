@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cesarcastrocuba.github.io/designforge/schemas/viewer.schema.json",
+  "title": "DesignForge viewer manifest",
+  "description": "What the DesignForge viewer shows (DF-DEC-007): a document's items, in order. Mode `slides` shows images one at a time (a deck), `pages` a document's pages, `cards` flashcards to flip, `quiz` multiple-choice questions with a score.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mode",
+    "title",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": "designforge.viewer/1"
+    },
+    "mode": {
+      "enum": [
+        "slides",
+        "pages",
+        "cards",
+        "quiz"
+      ],
+      "description": "How the items are shown: slides (an image each, a deck), pages (an image each, a document's pages), cards (front and back) or quiz (question, options and answer)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "aspect": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,3}:[1-9][0-9]{0,3}$",
+      "description": "Width:height of every item, for example 16:9."
+    },
+    "generator": {
+      "type": "string",
+      "description": "The tool and version that wrote the manifest."
+    },
+    "related": {
+      "type": "array",
+      "description": "Groups of related links (sections, chapters, other books, cases, study material); the viewer shows them in a References panel.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "links"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "href"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "href": {
+                  "$ref": "#/$defs/url"
+                },
+                "meta": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "downloads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "href",
+          "format"
+        ],
+        "properties": {
+          "href": {
+            "$ref": "#/$defs/url"
+          },
+          "format": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,10}$"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "$ref": "#/$defs/url"
+          },
+          "thumb": {
+            "$ref": "#/$defs/url"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "The item's words, used as the image's text alternative and for search."
+          },
+          "notes": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "A short label shown above a card or question, such as Term or Pitfall."
+          },
+          "front": {
+            "type": "string",
+            "minLength": 1,
+            "description": "cards: what the reader sees first."
+          },
+          "back": {
+            "type": "string",
+            "minLength": 1,
+            "description": "cards: what the reader checks after flipping."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "description": "quiz: the question."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "quiz: the options, in the order shown."
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "quiz: index of the right option."
+          },
+          "context": {
+            "type": "string",
+            "description": "quiz: where the question comes from, shown before answering."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "quiz: shown after answering; one line per paragraph."
+          },
+          "cite": {
+            "type": "string",
+            "description": "Where the item comes from, such as section 6.2.2."
+          },
+          "link": {
+            "$ref": "#/$defs/url",
+            "description": "Where to read more, such as the book's section."
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "slides",
+              "pages"
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "items": {
+              "required": [
+                "image"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "cards"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "items": {
+              "required": [
+                "front",
+                "back"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "quiz"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "items": {
+              "required": [
+                "question",
+                "options",
+                "answer"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(https?://[^\\s]+|[^:\\s][^:]*)$",
+      "description": "A path relative to the manifest, or an http(s) URL."
+    }
+  }
+}

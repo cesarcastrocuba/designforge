@@ -5,6 +5,22 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- The document viewer (`DF-DEC-007`): `designforge.viewer` and `assets/viewer/` (`viewer.css`,
+  `viewer.js`) show a document's slides one at a time with the theme's look in both schemes: a
+  floating control bar with Bootstrap Icons (previous, counter, next, thumbnails, speaker notes, full
+  screen, downloads), keys, swipes and a `#slide-N` address. Forges describe the document in a viewer
+  manifest (`schemas/viewer.schema.json`, `designforge.viewer/1`, mode `slides`);
+  `manifest_problems`, `check_manifest`, `viewer_markup` and `write_viewer` (a stand-alone folder).
+- Viewer modes `cards` (flashcards to flip, a pile to repeat, shuffle, a learned count) and `quiz`
+  (multiple choice with a final answer, a score and the sections to reread), for the study products
+  DocForge builds from a book's study data. Items may cite and link their source.
+- Viewer mode `pages`: a document's pages (an image each), fitted to the screen height, portrait by
+  default, with page thumbnails and a `#page-N` address, to leaf through a PDF in the browser.
+- Manifest `related` (any mode): groups of links that the viewer opens from a References button
+  (bookmarks icon, `R`) in a panel over the stage; listed under the items without scripts.
+
 ## [0.9.3] - 2026-12-16
 
 ### Fixed
