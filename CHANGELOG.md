@@ -5,6 +5,23 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-18
+
+### Added
+
+- The family of sites (`DF-DEC-009`): `sitechrome.FAMILY` lists the Forge Platform, CoreForge,
+  DesignForge, DiagramForge, HandbookForge, DocForge, MediaForge and the Handbook Hub;
+  `family_menu()` is the header's Forges menu for a Quarto navbar, `family_footer()` the footer's
+  family line, and the site theme's `theme.json` carries `family` for CoreForge's docs-site
+  generator. `components.css` styles `site-footer-family`.
+- `portal.css`: a series of books is one row (`series-row`, `series-grid`), each cover above its
+  text, so a trilogy sits side by side on a desktop.
+
+### Changed
+
+- `portal.css`: a Quarto navbar menu opens with the docs sites' chevron instead of Bootstrap's
+  filled triangle. Changes the hub, HandbookForge and DocForge headers; books are unchanged.
+
 ## [0.11.0] - 2026-12-17
 
 ### Removed

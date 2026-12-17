@@ -240,6 +240,11 @@ def export_site_theme(out: Path, theme: str | Path | None = None) -> list[Path]:
                     "credit": credit,
                     "icons": {name: sitechrome.nav_icon(name) for name in sitechrome.NAV_ICONS},
                     "scripts": list(SITE_SCRIPTS),
+                    "family": {
+                        "menu": sitechrome.FAMILY_MENU,
+                        "icon": "signpost-split",
+                        "sites": [{"title": text, "url": href} for text, href in sitechrome.FAMILY],
+                    },
                 },
                 indent=2,
             )
