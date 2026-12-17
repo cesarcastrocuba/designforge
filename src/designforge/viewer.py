@@ -1,4 +1,4 @@
-"""The viewer: one component that shows a document's pages in the browser (DF-DEC-007).
+"""The viewer: one component that shows a book's or document's inner parts in the browser (DF-DEC-007).
 
 A forge writes a *viewer manifest* (``schemas/viewer.schema.json``): the document's title, its
 items in order and the files to download. The mode says what an item is: ``slides`` (an image
@@ -28,8 +28,8 @@ from .assets import asset_text
 from .themes import load_theme, use_theme
 
 SCHEMA_ID = "designforge.viewer/1"
-MODES = ("slides", "pages", "cards", "quiz")
-HASH_NAMES = {"slides": "slide", "pages": "page", "cards": "card", "quiz": "question"}
+MODES = ("slides", "cards", "quiz")
+HASH_NAMES = {"slides": "slide", "cards": "card", "quiz": "question"}
 
 
 @cache
@@ -89,7 +89,7 @@ def _fallback(manifest: dict[str, Any]) -> str:
     mode = manifest["mode"]
     parts = []
     for item in manifest["items"]:
-        if mode in ("slides", "pages"):
+        if mode == "slides":
             alt = escape(item.get("text") or item.get("title") or "")
             parts.append(f'<li><img src="{escape(item["image"])}" alt="{alt}" loading="lazy" style="max-width:100%"></li>')
         elif mode == "cards":

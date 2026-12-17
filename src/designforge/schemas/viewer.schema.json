@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cesarcastrocuba.github.io/designforge/schemas/viewer.schema.json",
   "title": "DesignForge viewer manifest",
-  "description": "What the DesignForge viewer shows (DF-DEC-007): a document's items, in order. Mode `slides` shows images one at a time (a deck), `pages` a document's pages, `cards` flashcards to flip, `quiz` multiple-choice questions with a score.",
+  "description": "What the DesignForge viewer shows (DF-DEC-007): a document's items, in order. Mode `slides` shows images one at a time (a deck), `cards` flashcards to flip, `quiz` multiple-choice questions with a score.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -18,11 +18,10 @@
     "mode": {
       "enum": [
         "slides",
-        "pages",
         "cards",
         "quiz"
       ],
-      "description": "How the items are shown: slides (an image each, a deck), pages (an image each, a document's pages), cards (front and back) or quiz (question, options and answer)."
+      "description": "How the items are shown: slides (an image each, a deck), cards (front and back) or quiz (question, options and answer). A book or a document with its own web page is linked there, not shown in the viewer."
     },
     "title": {
       "type": "string",
@@ -197,10 +196,7 @@
       "if": {
         "properties": {
           "mode": {
-            "enum": [
-              "slides",
-              "pages"
-            ]
+            "const": "slides"
           }
         },
         "required": [
