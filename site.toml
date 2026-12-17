@@ -18,11 +18,12 @@ icon = "signpost-split"
 source = "README.md"
 title = "Overview"
 icon = "house"
+nav = false
 
 [[pages]]
 source = "docs/using.md"
-title = "Using it"
-icon = "signpost-split"
+title = "Get started"
+icon = "rocket-takeoff"
 
 [[pages]]
 source = "docs/site/themes.md"
@@ -69,6 +70,16 @@ menu = "Project"
 [[pages]]
 source = "CHANGELOG.md"
 title = "Changelog"
+menu = "Project"
+
+[[pages]]
+source = "CONTRIBUTING.md"
+title = "Contributing"
+menu = "Project"
+
+[[pages]]
+source = "SECURITY.md"
+title = "Security"
 menu = "Project"
 
 [[pages]]
