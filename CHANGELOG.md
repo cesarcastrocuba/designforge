@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-17
+
 ### Added
 
 - The document viewer (`DF-DEC-007`): `designforge.viewer` and `assets/viewer/` (`viewer.css`,
