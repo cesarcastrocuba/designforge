@@ -13,6 +13,9 @@ use semantic versioning.
   screen, downloads), keys, swipes and a `#slide-N` address. Forges describe the document in a viewer
   manifest (`schemas/viewer.schema.json`, `designforge.viewer/1`, mode `slides`);
   `manifest_problems`, `check_manifest`, `viewer_markup` and `write_viewer` (a stand-alone folder).
+- Viewer modes `cards` (flashcards to flip, a pile to repeat, shuffle, a learned count) and `quiz`
+  (multiple choice with a final answer, a score and the sections to reread), for the study products
+  DocForge builds from a book's study data. Items may cite and link their source.
 
 ## [0.9.3] - 2026-12-16
 

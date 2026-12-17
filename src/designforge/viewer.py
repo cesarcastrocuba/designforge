@@ -1,7 +1,9 @@
 """The viewer: one component that shows a document's pages in the browser (DF-DEC-007).
 
 A forge writes a *viewer manifest* (``schemas/viewer.schema.json``): the document's title, its
-items in order (an image each, with its words and notes) and the files to download. The viewer's
+items in order and the files to download. The mode says what an item is: ``slides`` (an image
+each, with its words and notes), ``cards`` (a flashcard's front and back) or ``quiz`` (a question,
+its options and the right answer). Cards and questions may cite and link their source. The viewer's
 script and stylesheet (``assets/viewer/``) draw it with the theme's look and both schemes:
 
     from designforge import viewer
@@ -26,7 +28,8 @@ from .assets import asset_text
 from .themes import load_theme, use_theme
 
 SCHEMA_ID = "designforge.viewer/1"
-MODES = ("slides",)
+MODES = ("slides", "cards", "quiz")
+HASH_NAMES = {"slides": "slide", "cards": "card", "quiz": "question"}
 
 
 @cache
@@ -48,6 +51,10 @@ def manifest_problems(manifest: Any) -> list[str]:
     for error in sorted(validator.iter_errors(manifest), key=lambda e: list(e.absolute_path)):
         where = "/".join(str(part) for part in error.absolute_path) or "(manifest)"
         problems.append(f"{where}: {error.message}")
+    if not problems and manifest.get("mode") == "quiz":
+        for index, item in enumerate(manifest["items"]):
+            if item["answer"] >= len(item["options"]):
+                problems.append(f"items/{index}/answer: {item['answer']} is not the index of an option")
     return problems
 
 
@@ -77,14 +84,21 @@ def _json_for_script(manifest: dict[str, Any]) -> str:
 
 
 def _fallback(manifest: dict[str, Any]) -> str:
-    """What a reader without scripts sees: every item as an image, in order."""
+    """What a reader without scripts sees: every item in order, as an image or as text."""
 
-    images = "".join(
-        f'<li><img src="{escape(item["image"])}" alt="{escape(item.get("text") or item.get("title") or "")}"'
-        ' loading="lazy" style="max-width:100%"></li>'
-        for item in manifest["items"]
-    )
-    return f"<noscript><ol>{images}</ol></noscript>"
+    mode = manifest["mode"]
+    parts = []
+    for item in manifest["items"]:
+        if mode == "slides":
+            alt = escape(item.get("text") or item.get("title") or "")
+            parts.append(f'<li><img src="{escape(item["image"])}" alt="{alt}" loading="lazy" style="max-width:100%"></li>')
+        elif mode == "cards":
+            parts.append(f"<li><strong>{escape(item['front'])}</strong><br>{escape(item['back'])}</li>")
+        else:
+            options = "".join(f"<li>{escape(option)}</li>" for option in item["options"])
+            right = escape(item["options"][item["answer"]])
+            parts.append(f"<li>{escape(item['question'])}<ol type=\"A\">{options}</ol><em>{right}</em></li>")
+    return f"<noscript><ol>{''.join(parts)}</ol></noscript>"
 
 
 def viewer_markup(manifest: dict[str, Any], *, hash_name: str | None = None) -> str:
@@ -134,7 +148,7 @@ def viewer_page(manifest: dict[str, Any]) -> str:
         '<script src="viewer.js" defer></script>\n'
         "</head>\n<body>\n"
         f'<main class="site-viewer-page">\n<h1>{title}</h1>\n'
-        f"{viewer_markup(manifest, hash_name='slide')}\n</main>\n</body>\n</html>\n"
+        f"{viewer_markup(manifest, hash_name=HASH_NAMES[manifest['mode']])}\n</main>\n</body>\n</html>\n"
     )
 
 
@@ -143,7 +157,7 @@ def write_viewer(
 ) -> list[Path]:
     """Write a stand-alone viewer for *manifest* into *out*; return the files written.
 
-    The item images are the caller's: they must sit at the paths the manifest names, relative to
+    Slide images are the caller's: they must sit at the paths the manifest names, relative to
     *out*. Writes ``index.html``, ``viewer.json``, ``viewer.css``, ``viewer.js`` and the fonts.
     """
 

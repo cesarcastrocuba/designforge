@@ -105,3 +105,58 @@ def test_script_parses(tmp_path: Path) -> None:
     script = tmp_path / "viewer.js"
     script.write_text(viewer.viewer_js(), encoding="utf-8")
     subprocess.run(["node", "--check", str(script)], check=True)
+
+
+CARDS = {
+    "schema": "designforge.viewer/1",
+    "mode": "cards",
+    "title": "Identity architecture: flashcards",
+    "language": "en",
+    "items": [
+        {"kind": "Term", "front": "AAL", "back": "Authenticator assurance level.", "cite": "6.2.2",
+         "link": "https://example.org/book/chapters/ch06.html#sec-aal"},
+        {"front": "Passkey", "back": "A FIDO credential."},
+    ],
+}
+QUIZ = {
+    "schema": "designforge.viewer/1",
+    "mode": "quiz",
+    "title": "Identity architecture: quiz",
+    "items": [
+        {"kind": "Term", "question": "Which term?", "options": ["AAL", "IAL", "FAL"], "answer": 0, "cite": "6.2.2"},
+        {"question": "Which practice?", "options": ["Rotate keys", "Share keys"], "answer": 0},
+    ],
+}
+
+
+def test_cards_and_quiz_manifests_are_valid() -> None:
+    assert viewer.manifest_problems(CARDS) == []
+    assert viewer.manifest_problems(QUIZ) == []
+
+
+@pytest.mark.parametrize(
+    ("data", "where"),
+    [
+        ({**CARDS, "items": [{"front": "Only a front"}]}, "items/0"),
+        ({**CARDS, "items": [{"image": "slide.png"}]}, "items/0"),
+        ({**QUIZ, "items": [{"question": "Q", "options": ["A"], "answer": 0}]}, "items/0/options"),
+        ({**QUIZ, "items": [{"question": "Q", "options": ["A", "B"], "answer": 2}]}, "items/0/answer"),
+        ({**QUIZ, "items": [{"question": "Q", "options": ["A", "B"]}]}, "items/0"),
+        ({**CARDS, "items": [{"front": "F", "back": "B", "link": "javascript:alert(1)"}]}, "items/0/link"),
+        ({**manifest(), "items": [{"front": "F", "back": "B"}]}, "items/0"),
+    ],
+)
+def test_each_mode_requires_its_own_fields(data: dict[str, Any], where: str) -> None:
+    problems = viewer.manifest_problems(data)
+    assert any(problem.startswith(where) for problem in problems), problems
+
+
+def test_cards_and_quiz_have_a_text_fallback_and_their_own_hash(tmp_path: Path) -> None:
+    html = viewer.viewer_markup(CARDS)
+    assert "<noscript><ol><li><strong>AAL</strong><br>Authenticator assurance level.</li>" in html
+    quiz = viewer.viewer_markup(QUIZ)
+    assert '<ol type="A"><li>AAL</li><li>IAL</li><li>FAL</li></ol><em>AAL</em>' in quiz
+    viewer.write_viewer(tmp_path / "cards", CARDS)
+    assert 'data-viewer-hash="card"' in (tmp_path / "cards" / "index.html").read_text(encoding="utf-8")
+    viewer.write_viewer(tmp_path / "quiz", QUIZ)
+    assert 'data-viewer-hash="question"' in (tmp_path / "quiz" / "index.html").read_text(encoding="utf-8")

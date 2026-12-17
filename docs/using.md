@@ -163,8 +163,20 @@ html = viewer.viewer_markup(manifest)       # a fragment for a page that loads v
 
 `write_viewer` makes a folder that works on its own (open `index.html`, or publish it); the images
 stay the caller's and must sit at the paths the manifest names. A page with several viewers keys
-each one only while it has the focus. Version 1 has the `slides` mode; pages, cards and quiz modes
-follow as the study products need them.
+each one only while it has the focus.
+
+Two more modes show study material, with the same bar, keys and full screen:
+
+- `cards`: flashcards. Each item has `front` and `back`, and may have `kind` (a label such as
+  Term), `cite` (such as `6.2.2`) and `link` (where to read more). The reader flips a card with a
+  click or Space, then marks it *I know it* (`2`) or *show it again later* (`1`, which sends it to
+  the end of the pile); `S` shuffles. A bar counts the cards learned. Address `#card-N`.
+- `quiz`: multiple choice. Each item has `question`, `options` (two to six) and `answer` (the index
+  of the right option), and may have `kind`, `cite` and `link`. The reader answers with a click,
+  `1`-`6` or `A`-`F`; the answer is final and shows the right option and where to read more. After
+  the last question the viewer shows the score and the sections to reread. Address `#question-N`.
+
+Without scripts, cards and questions show as a plain list with their answers.
 
 ## Add a theme
 

@@ -1,5 +1,8 @@
 /* DesignForge viewer (DF-DEC-007): one component that shows a document's pages in the browser.
  *
+ * Modes: slides (an image each, thumbnails, speaker notes), cards (flashcards to flip, with a
+ * pile to repeat) and quiz (multiple choice, a score and the sections to reread).
+ *
  * Markup: <div class="site-viewer" data-viewer-src="viewer.json"></div>, or the manifest inline in a
  * <script type="application/json"> child. The manifest follows schemas/viewer.schema.json. Every
  * value from the manifest is set as text or as an attribute, never parsed as markup.
@@ -15,13 +18,38 @@
     "exit": "<path d=\"M5.5 0a.5.5 0 0 1 .5.5v4A1.5 1.5 0 0 1 4.5 6h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5m5 0a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 10 4.5v-4a.5.5 0 0 1 .5-.5M0 10.5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 6 11.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5m10 1a1.5 1.5 0 0 1 1.5-1.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0z\"/>",
     "pptx": "<path fill-rule=\"evenodd\" d=\"M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM1.5 11.85h1.6q.434 0 .732.179.302.175.46.477t.158.677-.16.677q-.159.299-.464.474a1.45 1.45 0 0 1-.732.173H2.29v1.342H1.5zm2.06 1.714a.8.8 0 0 0 .085-.381q0-.34-.185-.521-.185-.182-.513-.182h-.659v1.406h.66a.8.8 0 0 0 .374-.082.57.57 0 0 0 .238-.24m1.302-1.714h1.6q.434 0 .732.179.302.175.46.477t.158.677-.16.677q-.158.299-.464.474a1.45 1.45 0 0 1-.732.173h-.803v1.342h-.79zm2.06 1.714a.8.8 0 0 0 .085-.381q0-.34-.185-.521-.184-.182-.513-.182H5.65v1.406h.66a.8.8 0 0 0 .374-.082.57.57 0 0 0 .238-.24m2.852 2.285v-3.337h1.137v-.662H7.846v.662H8.98v3.337zm3.796-3.999h.893l-1.274 2.007 1.254 1.992h-.908l-.85-1.415h-.035l-.853 1.415h-.861l1.24-2.016-1.228-1.983h.931l.832 1.439h.035z\"/>",
     "pdf": "<path fill-rule=\"evenodd\" d=\"M14 4.5V14a2 2 0 0 1-2 2h-1v-1h1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM1.6 11.85H0v3.999h.791v-1.342h.803q.43 0 .732-.173.305-.175.463-.474a1.4 1.4 0 0 0 .161-.677q0-.375-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.38.57.57 0 0 1-.238.241.8.8 0 0 1-.375.082H.788V12.48h.66q.327 0 .512.181.185.183.185.522m1.217-1.333v3.999h1.46q.602 0 .998-.237a1.45 1.45 0 0 0 .595-.689q.196-.45.196-1.084 0-.63-.196-1.075a1.43 1.43 0 0 0-.589-.68q-.396-.234-1.005-.234zm.791.645h.563q.371 0 .609.152a.9.9 0 0 1 .354.454q.118.302.118.753a2.3 2.3 0 0 1-.068.592 1.1 1.1 0 0 1-.196.422.8.8 0 0 1-.334.252 1.3 1.3 0 0 1-.483.082h-.563zm3.743 1.763v1.591h-.79V11.85h2.548v.653H7.896v1.117h1.606v.638z\"/>",
+    "flip": "<path d=\"M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41m-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9\"/><path fill-rule=\"evenodd\" d=\"M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z\"/>",
+    "know": "<path d=\"M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z\"/>",
+    "again": "<path fill-rule=\"evenodd\" d=\"M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z\"/><path d=\"M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466\"/>",
+    "shuffle": "<path fill-rule=\"evenodd\" d=\"M0 3.5A.5.5 0 0 1 .5 3H1c2.202 0 3.827 1.24 4.874 2.418.49.552.865 1.102 1.126 1.532.26-.43.636-.98 1.126-1.532C9.173 4.24 10.798 3 13 3v1c-1.798 0-3.173 1.01-4.126 2.082A9.6 9.6 0 0 0 7.556 8a9.6 9.6 0 0 0 1.317 1.918C9.828 10.99 11.204 12 13 12v1c-2.202 0-3.827-1.24-4.874-2.418A10.6 10.6 0 0 1 7 9.05c-.26.43-.636.98-1.126 1.532C4.827 11.76 3.202 13 1 13H.5a.5.5 0 0 1 0-1H1c1.798 0 3.173-1.01 4.126-2.082A9.6 9.6 0 0 0 6.444 8a9.6 9.6 0 0 0-1.317-1.918C4.172 5.01 2.796 4 1 4H.5a.5.5 0 0 1-.5-.5\"/><path d=\"M13 5.466V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m0 9v-3.932a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192\"/>",
+    "open": "<path fill-rule=\"evenodd\" d=\"M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5\"/><path fill-rule=\"evenodd\" d=\"M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z\"/>",
+    "trophy": "<path d=\"M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5q0 .807-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33 33 0 0 1 2.5.5m.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935m10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935M3.504 1q.01.775.056 1.469c.13 2.028.457 3.546.87 4.667C5.294 9.48 6.484 10 7 10a.5.5 0 0 1 .5.5v2.61a1 1 0 0 1-.757.97l-1.426.356a.5.5 0 0 0-.179.085L4.5 15h7l-.638-.479a.5.5 0 0 0-.18-.085l-1.425-.356a1 1 0 0 1-.757-.97V10.5A.5.5 0 0 1 9 10c.516 0 1.706-.52 2.57-2.864.413-1.12.74-2.64.87-4.667q.045-.694.056-1.469z\"/>",
     "download": "<path d=\"M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5\"/><path d=\"M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z\"/>"
   };
   const LABELS = {
-    en: { prev: "Previous", next: "Next", notes: "Speaker notes", full: "Full screen", exit: "Exit full screen", slide: "Slide", of: "of", thumbs: "Slides", noNotes: "No notes for this slide.", download: "Download", failed: "The viewer could not load this document." },
-    es: { prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa", slide: "Diapositiva", of: "de", thumbs: "Diapositivas", noNotes: "Esta diapositiva no tiene notas.", download: "Descargar", failed: "El visor no pudo cargar este documento." },
+    en: {
+      prev: "Previous", next: "Next", notes: "Speaker notes", full: "Full screen", exit: "Exit full screen",
+      slide: "Slide", thumbs: "Slides", noNotes: "No notes for this slide.", download: "Download",
+      failed: "The viewer could not load this document.",
+      card: "Card", cards: "Flashcards", flip: "Flip the card", again: "Show it again later", know: "I know it",
+      shuffle: "Shuffle", learned: "learned", front: "Front", back: "Back", flipHint: "Select the card or press Space to flip it.",
+      question: "Question", quiz: "Quiz", score: "Score", right: "Right.", wrong: "Not quite. The answer is",
+      read: "Read", result: "Result", scored: "You answered {right} of {total} right.", reread: "Sections to reread",
+      allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result."
+    },
+    es: {
+      prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa",
+      slide: "Diapositiva", thumbs: "Diapositivas", noNotes: "Esta diapositiva no tiene notas.", download: "Descargar",
+      failed: "El visor no pudo cargar este documento.",
+      card: "Tarjeta", cards: "Tarjetas", flip: "Dar la vuelta", again: "Repetir más tarde", know: "Me la sé",
+      shuffle: "Barajar", learned: "aprendidas", front: "Anverso", back: "Reverso", flipHint: "Pulsa la tarjeta o la barra espaciadora para darle la vuelta.",
+      question: "Pregunta", quiz: "Cuestionario", score: "Puntuación", right: "Correcto.", wrong: "No exactamente. La respuesta es",
+      read: "Leer", result: "Resultado", scored: "Has acertado {right} de {total}.", reread: "Secciones para releer",
+      allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado."
+    },
   };
-  const MODES = new Set(["slides"]);
+  const MODES = new Set(["slides", "cards", "quiz"]);
+  const LETTERS = "ABCDEF";
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function icon(name, size) {
@@ -56,6 +84,23 @@
     }
   }
 
+  // "Read 6.2.2" as a link to the source, or plain text when the item has no link.
+  function source(item, base, t) {
+    if (!item.cite && !item.link) return null;
+    const href = safeUrl(item.link, base);
+    const label = (item.cite ? t.read + " " + item.cite : t.read).trim();
+    if (!href) return node("span", "site-viewer-source", label);
+    const a = node("a", "site-viewer-source");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.append(document.createTextNode(label + " "));
+    const mark = node("span");
+    mark.innerHTML = icon("open", 12);
+    a.appendChild(mark);
+    return a;
+  }
+
   function load(root) {
     const inline = root.querySelector('script[type="application/json"]');
     if (inline) return Promise.resolve({ data: JSON.parse(inline.textContent), base: document.baseURI });
@@ -68,33 +113,18 @@
     });
   }
 
-  function mount(root, data, base, single) {
-    const items = Array.isArray(data.items) ? data.items : [];
-    if (!MODES.has(data.mode) || !items.length) throw new Error("unsupported manifest");
-    const lang = String(data.language || document.documentElement.lang || "en").slice(0, 2);
-    const t = LABELS[lang] || LABELS.en;
-    const aspect = String(data.aspect || "16:9").split(":").map(Number);
-    if (aspect.length === 2 && aspect[0] > 0 && aspect[1] > 0) root.style.setProperty("--viewer-aspect", aspect[0] + " / " + aspect[1]);
-    const hashName = root.getAttribute("data-viewer-hash") || (single ? "slide" : "");
-
+  // The parts every mode shares: the stage, the control bar, full screen, downloads, keys, swipes.
+  function shell(root, data, base, t) {
     root.textContent = "";
-    root.classList.add("site-viewer-ready");
+    root.classList.add("site-viewer-ready", "site-viewer-mode-" + data.mode);
     root.setAttribute("tabindex", "0");
     root.setAttribute("role", "region");
-    root.setAttribute("aria-roledescription", "carousel");
+    root.setAttribute("aria-roledescription", data.mode === "slides" ? "carousel" : data.mode === "cards" ? t.cards : t.quiz);
     root.setAttribute("aria-label", String(data.title || t.thumbs));
 
     const main = node("div", "site-viewer-main");
-    const stage = node("figure", "site-viewer-stage");
-    const img = node("img", "site-viewer-image");
-    img.decoding = "async";
-    stage.appendChild(img);
-    const notes = node("aside", "site-viewer-notes");
-    notes.hidden = true;
-    const notesTitle = node("strong", "site-viewer-notes-title", t.notes);
-    const notesText = node("p", "site-viewer-notes-text");
-    notes.append(notesTitle, notesText);
-    main.append(stage, notes);
+    const stage = node(data.mode === "slides" ? "figure" : "div", "site-viewer-stage");
+    main.appendChild(stage);
 
     const bar = node("div", "site-viewer-bar");
     const nav = node("div", "site-viewer-group");
@@ -103,29 +133,10 @@
     counter.setAttribute("aria-live", "polite");
     const next = button("site-viewer-next", "next", t.next, "\u2192");
     nav.append(prev, counter, next);
-
-    const thumbs = node("div", "site-viewer-thumbs");
-    thumbs.setAttribute("role", "group");
-    thumbs.setAttribute("aria-label", t.thumbs);
-    const thumbButtons = items.map((item, index) => {
-      const b = node("button", "site-viewer-thumb");
-      b.type = "button";
-      b.setAttribute("aria-label", t.slide + " " + (index + 1) + (item.title ? ": " + item.title : ""));
-      const small = node("img");
-      small.loading = "lazy";
-      small.alt = "";
-      small.src = safeUrl(item.thumb || item.image, base);
-      b.appendChild(small);
-      b.addEventListener("click", () => show(index, true));
-      thumbs.appendChild(b);
-      return b;
-    });
-
+    const middle = node("div", "site-viewer-middle");
     const tools = node("div", "site-viewer-group");
-    const notesBtn = button("site-viewer-notes-toggle", "notes", t.notes, "N");
-    notesBtn.setAttribute("aria-pressed", "false");
     const fullBtn = button("site-viewer-full", "full", t.full, "F");
-    tools.append(notesBtn, fullBtn);
+    tools.appendChild(fullBtn);
     const downloads = Array.isArray(data.downloads) ? data.downloads : [];
     if (downloads.length) tools.appendChild(node("span", "site-viewer-rule"));
     downloads.forEach((d) => {
@@ -134,50 +145,14 @@
       const a = node("a", "site-viewer-btn site-viewer-download");
       a.href = href;
       a.setAttribute("download", "");
-      const label = t.download + " " + String(d.label || d.format || "");
-      a.setAttribute("aria-label", label.trim());
-      a.title = label.trim();
+      const label = (t.download + " " + String(d.label || d.format || "")).trim();
+      a.setAttribute("aria-label", label);
+      a.title = label;
       a.innerHTML = icon(ICONS[d.format] ? d.format : "download");
       tools.appendChild(a);
     });
-    bar.append(nav, thumbs, tools);
+    bar.append(nav, middle, tools);
     root.append(main, bar);
-
-    let current = -1;
-    function show(index, focusThumb) {
-      const i = Math.max(0, Math.min(items.length - 1, index));
-      if (i === current) return;
-      current = i;
-      const item = items[i];
-      img.src = safeUrl(item.image, base);
-      img.alt = String(item.text || item.title || t.slide + " " + (i + 1));
-      if (item.width && item.height) {
-        img.width = item.width;
-        img.height = item.height;
-      }
-      counter.textContent = (i + 1) + " / " + items.length;
-      notesText.textContent = item.notes ? String(item.notes) : t.noNotes;
-      prev.disabled = i === 0;
-      next.disabled = i === items.length - 1;
-      thumbButtons.forEach((b, k) => b.setAttribute("aria-current", k === i ? "true" : "false"));
-      const active = thumbButtons[i];
-      if (active) active.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduced() ? "auto" : "smooth" });
-      if (focusThumb && active) active.focus({ preventScroll: true });
-      if (!reduced()) {
-        stage.classList.remove("site-viewer-enter");
-        void stage.offsetWidth;
-        stage.classList.add("site-viewer-enter");
-      }
-      const following = items[i + 1];
-      if (following) new Image().src = safeUrl(following.image, base);
-      if (hashName && history.replaceState) history.replaceState(null, "", "#" + hashName + "-" + (i + 1));
-    }
-
-    function toggleNotes() {
-      notes.hidden = !notes.hidden;
-      notesBtn.setAttribute("aria-pressed", notes.hidden ? "false" : "true");
-      root.classList.toggle("site-viewer-with-notes", !notes.hidden);
-    }
 
     function toggleFull() {
       if (document.fullscreenElement === root) {
@@ -193,41 +168,426 @@
       fullBtn.setAttribute("aria-label", on ? t.exit : t.full);
       fullBtn.title = (on ? t.exit : t.full) + " (F)";
     });
-
-    prev.addEventListener("click", () => show(current - 1));
-    next.addEventListener("click", () => show(current + 1));
-    notesBtn.addEventListener("click", toggleNotes);
     fullBtn.addEventListener("click", toggleFull);
 
+    function animate() {
+      if (reduced()) return;
+      stage.classList.remove("site-viewer-enter");
+      void stage.offsetWidth;
+      stage.classList.add("site-viewer-enter");
+    }
+    return { main: main, stage: stage, prev: prev, next: next, counter: counter, middle: middle, tools: tools, toggleFull: toggleFull, animate: animate };
+  }
+
+  function bindKeys(root, single, handler, ui) {
     function onKey(event) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
-      const key = event.key;
-      if (key === "ArrowRight" || key === "PageDown" || (key === " " && target === root)) show(current + 1);
-      else if (key === "ArrowLeft" || key === "PageUp") show(current - 1);
-      else if (key === "Home") show(0);
-      else if (key === "End") show(items.length - 1);
-      else if (key === "n" || key === "N") toggleNotes();
-      else if (key === "Escape" && !notes.hidden) toggleNotes();
-      else if (key === "f" || key === "F") toggleFull();
-      else return;
-      event.preventDefault();
+      if (handler(event.key, target)) {
+        event.preventDefault();
+        return;
+      }
+      if (event.key === "f" || event.key === "F") {
+        ui.toggleFull();
+        event.preventDefault();
+      }
     }
     if (single) document.addEventListener("keydown", onKey);
     else root.addEventListener("keydown", onKey);
+  }
 
+  function bindSwipe(stage, go) {
     let startX = null;
     stage.addEventListener("pointerdown", (event) => { startX = event.clientX; });
     stage.addEventListener("pointerup", (event) => {
       if (startX === null) return;
       const dx = event.clientX - startX;
       startX = null;
-      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
     });
+  }
 
+  function hashIndex(hashName) {
     const match = hashName ? new RegExp("^#" + hashName + "-(\\d+)$").exec(location.hash) : null;
-    show(match ? Number(match[1]) - 1 : 0);
+    return match ? Number(match[1]) - 1 : 0;
+  }
+
+  function setHash(hashName, index) {
+    if (hashName && history.replaceState) history.replaceState(null, "", "#" + hashName + "-" + (index + 1));
+  }
+
+  // Slides: an image each, with thumbnails and speaker notes.
+  function mountSlides(root, data, base, single, t) {
+    const items = data.items;
+    const aspect = String(data.aspect || "16:9").split(":").map(Number);
+    if (aspect.length === 2 && aspect[0] > 0 && aspect[1] > 0) root.style.setProperty("--viewer-aspect", aspect[0] + " / " + aspect[1]);
+    const hashName = root.getAttribute("data-viewer-hash") || (single ? "slide" : "");
+    const ui = shell(root, data, base, t);
+    root.setAttribute("aria-roledescription", "carousel");
+    const img = node("img", "site-viewer-image");
+    img.decoding = "async";
+    ui.stage.appendChild(img);
+    const notes = node("aside", "site-viewer-notes");
+    notes.hidden = true;
+    notes.append(node("strong", "site-viewer-notes-title", t.notes));
+    const notesText = node("p", "site-viewer-notes-text");
+    notes.appendChild(notesText);
+    ui.main.appendChild(notes);
+
+    const thumbs = node("div", "site-viewer-thumbs");
+    thumbs.setAttribute("role", "group");
+    thumbs.setAttribute("aria-label", t.thumbs);
+    ui.middle.replaceWith(thumbs);
+    const thumbButtons = items.map((item, index) => {
+      const b = node("button", "site-viewer-thumb");
+      b.type = "button";
+      b.setAttribute("aria-label", t.slide + " " + (index + 1) + (item.title ? ": " + item.title : ""));
+      const small = node("img");
+      small.loading = "lazy";
+      small.alt = "";
+      small.src = safeUrl(item.thumb || item.image, base);
+      b.appendChild(small);
+      b.addEventListener("click", () => show(index, true));
+      thumbs.appendChild(b);
+      return b;
+    });
+    const notesBtn = button("site-viewer-notes-toggle", "notes", t.notes, "N");
+    notesBtn.setAttribute("aria-pressed", "false");
+    ui.tools.insertBefore(notesBtn, ui.tools.firstChild);
+
+    let current = -1;
+    function show(index, focusThumb) {
+      const i = Math.max(0, Math.min(items.length - 1, index));
+      if (i === current) return;
+      current = i;
+      const item = items[i];
+      img.src = safeUrl(item.image, base);
+      img.alt = String(item.text || item.title || t.slide + " " + (i + 1));
+      if (item.width && item.height) {
+        img.width = item.width;
+        img.height = item.height;
+      }
+      ui.counter.textContent = (i + 1) + " / " + items.length;
+      notesText.textContent = item.notes ? String(item.notes) : t.noNotes;
+      ui.prev.disabled = i === 0;
+      ui.next.disabled = i === items.length - 1;
+      thumbButtons.forEach((b, k) => b.setAttribute("aria-current", k === i ? "true" : "false"));
+      const active = thumbButtons[i];
+      if (active) active.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduced() ? "auto" : "smooth" });
+      if (focusThumb && active) active.focus({ preventScroll: true });
+      ui.animate();
+      const following = items[i + 1];
+      if (following) new Image().src = safeUrl(following.image, base);
+      setHash(hashName, i);
+    }
+
+    function toggleNotes() {
+      notes.hidden = !notes.hidden;
+      notesBtn.setAttribute("aria-pressed", notes.hidden ? "false" : "true");
+      root.classList.toggle("site-viewer-with-notes", !notes.hidden);
+    }
+
+    ui.prev.addEventListener("click", () => show(current - 1));
+    ui.next.addEventListener("click", () => show(current + 1));
+    notesBtn.addEventListener("click", toggleNotes);
+    bindKeys(root, single, (key, target) => {
+      if (key === "ArrowRight" || key === "PageDown" || (key === " " && target === root)) show(current + 1);
+      else if (key === "ArrowLeft" || key === "PageUp") show(current - 1);
+      else if (key === "Home") show(0);
+      else if (key === "End") show(items.length - 1);
+      else if (key === "n" || key === "N") toggleNotes();
+      else if (key === "Escape" && !notes.hidden) toggleNotes();
+      else return false;
+      return true;
+    }, ui);
+    bindSwipe(ui.stage, (step) => show(current + step));
+    show(hashIndex(hashName));
+  }
+
+  function progress(t) {
+    const wrap = node("div", "site-viewer-progress");
+    const track = node("div", "site-viewer-progress-track");
+    const fill = node("div", "site-viewer-progress-fill");
+    track.appendChild(fill);
+    const label = node("span", "site-viewer-progress-label");
+    wrap.append(track, label);
+    return {
+      el: wrap,
+      set: (done, total, text) => {
+        fill.style.width = (total ? Math.round((100 * done) / total) : 0) + "%";
+        label.textContent = text;
+      },
+    };
+  }
+
+  // Cards: front first; flip to check the back; "again" sends the card to the end of the pile.
+  function mountCards(root, data, base, single, t) {
+    const items = data.items;
+    const hashName = root.getAttribute("data-viewer-hash") || (single ? "card" : "");
+    const ui = shell(root, data, base, t);
+    const bar = progress(t);
+    ui.middle.appendChild(bar.el);
+    const shuffleBtn = button("site-viewer-shuffle", "shuffle", t.shuffle, "S");
+    ui.tools.insertBefore(shuffleBtn, ui.tools.firstChild);
+
+    const card = node("button", "site-viewer-card");
+    card.type = "button";
+    card.setAttribute("aria-pressed", "false");
+    card.title = t.flipHint;
+    const inner = node("span", "site-viewer-card-inner");
+    const front = node("span", "site-viewer-card-face site-viewer-card-front");
+    const back = node("span", "site-viewer-card-face site-viewer-card-back");
+    inner.append(front, back);
+    card.appendChild(inner);
+    const actions = node("div", "site-viewer-card-actions");
+    const flipBtn = button("site-viewer-flip", "flip", t.flip, "Space");
+    const againBtn = button("site-viewer-again", "again", t.again, "1");
+    const knowBtn = button("site-viewer-know", "know", t.know, "2");
+    const sourceSlot = node("span", "site-viewer-card-source");
+    actions.append(againBtn, flipBtn, knowBtn, sourceSlot);
+    ui.stage.append(card, actions);
+
+    let order = items.map((_, i) => i);
+    const learned = new Set();
+    let current = -1;
+    let flipped = false;
+
+    function face(el, kind, text, label) {
+      el.textContent = "";
+      el.appendChild(node("span", "site-viewer-kind", kind ? String(kind) : label));
+      el.appendChild(node("span", "site-viewer-card-text", String(text || "")));
+    }
+
+    function setFlipped(on) {
+      flipped = on;
+      card.classList.toggle("is-flipped", on);
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+      front.setAttribute("aria-hidden", on ? "true" : "false");
+      back.setAttribute("aria-hidden", on ? "false" : "true");
+      againBtn.disabled = !on;
+      knowBtn.disabled = !on;
+    }
+
+    function show(position) {
+      const p = Math.max(0, Math.min(order.length - 1, position));
+      current = p;
+      const item = items[order[p]];
+      face(front, item.kind, item.front, t.front);
+      face(back, item.kind, item.back, t.back);
+      card.setAttribute("aria-label", t.card + " " + (p + 1) + ": " + String(item.front || ""));
+      sourceSlot.textContent = "";
+      const src = source(item, base, t);
+      if (src) sourceSlot.appendChild(src);
+      setFlipped(false);
+      ui.counter.textContent = (p + 1) + " / " + order.length;
+      ui.prev.disabled = p === 0;
+      ui.next.disabled = p === order.length - 1;
+      bar.set(learned.size, items.length, learned.size + " / " + items.length + " " + t.learned);
+      ui.animate();
+      setHash(hashName, p);
+    }
+
+    function flip() { setFlipped(!flipped); }
+    function know() {
+      if (!flipped) return;
+      learned.add(order[current]);
+      if (current < order.length - 1) show(current + 1);
+      else show(current);
+    }
+    function again() {
+      if (!flipped) return;
+      const index = order.splice(current, 1)[0];
+      order.push(index);
+      learned.delete(index);
+      show(Math.min(current, order.length - 1));
+    }
+    function shuffle() {
+      for (let i = order.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const swap = order[i];
+        order[i] = order[j];
+        order[j] = swap;
+      }
+      show(0);
+    }
+
+    card.addEventListener("click", flip);
+    flipBtn.addEventListener("click", flip);
+    knowBtn.addEventListener("click", know);
+    againBtn.addEventListener("click", again);
+    shuffleBtn.addEventListener("click", shuffle);
+    ui.prev.addEventListener("click", () => show(current - 1));
+    ui.next.addEventListener("click", () => show(current + 1));
+    bindKeys(root, single, (key, target) => {
+      if (key === "ArrowRight" || key === "PageDown") show(current + 1);
+      else if (key === "ArrowLeft" || key === "PageUp") show(current - 1);
+      else if (key === "Home") show(0);
+      else if (key === "End") show(order.length - 1);
+      else if ((key === " " || key === "Enter") && (target === root || target === document.body)) flip();
+      else if (key === "1") again();
+      else if (key === "2") know();
+      else if (key === "s" || key === "S") shuffle();
+      else return false;
+      return true;
+    }, ui);
+    bindSwipe(card, (step) => show(current + step));
+    show(hashIndex(hashName));
+  }
+
+  // Quiz: one question at a time; an answer is final, shows the right option and where to read more.
+  function mountQuiz(root, data, base, single, t) {
+    const items = data.items;
+    const hashName = root.getAttribute("data-viewer-hash") || (single ? "question" : "");
+    const ui = shell(root, data, base, t);
+    const bar = progress(t);
+    ui.middle.appendChild(bar.el);
+    const chosen = items.map(() => null);
+    let current = -1;
+
+    function score() {
+      return chosen.reduce((sum, choice, i) => sum + (choice !== null && choice === items[i].answer ? 1 : 0), 0);
+    }
+    function answered() {
+      return chosen.filter((choice) => choice !== null).length;
+    }
+    function updateBar() {
+      bar.set(answered(), items.length, t.score + " " + score() + " / " + answered());
+    }
+
+    function renderQuestion(i) {
+      const item = items[i];
+      ui.stage.textContent = "";
+      const box = node("div", "site-viewer-question");
+      box.appendChild(node("span", "site-viewer-kind", item.kind ? String(item.kind) : t.question + " " + (i + 1)));
+      const prompt = node("p", "site-viewer-question-text", String(item.question || ""));
+      prompt.id = "site-viewer-q-" + i;
+      box.appendChild(prompt);
+      const list = node("div", "site-viewer-options");
+      list.setAttribute("role", "group");
+      list.setAttribute("aria-labelledby", prompt.id);
+      const feedback = node("p", "site-viewer-feedback");
+      feedback.setAttribute("aria-live", "polite");
+      const buttons = (item.options || []).map((text, k) => {
+        const b = node("button", "site-viewer-option");
+        b.type = "button";
+        b.appendChild(node("span", "site-viewer-letter", LETTERS[k]));
+        b.appendChild(node("span", "site-viewer-option-text", String(text)));
+        b.addEventListener("click", () => choose(i, k));
+        list.appendChild(b);
+        return b;
+      });
+      box.append(list, feedback);
+      ui.stage.appendChild(box);
+      const choice = chosen[i];
+      if (choice !== null) {
+        buttons.forEach((b, k) => {
+          b.disabled = true;
+          if (k === item.answer) b.classList.add("is-right");
+          else if (k === choice) b.classList.add("is-wrong");
+          b.setAttribute("aria-pressed", k === choice ? "true" : "false");
+        });
+        feedback.textContent = choice === item.answer ? t.right : t.wrong + " " + LETTERS[item.answer] + ".";
+        feedback.classList.add(choice === item.answer ? "is-right" : "is-wrong");
+        const src = source(item, base, t);
+        if (src) {
+          feedback.appendChild(document.createTextNode(" "));
+          feedback.appendChild(src);
+        }
+      }
+      return buttons;
+    }
+
+    function renderResult() {
+      ui.stage.textContent = "";
+      const box = node("div", "site-viewer-question site-viewer-result");
+      const head = node("span", "site-viewer-result-icon");
+      head.innerHTML = icon("trophy", 36);
+      box.appendChild(head);
+      box.appendChild(node("span", "site-viewer-kind", t.result));
+      if (answered() < items.length) {
+        box.appendChild(node("p", "site-viewer-question-text", t.unanswered));
+      } else {
+        box.appendChild(node("p", "site-viewer-question-text", t.scored.replace("{right}", score()).replace("{total}", items.length)));
+        const missed = items.filter((item, i) => chosen[i] !== item.answer);
+        if (!missed.length) box.appendChild(node("p", "site-viewer-feedback is-right", t.allRight));
+        else {
+          box.appendChild(node("strong", "site-viewer-reread-title", t.reread));
+          const list = node("ul", "site-viewer-reread");
+          const seen = new Set();
+          missed.forEach((item) => {
+            const key = String(item.cite || item.link || "");
+            if (!key || seen.has(key)) return;
+            seen.add(key);
+            const li = node("li");
+            const src = source(item, base, t);
+            if (src) li.appendChild(src);
+            list.appendChild(li);
+          });
+          box.appendChild(list);
+        }
+      }
+      const restart = node("button", "site-viewer-restart", t.again2);
+      restart.type = "button";
+      restart.addEventListener("click", () => {
+        chosen.fill(null);
+        show(0);
+      });
+      box.appendChild(restart);
+      ui.stage.appendChild(box);
+    }
+
+    let buttons = [];
+    function show(index) {
+      const i = Math.max(0, Math.min(items.length, index));
+      current = i;
+      if (i === items.length) {
+        buttons = [];
+        renderResult();
+        ui.counter.textContent = t.result;
+      } else {
+        buttons = renderQuestion(i);
+        ui.counter.textContent = (i + 1) + " / " + items.length;
+      }
+      ui.prev.disabled = i === 0;
+      ui.next.disabled = i === items.length;
+      updateBar();
+      ui.animate();
+      setHash(hashName, i);
+    }
+
+    function choose(i, k) {
+      if (chosen[i] !== null) return;
+      chosen[i] = k;
+      buttons = renderQuestion(i);
+      updateBar();
+      const nextBtn = ui.next;
+      if (nextBtn && !nextBtn.disabled) nextBtn.focus({ preventScroll: true });
+    }
+
+    ui.prev.addEventListener("click", () => show(current - 1));
+    ui.next.addEventListener("click", () => show(current + 1));
+    bindKeys(root, single, (key) => {
+      if (key === "ArrowRight" || key === "PageDown") show(current + 1);
+      else if (key === "ArrowLeft" || key === "PageUp") show(current - 1);
+      else if (key === "Home") show(0);
+      else if (key === "End") show(items.length);
+      else if (current < items.length && /^[1-6]$/.test(key) && Number(key) <= buttons.length) choose(current, Number(key) - 1);
+      else if (current < items.length && /^[a-fA-F]$/.test(key) && LETTERS.indexOf(key.toUpperCase()) < buttons.length) choose(current, LETTERS.indexOf(key.toUpperCase()));
+      else return false;
+      return true;
+    }, ui);
+    show(Math.min(hashIndex(hashName), items.length - 1));
+  }
+
+  function mount(root, data, base, single) {
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (!MODES.has(data.mode) || !items.length) throw new Error("unsupported manifest");
+    const lang = String(data.language || document.documentElement.lang || "en").slice(0, 2);
+    const t = LABELS[lang] || LABELS.en;
+    if (data.mode === "cards") mountCards(root, data, base, single, t);
+    else if (data.mode === "quiz") mountQuiz(root, data, base, single, t);
+    else mountSlides(root, data, base, single, t);
   }
 
   function start() {
