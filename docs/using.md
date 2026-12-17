@@ -127,6 +127,45 @@ directly.
 - **Web fonts**: `python scripts/subset_web_fonts.py` regenerates the WOFF2 subsets from the
   committed TTF files.
 
+## Show a document in the viewer
+
+The viewer shows a document's slides one at a time in the browser, with the theme's look in both
+schemes, a control bar (previous, next, thumbnails, speaker notes, full screen, downloads), the
+keyboard (arrows, Page Up and Page Down, Home, End, `N` for notes, `F` for full screen), swipes on a
+phone and a `#slide-N` address for each slide (`DF-DEC-007`). A forge describes the document in a
+*viewer manifest*, checked against [`schemas/viewer.schema.json`](../src/designforge/schemas/viewer.schema.json):
+
+```json
+{
+  "schema": "designforge.viewer/1",
+  "mode": "slides",
+  "title": "Identity architecture: briefing deck",
+  "language": "en",
+  "aspect": "16:9",
+  "downloads": [{"href": "deck.pptx", "format": "pptx", "label": "PowerPoint"}],
+  "items": [
+    {"image": "slides/slide-01.png", "width": 1600, "height": 900,
+     "title": "Identity Architecture", "text": "The words of the slide", "notes": "Speaker notes"}
+  ]
+}
+```
+
+Paths are relative to the manifest. Each item's `text` is the image's text alternative and what a
+search finds. Then:
+
+```python
+from designforge import viewer
+
+viewer.manifest_problems(manifest)          # [] when valid, else "path: message" lines
+viewer.write_viewer(out_dir, manifest)      # index.html, viewer.json, viewer.css, viewer.js, fonts/
+html = viewer.viewer_markup(manifest)       # a fragment for a page that loads viewer.css and viewer.js
+```
+
+`write_viewer` makes a folder that works on its own (open `index.html`, or publish it); the images
+stay the caller's and must sit at the paths the manifest names. A page with several viewers keys
+each one only while it has the focus. Version 1 has the `slides` mode; pages, cards and quiz modes
+follow as the study products need them.
+
 ## Add a theme
 
 1. Create `src/designforge/themes/<id>/` with `theme.json` (`id`, `title`, `description`) and

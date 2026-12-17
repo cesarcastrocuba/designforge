@@ -8,6 +8,7 @@
 | Documentation site | `pages` workflow builds it with CoreForge's docs-site generator and the exported site theme; deploys from `main` to <https://cesarcastrocuba.github.io/designforge/> |
 | Site chrome | `designforge.sitechrome`, moved from HandbookForge with history (`DF-DEC-002`); HandbookForge and DocForge switch to it from `0.3.0` |
 | Common header and footer | `DF-DEC-003`: docs sites draw the Quarto navbar with icons; one footer band for Quarto and docs sites; from `0.4.0` |
+| Document viewer | `designforge.viewer` (`DF-DEC-007`): slides mode, unreleased; DocForge writes the first manifests (deck viewer) |
 | Callers | HandbookForge (books and portal: theme, `designforge.quarto`, site chrome, Word fonts, social cards; pinned at `v0.8.0` from HandbookForge `0.34.0`), DocForge (web theme through `designforge.quarto`, site chrome, Word fonts, the handbook look layered over every document; `v0.8.0` from DocForge `0.8.0`), CoreForge, DiagramForge and Forge Platform (documentation-site theme) |
 
 ## Next actions

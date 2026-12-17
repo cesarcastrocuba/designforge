@@ -5,6 +5,15 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- The document viewer (`DF-DEC-007`): `designforge.viewer` and `assets/viewer/` (`viewer.css`,
+  `viewer.js`) show a document's slides one at a time with the theme's look in both schemes: a
+  floating control bar with Bootstrap Icons (previous, counter, next, thumbnails, speaker notes, full
+  screen, downloads), keys, swipes and a `#slide-N` address. Forges describe the document in a viewer
+  manifest (`schemas/viewer.schema.json`, `designforge.viewer/1`, mode `slides`);
+  `manifest_problems`, `check_manifest`, `viewer_markup` and `write_viewer` (a stand-alone folder).
+
 ## [0.9.3] - 2026-12-16
 
 ### Fixed
