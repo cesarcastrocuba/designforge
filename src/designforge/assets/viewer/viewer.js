@@ -24,6 +24,8 @@
     "shuffle": "<path fill-rule=\"evenodd\" d=\"M0 3.5A.5.5 0 0 1 .5 3H1c2.202 0 3.827 1.24 4.874 2.418.49.552.865 1.102 1.126 1.532.26-.43.636-.98 1.126-1.532C9.173 4.24 10.798 3 13 3v1c-1.798 0-3.173 1.01-4.126 2.082A9.6 9.6 0 0 0 7.556 8a9.6 9.6 0 0 0 1.317 1.918C9.828 10.99 11.204 12 13 12v1c-2.202 0-3.827-1.24-4.874-2.418A10.6 10.6 0 0 1 7 9.05c-.26.43-.636.98-1.126 1.532C4.827 11.76 3.202 13 1 13H.5a.5.5 0 0 1 0-1H1c1.798 0 3.173-1.01 4.126-2.082A9.6 9.6 0 0 0 6.444 8a9.6 9.6 0 0 0-1.317-1.918C4.172 5.01 2.796 4 1 4H.5a.5.5 0 0 1-.5-.5\"/><path d=\"M13 5.466V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m0 9v-3.932a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192\"/>",
     "open": "<path fill-rule=\"evenodd\" d=\"M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5\"/><path fill-rule=\"evenodd\" d=\"M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z\"/>",
     "trophy": "<path d=\"M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5q0 .807-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33 33 0 0 1 2.5.5m.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935m10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935M3.504 1q.01.775.056 1.469c.13 2.028.457 3.546.87 4.667C5.294 9.48 6.484 10 7 10a.5.5 0 0 1 .5.5v2.61a1 1 0 0 1-.757.97l-1.426.356a.5.5 0 0 0-.179.085L4.5 15h7l-.638-.479a.5.5 0 0 0-.18-.085l-1.425-.356a1 1 0 0 1-.757-.97V10.5A.5.5 0 0 1 9 10c.516 0 1.706-.52 2.57-2.864.413-1.12.74-2.64.87-4.667q.045-.694.056-1.469z\"/>",
+    "close": "<path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>",
+    "refs": "<path d=\"M2 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v11.5a.5.5 0 0 1-.777.416L7 13.101l-4.223 2.815A.5.5 0 0 1 2 15.5zm2-1a1 1 0 0 0-1 1v10.566l3.723-2.482a.5.5 0 0 1 .554 0L11 14.566V4a1 1 0 0 0-1-1z\"/><path d=\"M4.268 1H12a1 1 0 0 1 1 1v11.768l.223.148A.5.5 0 0 0 14 13.5V2a2 2 0 0 0-2-2H6a2 2 0 0 0-1.732 1\"/>",
     "download": "<path d=\"M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5\"/><path d=\"M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z\"/>"
   };
   const LABELS = {
@@ -35,7 +37,8 @@
       shuffle: "Shuffle", learned: "learned", front: "Front", back: "Back", flipHint: "Select the card or press Space to flip it.",
       question: "Question", quiz: "Quiz", score: "Score", right: "Right.", wrong: "Not quite. The answer is",
       read: "Read", result: "Result", scored: "You answered {right} of {total} right.", reread: "Sections to reread",
-      allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result."
+      allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result.",
+      refs: "References", close: "Close"
     },
     es: {
       prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa",
@@ -45,7 +48,8 @@
       shuffle: "Barajar", learned: "aprendidas", front: "Anverso", back: "Reverso", flipHint: "Pulsa la tarjeta o la barra espaciadora para darle la vuelta.",
       question: "Pregunta", quiz: "Cuestionario", score: "Puntuación", right: "Correcto.", wrong: "No exactamente. La respuesta es",
       read: "Leer", result: "Resultado", scored: "Has acertado {right} de {total}.", reread: "Secciones para releer",
-      allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado."
+      allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado.",
+      refs: "Referencias", close: "Cerrar"
     },
   };
   const MODES = new Set(["slides", "cards", "quiz"]);
@@ -154,6 +158,56 @@
     bar.append(nav, middle, tools);
     root.append(main, bar);
 
+    // References: the manifest's related links (sections, chapters, other books, cases, study
+    // material) in a panel over the stage, opened from the bar or with R.
+    const groups = Array.isArray(data.related) ? data.related.filter((g) => g && Array.isArray(g.links) && g.links.length) : [];
+    let toggleRefs = null;
+    if (groups.length) {
+      const panel = node("aside", "site-viewer-refs");
+      panel.hidden = true;
+      panel.setAttribute("aria-label", t.refs);
+      const head = node("div", "site-viewer-refs-head");
+      head.append(node("strong", "site-viewer-refs-title", t.refs));
+      const close = button("site-viewer-refs-close", "close", t.close, "Esc");
+      head.appendChild(close);
+      panel.appendChild(head);
+      groups.forEach((group) => {
+        const section = node("section", "site-viewer-refs-group");
+        if (group.title) section.appendChild(node("h3", "", String(group.title)));
+        const list = node("ul");
+        group.links.forEach((link) => {
+          const href = safeUrl(link.href, base);
+          if (!href) return;
+          const li = node("li");
+          const a = node("a", "", String(link.title || href));
+          a.href = href;
+          li.appendChild(a);
+          if (link.meta) li.appendChild(node("span", "site-viewer-refs-meta", String(link.meta)));
+          list.appendChild(li);
+        });
+        section.appendChild(list);
+        panel.appendChild(section);
+      });
+      main.appendChild(panel);
+      const refsBtn = button("site-viewer-refs-toggle", "refs", t.refs, "R");
+      refsBtn.setAttribute("aria-pressed", "false");
+      refsBtn.setAttribute("aria-expanded", "false");
+      tools.insertBefore(refsBtn, tools.firstChild);
+      toggleRefs = (open) => {
+        const show = typeof open === "boolean" ? open : panel.hidden;
+        panel.hidden = !show;
+        refsBtn.setAttribute("aria-pressed", show ? "true" : "false");
+        refsBtn.setAttribute("aria-expanded", show ? "true" : "false");
+        if (show) { const first = panel.querySelector("a"); if (first) first.focus({ preventScroll: true }); }
+        else refsBtn.focus({ preventScroll: true });
+      };
+      refsBtn.addEventListener("click", () => toggleRefs());
+      close.addEventListener("click", () => toggleRefs(false));
+      panel.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") { toggleRefs(false); event.preventDefault(); event.stopPropagation(); }
+      });
+    }
+
     function toggleFull() {
       if (document.fullscreenElement === root) {
         if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -176,7 +230,7 @@
       void stage.offsetWidth;
       stage.classList.add("site-viewer-enter");
     }
-    return { main: main, stage: stage, prev: prev, next: next, counter: counter, middle: middle, tools: tools, toggleFull: toggleFull, animate: animate };
+    return { main: main, stage: stage, prev: prev, next: next, counter: counter, middle: middle, tools: tools, toggleFull: toggleFull, toggleRefs: toggleRefs, animate: animate };
   }
 
   function bindKeys(root, single, handler, ui) {
@@ -190,6 +244,9 @@
       }
       if (event.key === "f" || event.key === "F") {
         ui.toggleFull();
+        event.preventDefault();
+      } else if ((event.key === "r" || event.key === "R") && ui.toggleRefs) {
+        ui.toggleRefs();
         event.preventDefault();
       }
     }

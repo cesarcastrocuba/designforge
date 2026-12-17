@@ -177,7 +177,13 @@ Two more modes show study material, with the same bar, keys and full screen:
   `1`-`6` or `A`-`F`; the answer is final and shows the right option and where to read more. After
   the last question the viewer shows the score and the sections to reread. Address `#question-N`.
 
-Without scripts, cards and questions show as a plain list with their answers.
+Any mode may carry `related`: groups (`title`, `links`) of links (`title`, `href`, optional `meta`
+such as "3 references") to the sections, chapters, other books, worked cases and study material
+around the document. The bar then shows a References button (bookmarks icon, key `R`) that opens
+them in a panel over the stage; `Esc` closes it.
+
+Without scripts, cards and questions show as a plain list with their answers, and the related links
+as lists under their group titles.
 
 ## Add a theme
 

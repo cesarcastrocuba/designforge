@@ -99,7 +99,12 @@ def _fallback(manifest: dict[str, Any]) -> str:
             right = escape(item["options"][item["answer"]])
             why = f"<br>{escape(item['explanation'])}" if item.get("explanation") else ""
             parts.append(f"<li>{escape(item['question'])}<ol type=\"A\">{options}</ol><em>{right}</em>{why}</li>")
-    return f"<noscript><ol>{''.join(parts)}</ol></noscript>"
+    related = ""
+    for group in manifest.get("related") or []:
+        links = "".join(f'<li><a href="{escape(link["href"])}">{escape(link["title"])}</a></li>'
+                        for link in group.get("links", []))
+        related += f"<h3>{escape(group['title'])}</h3><ul>{links}</ul>"
+    return f"<noscript><ol>{''.join(parts)}</ol>{related}</noscript>"
 
 
 def viewer_markup(manifest: dict[str, Any], *, hash_name: str | None = None) -> str:

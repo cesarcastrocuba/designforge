@@ -16,6 +16,8 @@ use semantic versioning.
 - Viewer modes `cards` (flashcards to flip, a pile to repeat, shuffle, a learned count) and `quiz`
   (multiple choice with a final answer, a score and the sections to reread), for the study products
   DocForge builds from a book's study data. Items may cite and link their source.
+- Manifest `related` (any mode): groups of links that the viewer opens from a References button
+  (bookmarks icon, `R`) in a panel over the stage; listed under the items without scripts.
 
 ## [0.9.3] - 2026-12-16
 

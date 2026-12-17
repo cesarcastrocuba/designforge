@@ -160,3 +160,21 @@ def test_cards_and_quiz_have_a_text_fallback_and_their_own_hash(tmp_path: Path) 
     assert 'data-viewer-hash="card"' in (tmp_path / "cards" / "index.html").read_text(encoding="utf-8")
     viewer.write_viewer(tmp_path / "quiz", QUIZ)
     assert 'data-viewer-hash="question"' in (tmp_path / "quiz" / "index.html").read_text(encoding="utf-8")
+
+
+RELATED = [
+    {"title": "Sections of this chapter", "links": [{"title": "6.1 The Identity Fabric", "href": "../chapters/ch06.html#sec-fabric"}]},
+    {"title": "Related chapters", "links": [{"title": "4. Risk", "href": "../chapters/ch04.html", "meta": "3 references"}]},
+]
+
+
+def test_related_links_are_checked_and_listed_without_scripts() -> None:
+    data = {**CARDS, "related": RELATED}
+    assert viewer.manifest_problems(data) == []
+    bad = {**CARDS, "related": [{"title": "X", "links": [{"title": "Y", "href": "javascript:alert(1)"}]}]}
+    assert any(problem.startswith("related/0/links/0/href") for problem in viewer.manifest_problems(bad))
+    assert viewer.manifest_problems({**CARDS, "related": [{"title": "X", "links": []}]})
+    html = viewer.viewer_markup(data)
+    assert '<h3>Related chapters</h3><ul><li><a href="../chapters/ch04.html">4. Risk</a></li></ul></noscript>' in html
+    js = viewer.viewer_js()
+    assert "site-viewer-refs" in js and '"refs"' in js
