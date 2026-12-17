@@ -5,6 +5,13 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-18
+
+### Fixed
+
+- `portal.css`: a `series-row` inside the library's card grid spans the whole row, so a trilogy
+  keeps its three cards side by side among single books.
+
 ## [0.12.0] - 2026-12-18
 
 ### Added

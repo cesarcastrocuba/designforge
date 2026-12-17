@@ -392,6 +392,7 @@ input, button, select { max-width: 100%; min-width: 0; min-height: {{control}}; 
    (DF-DEC-009). On a phone the row stacks like the rest of the library. */
 .series-row { margin-block: 0 {{guide-space}}; }
 .series-row[hidden] { display: none; }
+.grid > .series-row { grid-column: 1 / -1; margin: 0; }
 #quarto-document-content .series-row > h2 { font-size: var(--web-card-title-px); margin: 0 0 {{rhythm}}; padding: 0; border: 0; }
 .series-row > .series-lead { color: var(--muted); margin: 0 0 {{rhythm}}; max-width: var(--measure); }
 .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, {{guide-min}}), 1fr)); gap: {{gap}}; }
