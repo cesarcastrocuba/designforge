@@ -297,3 +297,7 @@
 @media print {
   .site-viewer-bar { display: none; }
 }
+/* Pages: a document page fits the screen height, centred, with the thumbnails below. */
+.site-viewer-mode-pages .site-viewer-main { justify-items: center; }
+.site-viewer-mode-pages .site-viewer-stage { height: min(82vh, 1100px); width: auto; max-width: 100%; }
+.site-viewer-mode-pages .site-viewer-thumb img { aspect-ratio: var(--viewer-aspect); object-fit: cover; }

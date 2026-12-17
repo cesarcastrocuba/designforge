@@ -178,3 +178,14 @@ def test_related_links_are_checked_and_listed_without_scripts() -> None:
     assert '<h3>Related chapters</h3><ul><li><a href="../chapters/ch04.html">4. Risk</a></li></ul></noscript>' in html
     js = viewer.viewer_js()
     assert "site-viewer-refs" in js and '"refs"' in js
+
+
+def test_pages_mode_shows_a_documents_pages(tmp_path: Path) -> None:
+    data = {"schema": "designforge.viewer/1", "mode": "pages", "title": "Report",
+            "items": [{"image": "pages/1.png"}, {"image": "pages/2.png", "notes": "Second"}]}
+    assert viewer.manifest_problems(data) == []
+    assert viewer.manifest_problems({**data, "items": [{"front": "F", "back": "B"}]})
+    viewer.write_viewer(tmp_path / "doc", data)
+    page = (tmp_path / "doc" / "index.html").read_text(encoding="utf-8")
+    assert 'data-viewer-hash="page"' in page and '<img src="pages/1.png"' in page
+    assert '"pages"' in viewer.viewer_js() and ".site-viewer-mode-pages" in viewer.viewer_css()

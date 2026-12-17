@@ -28,8 +28,8 @@ from .assets import asset_text
 from .themes import load_theme, use_theme
 
 SCHEMA_ID = "designforge.viewer/1"
-MODES = ("slides", "cards", "quiz")
-HASH_NAMES = {"slides": "slide", "cards": "card", "quiz": "question"}
+MODES = ("slides", "pages", "cards", "quiz")
+HASH_NAMES = {"slides": "slide", "pages": "page", "cards": "card", "quiz": "question"}
 
 
 @cache
@@ -89,7 +89,7 @@ def _fallback(manifest: dict[str, Any]) -> str:
     mode = manifest["mode"]
     parts = []
     for item in manifest["items"]:
-        if mode == "slides":
+        if mode in ("slides", "pages"):
             alt = escape(item.get("text") or item.get("title") or "")
             parts.append(f'<li><img src="{escape(item["image"])}" alt="{alt}" loading="lazy" style="max-width:100%"></li>')
         elif mode == "cards":
