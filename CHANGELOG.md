@@ -5,6 +5,15 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-18
+
+### Added
+
+- `designforge.poster` (`DF-DEC-010`): one-page posters (infographics) in five models, `road`
+  (default), `cycle`, `compare`, `timeline` and `levels`, from a `designforge.poster/1` manifest
+  (`schemas/poster.schema.json`). `poster_markup()`, `poster_css()`, `write_poster()` and
+  `manifest_problems()`. No script; six hues in light and dark; prints in the light hues.
+
 ## [0.12.1] - 2026-12-18
 
 ### Fixed

@@ -1,0 +1,114 @@
+/* DesignForge poster (DF-DEC-010): a chapter or a document on one page, five models.
+   The hues (.pc0 to .pc5) set --pc (solid), --pc-rgb and --pon (text on solid). */
+.site-poster { --gap: clamp(.6rem, 1.4vw, 1rem); color: var(--text); font-family: var(--font-sans); line-height: 1.4; }
+.site-poster a { color: inherit; text-decoration: none; }
+.site-poster a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.site-poster a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.site-poster h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; font-weight: 700; color: var(--heading); }
+.site-poster ol, .site-poster ul { list-style: none; margin: 0; padding: 0; }
+.site-poster-head { margin: 0 0 1.2rem; }
+.site-poster-eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.site-poster-title { margin: .2rem 0 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; color: var(--heading); }
+.site-poster-subtitle { margin: .4rem 0 0; color: var(--muted); font-size: 1rem; }
+.site-poster-label { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pc, var(--muted)); }
+.site-poster-tag { font-size: .78rem; font-weight: 700; color: var(--pc); margin-top: .15rem; }
+.site-poster-text { font-size: .86rem; margin-top: .35rem; }
+.site-poster-detail { margin-top: .7rem; padding-top: .55rem; border-top: 1px solid rgba(var(--pc-rgb), .35); }
+.site-poster-detail .site-poster-blocktext { font-size: .86rem; font-weight: 650; margin-top: .2rem; }
+.site-poster-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--pc); color: var(--pon); font-weight: 800; font-size: .95rem; }
+.site-poster-label .site-poster-num { width: 1.35rem; height: 1.35rem; font-size: .7rem; margin-right: .3rem; vertical-align: middle; }
+.site-poster-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; padding-top: .6rem; border-top: 1px solid var(--border); font-size: .76rem; color: var(--muted); }
+
+/* SVG parts: presentation by class, so both schemes apply. */
+.site-poster svg { display: block; width: 100%; height: auto; overflow: visible; }
+.site-poster-road-bed, .site-poster-ring-bed { fill: none; stroke: var(--border); stroke-width: 22; stroke-linecap: round; }
+.site-poster-road-line { fill: none; stroke: var(--pc); stroke-width: 7; stroke-linecap: round; }
+.site-poster-road-drop { stroke: var(--pc); stroke-width: 2; stroke-dasharray: 2 5; }
+.site-poster-road-stop { fill: var(--pc); stroke: var(--canvas); stroke-width: 5; }
+.site-poster-road-n { fill: var(--pon); font: 800 17px var(--font-sans); }
+.site-poster-ring-arc { fill: none; stroke: var(--pc); stroke-width: 7; stroke-linecap: round; }
+.site-poster-ring-head { fill: var(--pc); }
+.site-poster-ring-core { fill: var(--surface); stroke: var(--border); }
+.site-poster-axis-bed { stroke: var(--border); stroke-width: 18; stroke-linecap: round; }
+.site-poster-axis-done { stroke: var(--pc); stroke-width: 18; stroke-linecap: round; opacity: .85; }
+.site-poster-axis-tick { fill: var(--muted); font: 12px var(--font-sans); }
+.site-poster-axis-limit { stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 4 4; }
+.site-poster-axis-limit-text { fill: var(--muted); font: 700 12px var(--font-sans); }
+.site-poster-tier { fill: var(--pc); }
+.site-poster-tier-text { fill: var(--pon); font: 800 26px var(--font-sans); }
+
+/* road */
+.site-poster-road { margin-bottom: -.2rem; }
+.site-poster-cols { display: flex; gap: var(--gap); }
+.site-poster-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: rgba(var(--pc-rgb), .09);
+  border-radius: 14px; padding: .9rem 1rem 1rem; text-align: left; }
+.site-poster-col h3 { text-align: center; }
+.site-poster-col .site-poster-tag { text-align: center; }
+.site-poster-col-body { flex: 1; }
+.site-poster-mini { display: flex; flex-direction: column; gap: .35rem; margin-top: .6rem; }
+.site-poster-mini .site-poster-figure { background: transparent; border: 0; padding: 0; text-align: left; }
+.site-poster-mini .site-poster-figure b { font-size: 1.15rem; }
+
+/* cycle and levels: a drawing beside numbered rows */
+.site-poster-split { display: flex; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+.site-poster-ring-wrap { position: relative; flex: 0 0 40%; max-width: 30rem; }
+.site-poster-ring-text { position: absolute; left: 50%; top: 50%; width: 46%; transform: translate(-50%, -50%); text-align: center;
+  font-size: .95rem; font-weight: 700; line-height: 1.3; }
+.site-poster-ring-text .site-poster-label { color: var(--accent); margin-bottom: .3rem; }
+.site-poster-rows { flex: 1; display: flex; flex-direction: column; gap: .6rem; }
+.site-poster-row > div { flex: 1; min-width: 0; }
+.site-poster-row { display: flex; gap: .8rem; align-items: flex-start; background: rgba(var(--pc-rgb), .09); border-radius: 12px; padding: .75rem .95rem; }
+.site-poster-row-label { font-size: .98rem; font-weight: 700; line-height: 1.3; color: var(--heading); }
+.site-poster-row .site-poster-tag { margin: 0 0 .15rem; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.site-poster-pyramid-wrap { flex: 0 0 38%; max-width: 28rem; }
+.site-poster-axis-note { font-size: .7rem; font-weight: 700; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; }
+.site-poster-chip { flex: none; min-width: 3.6rem; text-align: center; border-radius: 8px; padding: .2rem .4rem; background: var(--pc); color: var(--pon);
+  font-weight: 800; font-size: .85rem; }
+
+/* compare */
+.site-poster-options { display: flex; gap: var(--gap); }
+.site-poster-option { flex: 1 1 0; min-width: 0; background: rgba(var(--pc-rgb), .08); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.site-poster-option-head { background: var(--pc); color: var(--pon); padding: .9rem 1.1rem; }
+.site-poster-option-head .site-poster-label { color: var(--pon); opacity: .85; }
+.site-poster-option-head h3 { color: var(--pon); font-size: 1.1rem; margin-top: .25rem; }
+.site-poster-option-body { padding: .9rem 1.1rem 1.1rem; flex: 1; }
+.site-poster-when { font-size: .95rem; margin: .25rem 0 .8rem; }
+.site-poster-pair { display: flex; gap: .6rem; }
+.site-poster-gain, .site-poster-cost { flex: 1; background: var(--surface); border-radius: 10px; padding: .6rem .7rem; font-size: .82rem; }
+.site-poster-gain .site-poster-label { color: var(--callout-tip-accent); }
+.site-poster-cost .site-poster-label { color: var(--callout-warning-accent); }
+.site-poster-badge { margin-top: .8rem; background: var(--pc); color: var(--pon); border-radius: 10px; padding: .6rem .8rem; font-size: .85rem; }
+.site-poster-badge .site-poster-label { color: var(--pon); opacity: .85; }
+.site-poster-h2 { font-size: 1.1rem; font-weight: 800; margin: 1.4rem 0 .6rem; color: var(--heading); }
+.site-poster-others { display: flex; gap: var(--gap); }
+.site-poster-other { flex: 1 1 0; min-width: 0; background: rgba(var(--pc-rgb), .08); border-radius: 14px; padding: .8rem .95rem; }
+.site-poster-other-label { font-weight: 700; font-size: .9rem; margin: .25rem 0 .4rem; }
+.site-poster-other li { font-size: .8rem; margin-top: .3rem; padding-left: .55rem; border-left: 3px solid rgba(var(--pc-rgb), .5); }
+
+/* timeline */
+.site-poster-moments { display: flex; gap: var(--gap); margin-top: .4rem; }
+.site-poster-moment { flex: 1 1 0; min-width: 0; background: rgba(var(--pc-rgb), .09); border-top: 5px solid var(--pc); border-radius: 12px; padding: .75rem .95rem; }
+.site-poster-moment h3 { margin-top: .3rem; }
+
+/* key figures and callout, shared */
+.site-poster-figures { display: flex; gap: var(--gap); margin-top: 1.1rem; }
+.site-poster-figure { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: .7rem .9rem; }
+.site-poster-figure b { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.site-poster-figure-label { font-size: .8rem; font-weight: 600; margin-top: .2rem; }
+.site-poster-figure-text { font-size: .75rem; color: var(--muted); }
+.site-poster-callout { margin-top: 1rem; background: rgba(var(--pc-rgb), .08); border-left: 6px solid var(--pc); border-radius: 10px; padding: .7rem 1rem; font-size: .9rem; }
+
+/* Narrow screens: columns become a list (each part keeps its own height); the road and the axis
+   stay as a small strip that keeps the poster's shape. */
+@media screen and (max-width: 760px) {
+  .site-poster-cols, .site-poster-options, .site-poster-others, .site-poster-moments, .site-poster-figures, .site-poster-split { flex-direction: column; }
+  .site-poster-col, .site-poster-option, .site-poster-other, .site-poster-moment, .site-poster-figure { flex: none; }
+  .site-poster-ring-wrap, .site-poster-pyramid-wrap { flex: none; width: 100%; max-width: 22rem; margin: 0 auto; }
+  .site-poster-pair { flex-direction: column; }
+}
+@media print {
+  .site-poster { font-size: 9.5pt; }
+  .site-poster a { text-decoration: none; }
+}
