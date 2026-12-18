@@ -8,7 +8,7 @@
 .site-poster ol, .site-poster ul { list-style: none; margin: 0; padding: 0; }
 .site-poster-head { margin: 0 0 1.2rem; }
 .site-poster-eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
-.site-poster-title { margin: .2rem 0 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; color: var(--heading); }
+.site-poster .site-poster-title { margin: .2rem 0 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; color: var(--heading); }
 .site-poster-subtitle { margin: .4rem 0 0; color: var(--muted); font-size: 1rem; }
 .site-poster-label { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pc, var(--muted)); }
 .site-poster-tag { font-size: .78rem; font-weight: 700; color: var(--pc); margin-top: .15rem; }
@@ -82,7 +82,7 @@
 .site-poster-cost .site-poster-label { color: var(--callout-warning-accent); }
 .site-poster-badge { margin-top: .8rem; background: var(--pc); color: var(--pon); border-radius: 10px; padding: .6rem .8rem; font-size: .85rem; }
 .site-poster-badge .site-poster-label { color: var(--pon); opacity: .85; }
-.site-poster-h2 { font-size: 1.1rem; font-weight: 800; margin: 1.4rem 0 .6rem; color: var(--heading); }
+.site-poster .site-poster-h2 { font-size: 1.1rem; font-weight: 800; margin: 1.4rem 0 .6rem; color: var(--heading); }
 .site-poster-others { display: flex; gap: var(--gap); }
 .site-poster-other { flex: 1 1 0; min-width: 0; background: rgba(var(--pc-rgb), .08); border-radius: 14px; padding: .8rem .95rem; }
 .site-poster-other-label { font-weight: 700; font-size: .9rem; margin: .25rem 0 .4rem; }
