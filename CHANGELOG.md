@@ -5,6 +5,14 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-18
+
+### Changed
+
+- The phone menu of a Quarto portal page (the hub, HandbookForge and DocForge sites) sits at the
+  right edge of the phone bar and its drawer slides in from the right, as the docs sites' menu
+  opens on the right (`DF-DEC-010`). A book keeps its table of contents on the left.
+
 ## [0.12.1] - 2026-12-18
 
 ### Fixed

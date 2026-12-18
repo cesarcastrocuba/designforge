@@ -82,7 +82,9 @@ def phone_bar(title: str, home: str | None, kind: str) -> str:
     """Top bar: menu, page title, theme and search.
 
     The order matches the desktop navbar, where search is the last tool; the most used action
-    sits at the right edge, within thumb reach (change 0136).
+    sits at the right edge, within thumb reach (change 0136). A book keeps its menu at the left,
+    where its table of contents opens; a portal page puts the menu at the right edge and its
+    drawer slides in from the right, as the docs sites' menu does (DF-DEC-010).
 
     The title links to the site's first page when the site has one (the navbar brand's target); a
     build without a cover, such as a single-chapter pilot, gets plain text, never a dead link.
@@ -91,10 +93,12 @@ def phone_bar(title: str, home: str | None, kind: str) -> str:
         heading = f'<a class="handbook-phone-title" href="{_attr(home)}" title="{_attr(title)}">{escape(title)}</a>'
     else:
         heading = f'<span class="handbook-phone-title" title="{_attr(title)}">{escape(title)}</span>'
+    menu = menu_button(kind)
+    lead, tail = (menu, "") if kind == "book" else ("", menu)
     return ('<header id="handbook-phone-bar" class="handbook-phone-bar">'
-            + menu_button(kind)
+            + lead
             + heading
-            + THEME_BUTTON + SEARCH_BUTTON + '</header>'
+            + THEME_BUTTON + SEARCH_BUTTON + tail + '</header>'
             '<div id="handbook-phone-progress" class="handbook-phone-progress" aria-hidden="true"></div>')
 
 
