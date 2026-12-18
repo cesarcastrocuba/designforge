@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "designforge.poster/1",
+  "title": "DesignForge poster manifest",
+  "description": "One page that shows a chapter or a document at a glance, in one of five models (DF-DEC-012).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "model", "title", "items"],
+  "properties": {
+    "schema": {"const": "designforge.poster/1"},
+    "model": {"enum": ["road", "cycle", "compare", "timeline", "levels"]},
+    "language": {"type": "string", "minLength": 2, "maxLength": 12},
+    "eyebrow": {"type": "string", "maxLength": 120},
+    "title": {"type": "string", "minLength": 1, "maxLength": 160},
+    "subtitle": {"type": "string", "maxLength": 300},
+    "source": {"type": "string", "maxLength": 300},
+    "hint": {"type": "string", "maxLength": 200},
+    "items": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/$defs/item"}},
+    "center": {"$ref": "#/$defs/block"},
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {"type": "number"},
+        "end": {"type": "number"},
+        "step": {"type": "number", "exclusiveMinimum": 0},
+        "prefix": {"type": "string", "maxLength": 12},
+        "limit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["at", "label"],
+          "properties": {"at": {"type": "number"}, "label": {"type": "string", "maxLength": 80}}
+        }
+      }
+    },
+    "figures": {"type": "array", "maxItems": 6, "items": {"$ref": "#/$defs/figure"}},
+    "callout": {"$ref": "#/$defs/block"},
+    "others": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label"],
+        "properties": {
+          "tag": {"type": "string", "maxLength": 60},
+          "label": {"type": "string", "minLength": 1, "maxLength": 300},
+          "options": {"type": "array", "maxItems": 6, "items": {"type": "string", "maxLength": 200}},
+          "link": {"type": "string", "maxLength": 2000}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"model": {"const": "timeline"}}}, "then": {"required": ["axis"]}}
+  ],
+  "$defs": {
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "label": {"type": "string", "maxLength": 120},
+        "text": {"type": "string", "minLength": 1, "maxLength": 800},
+        "link": {"type": "string", "maxLength": 2000}
+      }
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "label"],
+      "properties": {
+        "value": {"type": "string", "minLength": 1, "maxLength": 32},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "text": {"type": "string", "maxLength": 200},
+        "link": {"type": "string", "maxLength": 2000}
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 300},
+        "short": {"type": "string", "maxLength": 40},
+        "tag": {"type": "string", "maxLength": 120},
+        "text": {"type": "string", "maxLength": 800},
+        "detail": {"$ref": "#/$defs/block"},
+        "gain": {"type": "string", "maxLength": 400},
+        "cost": {"type": "string", "maxLength": 400},
+        "at": {"type": "number"},
+        "highlight": {"$ref": "#/$defs/block"},
+        "figures": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/figure"}},
+        "link": {"type": "string", "maxLength": 2000},
+        "note": {"type": "string", "maxLength": 800}
+      }
+    }
+  }
+}

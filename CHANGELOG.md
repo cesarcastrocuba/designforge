@@ -5,6 +5,23 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-18
+
+### Added
+
+- `designforge.poster` (`DF-DEC-012`): one-page posters (infographics) in five models, `road`
+  (default), `cycle`, `compare`, `timeline` and `levels`, from a `designforge.poster/1` manifest
+  (`schemas/poster.schema.json`). `poster_markup()`, `poster_css()`, `write_poster()` and
+  `manifest_problems()`. No script; six hues in light and dark; prints in the light hues.
+- Viewer section preview (`DF-DEC-011`): a manifest's optional `sections` and `book`; *Read N.N*
+  and References links with a `section` open the section's text in a panel beside the stage, a
+  bottom sheet on a phone. A visible *Exit full screen* button in full screen.
+
+### Fixed
+
+- Viewer: References links open in a new tab, so a viewer inside an iframe no longer loads the
+  book into the frame.
+
 ## [0.13.2] - 2026-12-18
 
 ### Changed

@@ -75,9 +75,73 @@
                 },
                 "meta": {
                   "type": "string"
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A key of `sections`: the link opens that section's preview instead of leaving the viewer."
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "description": "The book the sections come from, shown above a section preview.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "description": "Section previews by section number (such as 6.2.2): an item's `cite`, or a related link's `section`, opens the section's text in a panel beside the stage.",
+      "propertyNames": {
+        "pattern": "^[0-9A-Z]+(\\.[0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "text"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trail": {
+            "type": "string",
+            "description": "Where the section sits, such as Chapter 6: Identity Architecture > 6.2 Authentication."
+          },
+          "text": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The section's opening paragraphs as the book writes them; **bold** and *italic* are kept."
+          },
+          "subsections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "href": {
+            "$ref": "#/$defs/url"
           }
         }
       }

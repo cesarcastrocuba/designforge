@@ -186,8 +186,76 @@ such as "3 references") to the sections, chapters, other books, worked cases and
 around the document. The bar then shows a References button (bookmarks icon, key `R`) that opens
 them in a panel over the stage; `Esc` closes it.
 
+A manifest may also carry `sections`, the text of the sections its items cite, by section number,
+and `book` (`title`, optional `edition`) (`DF-DEC-011`):
+
+```json
+"book": {"title": "Security Architecture Handbook", "edition": "1.1.0"},
+"sections": {
+  "6.2.2": {"title": "Assurance Levels: IAL, AAL and FAL",
+            "trail": "Chapter 6: Identity Architecture > 6.2 Authentication Assurance",
+            "text": ["**Definition.** NIST SP 800-63-4 defines three dimensions of assurance..."],
+            "subsections": [], "href": "../chapters/ch06.html#sec-assurance-levels"}
+}
+```
+
+Then *Read 6.2.2* (an item's `cite`) and a References link with `"section": "6.2.2"` open the
+section's text in a panel beside the stage (a sheet from the bottom on a phone): the book's name
+above the chapter and section, the section's opening paragraphs, its subsections and an *Open in
+the book* button. `Esc` or × closes it. Every other link opens in a new tab, so a viewer embedded in
+an iframe never loads a page into its frame. In full screen, an *Exit full screen* button sits in
+the top corner beside `Esc` and the bar's button.
+
 Without scripts, cards and questions show as a plain list with their answers, and the related links
 as lists under their group titles.
+
+## Show a chapter on a poster
+
+A poster is one page that shows a chapter, or any document, at a glance: an infographic. It has
+five models, and the caller picks the one that fits the content (`DF-DEC-012`):
+
+| Model | Shows | Fits |
+| --- | --- | --- |
+| `road` (default) | a road with numbered stops and one tinted column per stop, each with its text, a detail and figures | the sections of a chapter, read in order |
+| `cycle` | a ring of steps around a central idea, beside the steps' text | a practice that repeats |
+| `compare` | one column per option with when to choose it, what it gains and what it costs, and an optional recommended badge | a decision between options |
+| `timeline` | an axis with dated moments, an optional limit marker, figures and a callout | a worked example over time |
+| `levels` | a pyramid from the base up, beside the levels' text | levels of assurance, maturity or risk |
+
+A forge describes the poster in a *poster manifest*, checked against
+[`schemas/poster.schema.json`](../src/designforge/schemas/poster.schema.json):
+
+```json
+{
+  "schema": "designforge.poster/1",
+  "model": "road",
+  "title": "Identity Architecture",
+  "eyebrow": "Chapter 6",
+  "language": "en",
+  "items": [
+    {"label": "The Identity Fabric", "text": "Design the fabric deliberately.",
+     "detail": {"label": "Decision", "text": "Consolidate or coexist?"},
+     "link": "chapter.html#sec-identity-fabric", "note": "First sentence of the section"}
+  ]
+}
+```
+
+A `timeline` needs an `axis` (`start`, `end`, optional `step`, `prefix` and `limit`) and an `at`
+inside it on every item. An item with a `link` is a link; its `note` goes to `data-note`, for a
+page that shows notes in a side panel. Then:
+
+```python
+from designforge import poster
+
+poster.manifest_problems(manifest)        # [] when valid, else "path: message" lines
+poster.write_poster(out_dir, manifest)    # index.html, poster.json, poster.css, fonts/
+html = poster.poster_markup(manifest)     # a fragment for a page that loads poster.css
+css = poster.poster_css()                 # the stylesheet, for a page or a PDF template
+```
+
+The poster needs no script. It uses the theme's variables and six hues of its own, light and dark,
+so it follows the site's scheme; it prints in the light hues. On a narrow screen the columns stack.
+The content always comes from the caller: DesignForge draws it and invents nothing.
 
 ## Add a theme
 

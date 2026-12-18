@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "designforge"
-version = "0.13.2"
+version = "0.14.0"
 description = "The shared look of the forges' sites and documents, in selectable themes"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -50,6 +50,7 @@ designforge = [
   "assets/icons/bootstrap/*.txt",
   "assets/site/*.css",
   "assets/site/*.js",
+  "assets/poster/*.css",
   "assets/viewer/*.css",
   "assets/viewer/*.js",
   "assets/fonts/*/*.ttf",

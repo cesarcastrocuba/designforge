@@ -187,3 +187,33 @@ def test_pages_mode_is_gone(tmp_path: Path) -> None:
     assert any(problem.startswith("mode") for problem in viewer.manifest_problems(data))
     assert "pages" not in viewer.MODES
     assert '"pages"' not in viewer.viewer_js() and ".site-viewer-mode-pages" not in viewer.viewer_css()
+
+
+SECTIONS = {
+    "6.2.2": {"title": "Assurance Levels: IAL, AAL and FAL", "trail": "Chapter 6: Identity Architecture > 6.2 Authentication",
+              "text": ["**Definition.** NIST SP 800-63-4 defines three dimensions of assurance."],
+              "subsections": [], "href": "https://example.org/book/chapters/ch06.html#sec-aal"},
+}
+
+
+def test_section_previews_are_checked() -> None:
+    related = [{"title": "Sections", "links": [{"title": "6.2.2 Assurance", "href": "../ch06.html#sec-aal", "section": "6.2.2"}]}]
+    data = {**CARDS, "book": {"title": "Security Architecture Handbook", "edition": "1.1.0"},
+            "sections": SECTIONS, "related": related}
+    assert viewer.manifest_problems(data) == []
+    missing = {**data, "related": [{"title": "S", "links": [{"title": "6.3", "href": "x.html", "section": "6.3"}]}]}
+    assert any(p.startswith("related/0/links/0/section") for p in viewer.manifest_problems(missing))
+    no_text = {**data, "sections": {"6.2.2": {"title": "Assurance"}}}
+    assert any(p.startswith("sections/6.2.2") for p in viewer.manifest_problems(no_text))
+    bad_href = {**data, "sections": {"6.2.2": {**SECTIONS["6.2.2"], "href": "javascript:alert(1)"}}}
+    assert any(p.startswith("sections/6.2.2/href") for p in viewer.manifest_problems(bad_href))
+
+
+def test_script_previews_sections_and_opens_other_links_in_a_new_tab() -> None:
+    js = viewer.viewer_js()
+    assert "site-viewer-peek" in js and "data-viewer-section" in js
+    # Every link the viewer makes leaves in a new tab, so an embedded viewer never loads a page in its frame.
+    assert js.count('target = "_blank"') >= 3
+    assert "site-viewer-exit" in js
+    css = viewer.viewer_css()
+    assert ".site-viewer-fullscreen .site-viewer-exit { display: inline-flex; }" in css
