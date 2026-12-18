@@ -5,6 +5,14 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-18
+
+### Added
+
+- `guide_sidebar(..., family=URL)` and `apply_portal_chrome(..., family=URL)`: the phone drawer of a
+  Quarto portal page lists the header's Forges menu (every other site of the family) under its site
+  links, so the drawer offers what the desktop bar does (`DF-DEC-010`).
+
 ## [0.13.0] - 2026-12-18
 
 ### Changed
