@@ -481,15 +481,17 @@
     position: fixed;
     top: calc({{nav-phone-top}} + env(safe-area-inset-top));
     bottom: auto;
-    left: 0;
+    right: 0;
+    left: auto;
     width: min({{guide-phone}}, {{guide-phone-width}});
     height: calc(100dvh - {{nav-phone-top}} - env(safe-area-inset-top));
     max-height: none;
     padding: {{guide-pad}} {{guide-pad}} calc({{nav-phone-bottom}} + env(safe-area-inset-bottom));
     border: 0;
-    border-right: {{nav-phone-border}} solid var(--border);
+    border-left: {{nav-phone-border}} solid var(--border);
     border-radius: 0;
-    transform: translateX(-100%);
+    /* The portal drawer slides in from the right, under the menu button (DF-DEC-010). */
+    transform: translateX(100%);
     z-index: var(--z-drawer);
   }
   /* A closed drawer is out of the focus order and the accessibility tree. */

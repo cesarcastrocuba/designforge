@@ -100,6 +100,19 @@ class SharedMarkupTests(unittest.TestCase):
         self.assertIn("A &lt;b&gt; &quot;title&quot;", bar)
         self.assertIn('id="handbook-phone-progress"', bar)
 
+    def test_portal_phone_bar_puts_the_menu_at_the_right_edge(self):
+        bar = site_chrome.phone_bar("Hub", "index.html", "portal")
+        order = [bar.find(token) for token in
+                 ("handbook-phone-title", "quarto-color-scheme-toggle", "data-handbook-search", "handbook-phone-menu")]
+        self.assertEqual(order, sorted(order))
+
+    def test_portal_drawer_slides_in_from_the_right(self):
+        css = (Path(site_chrome.__file__).parent / "assets/html/reading.css").read_text(encoding="utf-8")
+        drawer = css[css.index("@media (max-width: {{nav-phone-max}}) {\n  .handbook-guide-sidebar {"):]
+        drawer = drawer[:drawer.index("\n  }")]
+        self.assertIn("right: 0;", drawer)
+        self.assertIn("translateX(100%)", drawer)
+
     def test_phone_nav_is_empty_without_neighbours_and_escapes_titles(self):
         self.assertEqual(site_chrome.phone_nav(None, None), "")
         nav = site_chrome.phone_nav(None, ("b.html", "B & C"))
