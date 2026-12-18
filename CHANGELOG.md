@@ -5,6 +5,10 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- CoreForge `v0.23.0`, the versions the CoreForge registry sets (`coreforge repin`, CoreForge `CF-DEC-016`).
+
 ## [0.13.1] - 2026-12-18
 
 ### Added
