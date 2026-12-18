@@ -417,7 +417,7 @@ def poster_markup(manifest: dict[str, Any], *, heading: bool = True) -> str:
         head = f'<header class="site-poster-head">{eyebrow}<h2 class="site-poster-title">{escape(manifest["title"])}</h2>{subtitle}</header>'
     foot = ""
     if manifest.get("source") or manifest.get("hint"):
-        foot = (f'<footer class="site-poster-foot"><span>{escape(manifest.get("source", ""))}</span>'
+        foot = (f'<footer class="site-poster-foot"><span>{escape(manifest.get("source", ""))}</span>\n'
                 f'<span>{escape(manifest.get("hint", ""))}</span></footer>')
     figures = _figures(manifest.get("figures")) if model in ("road", "cycle", "compare") else ""
     callout = _block(manifest.get("callout"), "site-poster-callout pc5") if model in ("road", "cycle", "compare") else ""
