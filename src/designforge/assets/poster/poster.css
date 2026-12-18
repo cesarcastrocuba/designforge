@@ -1,6 +1,6 @@
 /* DesignForge poster (DF-DEC-010): a chapter or a document on one page, five models.
    The hues (.pc0 to .pc5) set --pc (solid), --pc-rgb and --pon (text on solid). */
-.site-poster { --gap: clamp(.6rem, 1.4vw, 1rem); color: var(--text); font-family: var(--font-sans); line-height: 1.4; }
+.site-poster { --gap: .8rem; --gap: clamp(.6rem, 1.4vw, 1rem); color: var(--text); font-family: var(--font-sans); line-height: 1.4; }
 .site-poster a { color: inherit; text-decoration: none; }
 .site-poster a:hover { text-decoration: underline; text-underline-offset: .18em; }
 .site-poster a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
@@ -8,7 +8,7 @@
 .site-poster ol, .site-poster ul { list-style: none; margin: 0; padding: 0; }
 .site-poster-head { margin: 0 0 1.2rem; }
 .site-poster-eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
-.site-poster .site-poster-title { margin: .2rem 0 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; color: var(--heading); }
+.site-poster .site-poster-title { margin: .2rem 0 0; font-family: var(--font-display); font-size: 2.1rem; font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.08; font-weight: 800; letter-spacing: -.015em; color: var(--heading); }
 .site-poster-subtitle { margin: .4rem 0 0; color: var(--muted); font-size: 1rem; }
 .site-poster-label { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pc, var(--muted)); }
 .site-poster-tag { font-size: .78rem; font-weight: 700; color: var(--pc); margin-top: .15rem; }
@@ -51,7 +51,7 @@
 .site-poster-mini .site-poster-figure b { font-size: 1.15rem; }
 
 /* cycle and levels: a drawing beside numbered rows */
-.site-poster-split { display: flex; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+.site-poster-split { display: flex; gap: 1.6rem; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
 .site-poster-ring-wrap { position: relative; flex: 0 0 40%; max-width: 30rem; }
 .site-poster-ring-text { position: absolute; left: 50%; top: 50%; width: 46%; transform: translate(-50%, -50%); text-align: center;
   font-size: .95rem; font-weight: 700; line-height: 1.3; }
@@ -111,6 +111,12 @@
   .site-poster-pair { flex-direction: column; }
 }
 @media print {
-  .site-poster { font-size: 9.5pt; }
+  /* Print engines may not size clamp() or nested flex columns as browsers do (WeasyPrint):
+     fixed sizes, and each card a plain block. */
+  .site-poster { font-size: 11.5pt; --gap: .8rem; }
+  .site-poster-figure > * { display: block; }
+  .site-poster .site-poster-title { font-size: 2.1rem; }
+  .site-poster-split { gap: 1.6rem; }
+  .site-poster-col, .site-poster-option, .site-poster-other, .site-poster-moment, .site-poster-figure { display: block; overflow: visible; }
   .site-poster a { text-decoration: none; }
 }

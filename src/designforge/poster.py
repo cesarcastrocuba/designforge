@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -111,6 +112,53 @@ def poster_css() -> str:
         f"{light}\n@media screen {{\n{switched}\n@media (prefers-color-scheme: dark) {{\n{system}\n}}\n}}\n"
         f"{asset_text('poster/poster.css')}"
     )
+
+
+# Presentation attributes of the SVG parts, in the light scheme: a renderer that does not apply
+# the stylesheet's custom properties inside SVG (WeasyPrint, for PDF) still draws the poster in
+# colour. In a browser the stylesheet wins over these attributes, so dark mode still applies.
+_PAINT: dict[str, dict[str, str]] = {
+    "road-bed": {"fill": "none", "stroke": "border", "stroke-width": "22", "stroke-linecap": "round"},
+    "ring-bed": {"fill": "none", "stroke": "border", "stroke-width": "22", "stroke-linecap": "round"},
+    "road-line": {"fill": "none", "stroke": "pc", "stroke-width": "7", "stroke-linecap": "round"},
+    "road-drop": {"stroke": "pc", "stroke-width": "2", "stroke-dasharray": "2 5"},
+    "road-stop": {"fill": "pc", "stroke": "canvas", "stroke-width": "5"},
+    "road-n": {"fill": "pon", "font-size": "17", "font-weight": "800", "font-family": "sans-serif"},
+    "ring-arc": {"fill": "none", "stroke": "pc", "stroke-width": "7", "stroke-linecap": "round"},
+    "ring-head": {"fill": "pc"},
+    "ring-core": {"fill": "surface", "stroke": "border"},
+    "axis-bed": {"stroke": "border", "stroke-width": "18", "stroke-linecap": "round"},
+    "axis-done": {"stroke": "pc", "stroke-width": "18", "stroke-linecap": "round", "opacity": ".85"},
+    "axis-tick": {"fill": "muted", "font-size": "12", "font-family": "sans-serif"},
+    "axis-limit": {"stroke": "muted", "stroke-width": "2.5", "stroke-dasharray": "4 4"},
+    "axis-limit-text": {"fill": "muted", "font-size": "12", "font-weight": "700", "font-family": "sans-serif"},
+    "tier": {"fill": "pc"},
+    "tier-text": {"fill": "pon", "font-size": "26", "font-weight": "800", "font-family": "sans-serif"},
+}
+_PART = re.compile(r'<(path|line|circle|text|polygon|rect)( class="site-poster-([a-z-]+)(?: (pc\d))?")')
+
+
+def _light() -> dict[str, str]:
+    values = dict(re.findall(r"--([a-z-]+):\s*([^;]+);", design.css_variables("light")))
+    return {name: values.get(name, fallback).strip() for name, fallback in
+            (("border", "#DDD3C0"), ("muted", "#55666A"), ("surface", "#FFFFFF"), ("canvas", "#FFFFFF"))}
+
+
+def _painted(markup: str) -> str:
+    """Each SVG part of the poster with its light-scheme presentation attributes."""
+
+    light = _light()
+
+    def paint(match: re.Match[str]) -> str:
+        rules = _PAINT.get(match.group(3))
+        if not rules:
+            return match.group(0)
+        hue = HUES[int(match.group(4)[2:]) % len(HUES)][0] if match.group(4) else HUES[0][0]
+        colours = {**light, "pc": hue, "pon": "#FFFFFF"}
+        attrs = "".join(f' {name}="{colours.get(value, value)}"' for name, value in rules.items())
+        return f"<{match.group(1)}{match.group(2)}{attrs}"
+
+    return _PART.sub(paint, markup)
 
 
 def _hue(index: int) -> str:
@@ -375,7 +423,7 @@ def poster_markup(manifest: dict[str, Any], *, heading: bool = True) -> str:
     callout = _block(manifest.get("callout"), "site-poster-callout pc5") if model in ("road", "cycle", "compare") else ""
     lang = escape(manifest.get("language", "en"))
     return (f'<section class="site-poster site-poster-model-{model}" lang="{lang}" data-poster-model="{model}">'
-            f"{head}{_MODELS[model](manifest)}{figures}{callout}{foot}</section>")
+            f"{head}{_painted(_MODELS[model](manifest))}{figures}{callout}{foot}</section>")
 
 
 def page_css() -> str:

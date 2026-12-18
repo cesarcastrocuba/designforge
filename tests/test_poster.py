@@ -124,3 +124,11 @@ def test_compare_labels_the_text_with_the_tag_and_shows_a_detail() -> None:
     assert '<div class="site-poster-label">Description</div><div class="site-poster-when">First</div>' in html
     assert '<div class="site-poster-option-detail"><div class="site-poster-label">Main drawback</div>' in html
     assert '<div class="site-poster-label">Choose when</div><div class="site-poster-when">Second</div>' in html
+
+
+def test_svg_parts_carry_light_colours_for_print_engines() -> None:
+    html = poster.poster_markup(manifest("road"))
+    assert 'class="site-poster-road-stop pc0" fill="#0F766E" stroke="' in html
+    assert 'class="site-poster-road-n pc0" fill="#FFFFFF"' in html
+    css = poster.poster_css()
+    assert ".site-poster .site-poster-title { font-size: 2.1rem; }" in css  # print: no clamp()
