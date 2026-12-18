@@ -19,6 +19,8 @@ aks = "aks"
 packt = "packt"
 # Spanish labels of the viewer (pages in Spanish editions).
 responde = "responde"
+decisiones = "decisiones"
+ser = "ser"
 
 [files]
 extend-exclude = ["*.lock", "*.svg", "*.json", "*.bundle"]
