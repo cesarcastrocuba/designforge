@@ -74,6 +74,8 @@
 .site-poster-option-head h3 { color: var(--pon); font-size: 1.1rem; margin-top: .25rem; }
 .site-poster-option-body { padding: .9rem 1.1rem 1.1rem; flex: 1; }
 .site-poster-when { font-size: .95rem; margin: .25rem 0 .8rem; }
+.site-poster-option-detail { margin-bottom: .8rem; }
+.site-poster-option-detail .site-poster-blocktext { font-size: .86rem; margin-top: .2rem; }
 .site-poster-pair { display: flex; gap: .6rem; }
 .site-poster-gain, .site-poster-cost { flex: 1; background: var(--surface); border-radius: 10px; padding: .6rem .7rem; font-size: .82rem; }
 .site-poster-gain .site-poster-label { color: var(--callout-tip-accent); }

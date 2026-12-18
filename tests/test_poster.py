@@ -113,3 +113,14 @@ def test_model_class_never_matches_a_part_class(model: str) -> None:
     # `site-poster-road`), or rules for the part would hide the whole poster.
     html = poster.poster_markup(manifest(model))
     assert f'class="site-poster site-poster-model-{model}"' in html
+
+
+def test_compare_labels_the_text_with_the_tag_and_shows_a_detail() -> None:
+    data = manifest("compare", items=[
+        {"label": "A", "tag": "Description", "text": "First", "detail": {"label": "Main drawback", "text": "Cost"}},
+        {"label": "B", "text": "Second"},
+    ])
+    html = poster.poster_markup(data)
+    assert '<div class="site-poster-label">Description</div><div class="site-poster-when">First</div>' in html
+    assert '<div class="site-poster-option-detail"><div class="site-poster-label">Main drawback</div>' in html
+    assert '<div class="site-poster-label">Choose when</div><div class="site-poster-when">Second</div>' in html

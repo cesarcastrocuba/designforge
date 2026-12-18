@@ -240,8 +240,10 @@ def _compare(manifest: dict[str, Any]) -> str:
     words = _words(manifest)
     cols = []
     for i, item in enumerate(manifest["items"]):
-        when = (f'<div class="site-poster-label">{words["when"]}</div><div class="site-poster-when">{escape(item["text"])}</div>'
+        when_label = escape(item["tag"]) if item.get("tag") else words["when"]
+        when = (f'<div class="site-poster-label">{when_label}</div><div class="site-poster-when">{escape(item["text"])}</div>'
                 if item.get("text") else "")
+        when += _block(item.get("detail"), "site-poster-option-detail")
         pair = ""
         if item.get("gain") or item.get("cost"):
             gain = f'<div class="site-poster-gain"><div class="site-poster-label">+ {words["gain"]}</div>{escape(item.get("gain", ""))}</div>'
