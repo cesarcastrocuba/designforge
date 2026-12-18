@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "designforge.poster/1",
   "title": "DesignForge poster manifest",
-  "description": "One page that shows a chapter or a document at a glance, in one of five models (DF-DEC-010).",
+  "description": "One page that shows a chapter or a document at a glance, in one of five models (DF-DEC-012).",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "model", "title", "items"],

@@ -1,4 +1,4 @@
-/* DesignForge poster (DF-DEC-010): a chapter or a document on one page, five models.
+/* DesignForge poster (DF-DEC-012): a chapter or a document on one page, five models.
    The hues (.pc0 to .pc5) set --pc (solid), --pc-rgb and --pon (text on solid). */
 .site-poster { --gap: .8rem; --gap: clamp(.6rem, 1.4vw, 1rem); color: var(--text); font-family: var(--font-sans); line-height: 1.4; }
 .site-poster a { color: inherit; text-decoration: none; }

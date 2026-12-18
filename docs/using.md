@@ -212,7 +212,7 @@ as lists under their group titles.
 ## Show a chapter on a poster
 
 A poster is one page that shows a chapter, or any document, at a glance: an infographic. It has
-five models, and the caller picks the one that fits the content (`DF-DEC-010`):
+five models, and the caller picks the one that fits the content (`DF-DEC-012`):
 
 | Model | Shows | Fits |
 | --- | --- | --- |

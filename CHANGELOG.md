@@ -5,11 +5,11 @@ use semantic versioning.
 
 ## [Unreleased]
 
-## [0.13.0] - 2026-12-18
+## [0.14.0] - 2026-12-18
 
 ### Added
 
-- `designforge.poster` (`DF-DEC-010`): one-page posters (infographics) in five models, `road`
+- `designforge.poster` (`DF-DEC-012`): one-page posters (infographics) in five models, `road`
   (default), `cycle`, `compare`, `timeline` and `levels`, from a `designforge.poster/1` manifest
   (`schemas/poster.schema.json`). `poster_markup()`, `poster_css()`, `write_poster()` and
   `manifest_problems()`. No script; six hues in light and dark; prints in the light hues.
@@ -21,6 +21,26 @@ use semantic versioning.
 
 - Viewer: References links open in a new tab, so a viewer inside an iframe no longer loads the
   book into the frame.
+
+### Changed
+
+- CoreForge `v0.23.0`, the versions the CoreForge registry sets (`coreforge repin`, CoreForge `CF-DEC-016`).
+
+## [0.13.1] - 2026-12-18
+
+### Added
+
+- `guide_sidebar(..., family=URL)` and `apply_portal_chrome(..., family=URL)`: the phone drawer of a
+  Quarto portal page lists the header's Forges menu (every other site of the family) under its site
+  links, so the drawer offers what the desktop bar does (`DF-DEC-010`).
+
+## [0.13.0] - 2026-12-18
+
+### Changed
+
+- The phone menu of a Quarto portal page (the hub, HandbookForge and DocForge sites) sits at the
+  right edge of the phone bar and its drawer slides in from the right, as the docs sites' menu
+  opens on the right (`DF-DEC-010`). A book keeps its table of contents on the left.
 
 ## [0.12.1] - 2026-12-18
 

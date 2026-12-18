@@ -1,4 +1,4 @@
-"""The poster: a chapter or a document on one page, in one of five models (DF-DEC-010).
+"""The poster: a chapter or a document on one page, in one of five models (DF-DEC-012).
 
 A forge writes a *poster manifest* (``schemas/poster.schema.json``): a title, the items in order
 and, by model, a centre, an axis, key figures or a callout. The model says how the page reads:

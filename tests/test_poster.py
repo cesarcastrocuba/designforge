@@ -1,4 +1,4 @@
-"""The poster component: manifest schema, five models, markup and stand-alone page (DF-DEC-010)."""
+"""The poster component: manifest schema, five models, markup and stand-alone page (DF-DEC-012)."""
 
 from __future__ import annotations
 
