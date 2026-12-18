@@ -55,6 +55,12 @@ def manifest_problems(manifest: Any) -> list[str]:
         for index, item in enumerate(manifest["items"]):
             if item["answer"] >= len(item["options"]):
                 problems.append(f"items/{index}/answer: {item['answer']} is not the index of an option")
+    if not problems:
+        sections = manifest.get("sections") or {}
+        for g, group in enumerate(manifest.get("related") or []):
+            for k, link in enumerate(group["links"]):
+                if "section" in link and link["section"] not in sections:
+                    problems.append(f"related/{g}/links/{k}/section: {link['section']} is not a key of sections")
     return problems
 
 

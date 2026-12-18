@@ -6,6 +6,9 @@
  * Markup: <div class="site-viewer" data-viewer-src="viewer.json"></div>, or the manifest inline in a
  * <script type="application/json"> child. The manifest follows schemas/viewer.schema.json. Every
  * value from the manifest is set as text or as an attribute, never parsed as markup.
+ * Section preview: when the manifest carries `sections`, "Read 6.2.2" and a References link with a
+ * `section` open that section's text in a panel beside the stage, with a link to the book; every
+ * other link opens in a new tab, so a viewer inside an iframe never loads a page into the frame.
  * Icons: Bootstrap Icons 1.13.1 (MIT), see NOTICE.md.
  */
 (() => {
@@ -26,6 +29,7 @@
     "trophy": "<path d=\"M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5q0 .807-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33 33 0 0 1 2.5.5m.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935m10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935M3.504 1q.01.775.056 1.469c.13 2.028.457 3.546.87 4.667C5.294 9.48 6.484 10 7 10a.5.5 0 0 1 .5.5v2.61a1 1 0 0 1-.757.97l-1.426.356a.5.5 0 0 0-.179.085L4.5 15h7l-.638-.479a.5.5 0 0 0-.18-.085l-1.425-.356a1 1 0 0 1-.757-.97V10.5A.5.5 0 0 1 9 10c.516 0 1.706-.52 2.57-2.864.413-1.12.74-2.64.87-4.667q.045-.694.056-1.469z\"/>",
     "close": "<path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/>",
     "refs": "<path d=\"M2 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v11.5a.5.5 0 0 1-.777.416L7 13.101l-4.223 2.815A.5.5 0 0 1 2 15.5zm2-1a1 1 0 0 0-1 1v10.566l3.723-2.482a.5.5 0 0 1 .554 0L11 14.566V4a1 1 0 0 0-1-1z\"/><path d=\"M4.268 1H12a1 1 0 0 1 1 1v11.768l.223.148A.5.5 0 0 0 14 13.5V2a2 2 0 0 0-2-2H6a2 2 0 0 0-1.732 1\"/>",
+    "book": "<path d=\"M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783\"/>",
     "download": "<path d=\"M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5\"/><path d=\"M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z\"/>"
   };
   const LABELS = {
@@ -38,7 +42,8 @@
       question: "Question", quiz: "Quiz", score: "Score", right: "Right.", wrong: "Not quite. The answer is",
       read: "Read", result: "Result", scored: "You answered {right} of {total} right.", reread: "Sections to reread",
       allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result.",
-      refs: "References", close: "Close"
+      refs: "References", close: "Close", inSection: "In this section", openBook: "Open in the book",
+      edition: "Edition", preview: "Section preview"
     },
     es: {
       prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa",
@@ -49,7 +54,8 @@
       question: "Pregunta", quiz: "Cuestionario", score: "Puntuación", right: "Correcto.", wrong: "No exactamente. La respuesta es",
       read: "Leer", result: "Resultado", scored: "Has acertado {right} de {total}.", reread: "Secciones para releer",
       allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado.",
-      refs: "Referencias", close: "Cerrar"
+      refs: "Referencias", close: "Cerrar", inSection: "En esta sección", openBook: "Abrir en el libro",
+      edition: "Edición", preview: "Vista previa de la sección"
     },
   };
   const MODES = new Set(["slides", "cards", "quiz"]);
@@ -65,6 +71,20 @@
     const el = document.createElement(tag);
     if (className) el.className = className;
     if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  // **bold** and *italic* of the book's own words, built as nodes (never parsed as markup).
+  function inline(el, text) {
+    const re = /\*\*(.+?)\*\*|\*(.+?)\*/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) el.append(document.createTextNode(text.slice(last, m.index)));
+      el.append(node(m[1] !== undefined ? "strong" : "em", "", m[1] !== undefined ? m[1] : m[2]));
+      last = re.lastIndex;
+    }
+    if (last < text.length) el.append(document.createTextNode(text.slice(last)));
     return el;
   }
 
@@ -98,6 +118,7 @@
     a.href = href;
     a.target = "_blank";
     a.rel = "noopener";
+    if (item.cite) a.setAttribute("data-viewer-section", String(item.cite));
     a.append(document.createTextNode(label + " "));
     const mark = node("span");
     mark.innerHTML = icon("open", 12);
@@ -181,6 +202,9 @@
           const li = node("li");
           const a = node("a", "", String(link.title || href));
           a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener";
+          if (link.section) a.setAttribute("data-viewer-section", String(link.section));
           li.appendChild(a);
           if (link.meta) li.appendChild(node("span", "site-viewer-refs-meta", String(link.meta)));
           list.appendChild(li);
@@ -208,6 +232,91 @@
       });
     }
 
+    // Section preview: the section's text beside the stage instead of leaving the viewer.
+    const sections = data.sections && typeof data.sections === "object" ? data.sections : {};
+    const book = data.book && typeof data.book === "object" ? data.book : {};
+    let closePeek = null;
+    if (Object.keys(sections).length) {
+      const peek = node("aside", "site-viewer-peek");
+      peek.hidden = true;
+      peek.setAttribute("role", "dialog");
+      peek.setAttribute("aria-label", t.preview);
+      main.appendChild(peek);
+      let opener = null;
+      closePeek = () => {
+        if (peek.hidden) return false;
+        peek.hidden = true;
+        root.classList.remove("site-viewer-has-peek");
+        if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+        else root.focus({ preventScroll: true });
+        return true;
+      };
+      const openPeek = (key, from) => {
+        const s = Object.prototype.hasOwnProperty.call(sections, key) ? sections[key] : null;
+        if (!s || typeof s !== "object") return false;
+        opener = from || null;
+        const refs = main.querySelector(".site-viewer-refs");
+        if (toggleRefs && refs && !refs.hidden) toggleRefs(false);
+        peek.textContent = "";
+        const head = node("div", "site-viewer-peek-head");
+        if (book.title) {
+          const b = node("div", "site-viewer-peek-book");
+          b.innerHTML = icon("book", 11);
+          b.append(document.createTextNode(String(book.title)));
+          head.appendChild(b);
+        }
+        if (s.trail) head.appendChild(node("div", "site-viewer-peek-trail", String(s.trail)));
+        const title = node("h2", "site-viewer-peek-title");
+        title.append(node("b", "", String(key)), document.createTextNode(String(s.title || "")));
+        head.appendChild(title);
+        const close = button("site-viewer-peek-close", "close", t.close, "Esc");
+        close.addEventListener("click", () => closePeek());
+        head.appendChild(close);
+        const body = node("div", "site-viewer-peek-body");
+        (Array.isArray(s.text) ? s.text : []).forEach((para) => body.appendChild(inline(node("p"), String(para))));
+        const subs = Array.isArray(s.subsections) ? s.subsections : [];
+        if (subs.length) {
+          body.appendChild(node("div", "site-viewer-peek-label", t.inSection));
+          const list = node("ul");
+          subs.forEach((sub) => list.appendChild(node("li", "", String(sub))));
+          body.appendChild(list);
+        }
+        const foot = node("div", "site-viewer-peek-foot");
+        const href = safeUrl(s.href, base);
+        if (href) {
+          const go = node("a", "site-viewer-peek-go", t.openBook + " ");
+          go.href = href;
+          go.target = "_blank";
+          go.rel = "noopener";
+          const mark = node("span");
+          mark.innerHTML = icon("open", 11);
+          go.appendChild(mark);
+          foot.appendChild(go);
+        }
+        if (book.edition) foot.appendChild(node("span", "site-viewer-peek-meta", t.edition + " " + String(book.edition)));
+        peek.append(head, body, foot);
+        peek.hidden = false;
+        root.classList.add("site-viewer-has-peek");
+        close.focus({ preventScroll: true });
+        return true;
+      };
+      root.addEventListener("click", (event) => {
+        const a = event.target.closest ? event.target.closest("a[data-viewer-section]") : null;
+        if (!a || !root.contains(a) || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+        if (openPeek(a.getAttribute("data-viewer-section"), a)) event.preventDefault();
+      });
+      peek.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") { closePeek(); event.preventDefault(); event.stopPropagation(); }
+      });
+    }
+
+    // A visible way out of full screen, besides Esc and the bar's button.
+    const exitBtn = node("button", "site-viewer-exit");
+    exitBtn.type = "button";
+    exitBtn.innerHTML = icon("close", 12);
+    exitBtn.append(document.createTextNode(" " + t.exit + " "), node("kbd", "", "Esc"));
+    root.appendChild(exitBtn);
+
     function toggleFull() {
       if (document.fullscreenElement === root) {
         if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -223,6 +332,7 @@
       fullBtn.title = (on ? t.exit : t.full) + " (F)";
     });
     fullBtn.addEventListener("click", toggleFull);
+    exitBtn.addEventListener("click", toggleFull);
 
     function animate() {
       if (reduced()) return;
@@ -230,7 +340,7 @@
       void stage.offsetWidth;
       stage.classList.add("site-viewer-enter");
     }
-    return { main: main, stage: stage, prev: prev, next: next, counter: counter, middle: middle, tools: tools, toggleFull: toggleFull, toggleRefs: toggleRefs, animate: animate };
+    return { main: main, stage: stage, prev: prev, next: next, counter: counter, middle: middle, tools: tools, toggleFull: toggleFull, toggleRefs: toggleRefs, closePeek: closePeek, animate: animate };
   }
 
   function bindKeys(root, single, handler, ui) {
@@ -238,6 +348,10 @@
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (event.key === "Escape" && ui.closePeek && ui.closePeek()) {
+        event.preventDefault();
+        return;
+      }
       if (handler(event.key, target)) {
         event.preventDefault();
         return;
