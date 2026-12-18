@@ -92,10 +92,10 @@ class SharedMarkupTests(unittest.TestCase):
             self.assertIn('aria-label="Open navigation"', markup)
             self.assertNotIn(" btn ", markup)
 
-    def test_phone_bar_has_menu_title_theme_and_search_in_the_desktop_order(self):
+    def test_phone_bar_has_title_theme_search_and_menu_last(self):
         bar = site_chrome.phone_bar('A <b> "title"', "index.html", "book")
         order = [bar.find(token) for token in
-                 ("handbook-phone-menu", "handbook-phone-title", "quarto-color-scheme-toggle", "data-handbook-search")]
+                 ("handbook-phone-title", "quarto-color-scheme-toggle", "data-handbook-search", "handbook-phone-menu")]
         self.assertEqual(order, sorted(order))
         self.assertIn("A &lt;b&gt; &quot;title&quot;", bar)
         self.assertIn('id="handbook-phone-progress"', bar)
@@ -105,6 +105,13 @@ class SharedMarkupTests(unittest.TestCase):
         order = [bar.find(token) for token in
                  ("handbook-phone-title", "quarto-color-scheme-toggle", "data-handbook-search", "handbook-phone-menu")]
         self.assertEqual(order, sorted(order))
+
+    def test_book_table_of_contents_opens_on_the_right(self):
+        css = (Path(site_chrome.__file__).parent / "assets/html/reading.css").read_text(encoding="utf-8")
+        rule = css[css.index("body:has(#handbook-phone-bar) #quarto-sidebar.quarto-sidebar-collapse-item {"):]
+        rule = rule[:rule.index("}")]
+        self.assertIn("right: 0 !important;", rule)
+        self.assertIn("left: auto !important;", rule)
 
     def test_portal_drawer_slides_in_from_the_right(self):
         css = (Path(site_chrome.__file__).parent / "assets/html/reading.css").read_text(encoding="utf-8")
