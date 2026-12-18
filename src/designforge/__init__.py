@@ -11,4 +11,4 @@
 Decisions: ``CF-DEC-005`` in CoreForge (the theme lives here, not in CoreForge) and ``DF-DEC-001``.
 """
 
-__version__ = "0.13.1"
+__version__ = "0.13.2"

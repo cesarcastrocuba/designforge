@@ -187,7 +187,11 @@
   body:has(#handbook-phone-nav) .page-navigation {
     display: none;
   }
+  /* The book's table of contents opens on the right, under the menu button (DF-DEC-010). */
   body:has(#handbook-phone-bar) #quarto-sidebar.quarto-sidebar-collapse-item {
+    right: 0 !important;
+    left: auto !important;
+    border-left: {{nav-phone-border}} solid var(--border);
     top: calc({{nav-phone-top}} + env(safe-area-inset-top)) !important;
     min-height: 0 !important;
     max-height: calc(100dvh - {{nav-phone-top}} - env(safe-area-inset-top)) !important;

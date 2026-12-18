@@ -5,8 +5,14 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.13.2] - 2026-12-18
+
 ### Changed
 
+- The book phone menu also sits at the right edge of the phone bar, and the table of contents opens
+  on the right (`DF-DEC-010`). Every Quarto page now opens its phone menu on the right, as the docs
+  sites do: the hub and HandbookForge (0.13.0), and DocForge's pages, the case sites and the books,
+  which use the book chrome. A book shows it from its next edition.
 - CoreForge `v0.23.0`, the versions the CoreForge registry sets (`coreforge repin`, CoreForge `CF-DEC-016`).
 
 ## [0.13.1] - 2026-12-18
