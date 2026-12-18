@@ -199,11 +199,14 @@ def navbar_icons(html: str) -> str:
     return html
 
 
-def site_links(links: Sequence[tuple[str, str]], label: str = "Site") -> str:
-    """Links that live in the desktop navbar, repeated at the top of the phone drawer."""
+def site_links(links: Sequence[tuple[str, str]], label: str = "Site", *, icons: bool = True) -> str:
+    """Links that live in the desktop navbar, repeated at the top of the phone drawer.
+
+    The Forges list goes without icons (*icons* false), as in the desktop menu.
+    """
     if not links:
         return ""
-    items = "".join(f'<li><a href="{_attr(href)}">{_site_icon(text)}<span>{escape(text)}</span></a></li>'
+    items = "".join(f'<li><a href="{_attr(href)}">{_site_icon(text) if icons else ""}<span>{escape(text)}</span></a></li>'
                     for text, href in links)
     return (f'<div class="handbook-site-links"><p class="handbook-site-links-label">{escape(label)}</p>'
             f'<ul>{items}</ul></div>')
@@ -589,14 +592,21 @@ def guide_sections(html: str) -> tuple[str, list[tuple[str, str]]]:
 
 def guide_sidebar(groups: Iterable[tuple[str, Sequence[tuple[str, str]]]], current: str | None,
                   sections: Sequence[tuple[str, str]], site: Sequence[tuple[str, str]],
-                  *, drawer_only: bool, brand: str = "Handbook Hub", base: str = "") -> str:
+                  *, drawer_only: bool, brand: str = "Handbook Hub", base: str = "",
+                  family: str | None = None) -> str:
     """The guide rail; on a site home it is only the phone drawer.
 
     *base* prefixes every guide link, so the library can list guides that live on another site.
+    *family*, the site's own URL, adds the header's Forges menu under the site links, so the phone
+    drawer offers what the desktop bar does (``DF-DEC-010``); the current site is left out.
     """
     classes = "handbook-guide-sidebar handbook-nav" + (" handbook-guide-drawer-only" if drawer_only else "")
     parts = [f'<nav id="handbook-guide-sidebar" class="{classes}" aria-label="Guides">',
-             site_links(site, brand), '<p class="handbook-guide-heading">Guides</p>']
+             site_links(site, brand)]
+    if family is not None:
+        parts.append(site_links([(text, href) for text, href in FAMILY
+                                 if href.rstrip("/") != family.rstrip("/")], FAMILY_MENU, icons=False))
+    parts.append('<p class="handbook-guide-heading">Guides</p>')
     for index, (label, items) in enumerate(groups):
         parts.append('<section class="handbook-guide-group"><p class="handbook-guide-title">'
                      f'<span class="handbook-nav-mark" style="--handbook-nav-mark: var(--callout-{MARKS[index % len(MARKS)]}-accent)" aria-hidden="true"></span>'
@@ -634,7 +644,7 @@ def home_title(html: str) -> str:
 
 def apply_portal_chrome(html: str, *, current: str | None, groups, order: Sequence[tuple[str, str]],
                         site: Sequence[tuple[str, str]], brand: str = "Handbook Hub",
-                        base: str = "") -> str:
+                        base: str = "", family: str | None = None) -> str:
     """Phone bars and the guide rail (or the home drawer) for one rendered portal page."""
     if CHROME_MARKER in html:
         return html
@@ -647,7 +657,7 @@ def apply_portal_chrome(html: str, *, current: str | None, groups, order: Sequen
         html, sections = guide_sections(html)
         content = re.search(r'<div id="quarto-content" class="([^"]*)">', html)
     rail = guide_sidebar(groups, current, sections, site, drawer_only=current is None,
-                         brand=brand, base=base)
+                         brand=brand, base=base, family=family)
     opening = content.group(0)
     classes = content.group(1) + (" handbook-guide-layout" if current else "")
     html = html.replace(opening, f'<div id="quarto-content" class="{classes}">' + rail, 1)
