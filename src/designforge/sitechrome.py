@@ -81,10 +81,10 @@ THEME_BUTTON = ('<button type="button" role="switch" aria-checked="false" '
 def phone_bar(title: str, home: str | None, kind: str) -> str:
     """Top bar: menu, page title, theme and search.
 
-    The order matches the desktop navbar, where search is the last tool; the most used action
-    sits at the right edge, within thumb reach (change 0136). The menu comes last and its panel
-    (a book's table of contents or a portal's drawer) opens on the right, as the docs sites' menu
-    does (DF-DEC-010).
+    The menu comes first, at the left edge, and its panel (a book's table of contents or a
+    portal's drawer) opens on the left, where the desktop sidebar is, on every site (DF-DEC-013,
+    superseding DF-DEC-010). Theme and search follow the title, search last, as on the desktop
+    navbar (change 0136).
 
     The title links to the site's first page when the site has one (the navbar brand's target); a
     build without a cover, such as a single-chapter pilot, gets plain text, never a dead link.
@@ -94,8 +94,8 @@ def phone_bar(title: str, home: str | None, kind: str) -> str:
     else:
         heading = f'<span class="handbook-phone-title" title="{_attr(title)}">{escape(title)}</span>'
     return ('<header id="handbook-phone-bar" class="handbook-phone-bar">'
-            + heading
-            + THEME_BUTTON + SEARCH_BUTTON + menu_button(kind) + '</header>'
+            + menu_button(kind) + heading
+            + THEME_BUTTON + SEARCH_BUTTON + '</header>'
             '<div id="handbook-phone-progress" class="handbook-phone-progress" aria-hidden="true"></div>')
 
 
@@ -127,12 +127,14 @@ FAMILY = (
     ("CoreForge", _PAGES + "coreforge/"),
     ("DesignForge", _PAGES + "designforge/"),
     ("DiagramForge", _PAGES + "diagramforge/"),
-    ("HandbookForge", _PAGES + "handbookforge/"),
     ("DocForge", _PAGES + "docforge/"),
     ("MediaForge", _PAGES + "mediaforge/"),
+    ("HandbookForge", _PAGES + "handbookforge/"),
     ("Handbook Hub", HUB_URL),
 )
-"""Every site of the family, in the order of the header's Forges menu and the footer's line."""
+"""Every site of the family, in the order of the header's Forges menu and the footer's line: the
+platform, the base, the look, the products, the library (DF-DEC-013). The platform's Products page
+follows this order too."""
 
 
 def family_menu() -> dict[str, object]:

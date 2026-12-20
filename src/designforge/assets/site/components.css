@@ -22,6 +22,10 @@
 
 /* Hero: the page title, its lead and the breadcrumbs on a dark band across the window. */
 .site-hero { margin-inline: calc(50% - 50vw); background: var(--band); color: var(--on-band); }
+/* 50vw counts the vertical scrollbar where it takes room (Windows, Linux, "always show"), so the
+   band ran past the window and every page with a band scrolled sideways by the scrollbar's width.
+   The page clips that sliver; nothing else on a page is wider than the window (DF-DEC-013). */
+body:has(.site-hero) { overflow-x: clip; }
 .site-main > .site-hero:first-child { margin-top: -2.5rem; margin-bottom: 2.5rem; }
 .site-hero-in { max-width: calc(var(--site-max) + 2 * {{gap-lg}}); margin: 0 auto; padding: 3.5rem {{gap-lg}} 4rem; }
 .site-hero h1, .site-main .site-hero h1 { color: var(--on-band); font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; font-weight: 700;
