@@ -10,6 +10,8 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
 .site-wrap { max-width: {{navbar-max}}; margin: 0 auto; padding: 0 {{gap-lg}}; }
+/* A picture never runs past the column: a wide diagram shrinks to fit and keeps its proportions. */
+.site-main img { max-width: 100%; height: auto; }
 .site-skip { position: absolute; left: -999px; top: 0; padding: .5rem 1rem; background: var(--surface); }
 .site-skip:focus { left: 1rem; z-index: 10; }
 
@@ -87,14 +89,23 @@ a:hover { text-decoration-thickness: 2px; }
 .site-footer-lead { color: var(--text); font-weight: 600; }
 .site-footer a { color: var(--accent); }
 
+/* On a phone the menu button comes first, at the left edge, and the navigation slides in as a
+   drawer from the left, as on every Quarto site of the family (DF-DEC-013). */
 @media (max-width: {{bp-navbar-collapse}}) {
-  .site-header { position: static; }
-  .site-bar { padding-inline: {{gap-lg}}; row-gap: 0; }
-  .site-brand { padding-top: .75rem; }
-  .site-nav { margin-left: 0; flex-basis: 100%; padding-bottom: .35rem; order: 3; }
-  .site-bar > .site-tools { margin-left: auto; padding-top: .5rem; }
+  .site-bar { padding-inline: {{gap-sm}} {{gap-lg}}; gap: {{gap-2xs}}; flex-wrap: nowrap; }
+  .site-bar > .site-tools { display: contents; }
+  .site-menu-toggle { order: -1; }
+  .site-brand { order: 0; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site-tool:not(.site-menu-toggle) { order: 1; }
+  .site-nav { position: fixed; top: {{navbar-height}}; bottom: 0; left: 0; z-index: 6; margin: 0;
+    width: min(20rem, 86vw); overflow-y: auto; padding: {{gap-sm}} {{gap-sm}} 2rem;
+    background: var(--canvas); border-right: {{rule}} solid var(--border); box-shadow: 0 12px 32px rgba(0, 0, 0, .18); }
+  .site-header[data-open]::after { content: ""; position: fixed; inset: {{navbar-height}} 0 0 0; z-index: 5;
+    background: color-mix(in srgb, var(--text) 35%, transparent); }
   .site-nav > ul { flex-direction: column; align-items: stretch; }
-  .site-menu ul { left: 0; right: auto; }
+  .site-nav a, .site-nav summary { width: 100%; }
+  .site-nav .site-source { justify-content: flex-start; }
+  .site-menu ul { position: static; box-shadow: none; border: 0; min-width: 0; padding-left: 1.25rem; background: none; }
 }
 @media (max-width: 640px) {
   .site-main table { font-size: var(--web-table-phone-px); }

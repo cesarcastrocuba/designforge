@@ -33,6 +33,10 @@
       toggle.setAttribute('aria-expanded', String(open));
     };
     toggle.addEventListener('click', () => set(!header.hasAttribute('data-open')));
+    /* A tap outside the open drawer (on its backdrop) closes it. */
+    document.addEventListener('click', (event) => {
+      if (header.hasAttribute('data-open') && !event.target.closest('#site-nav, .site-menu-toggle')) set(false);
+    });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && header.hasAttribute('data-open')) { set(false); toggle.focus(); }
     });

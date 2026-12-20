@@ -187,11 +187,9 @@
   body:has(#handbook-phone-nav) .page-navigation {
     display: none;
   }
-  /* The book's table of contents opens on the right, under the menu button (DF-DEC-010). */
+  /* The book's table of contents opens on the left, under the menu button (DF-DEC-013). */
   body:has(#handbook-phone-bar) #quarto-sidebar.quarto-sidebar-collapse-item {
-    right: 0 !important;
-    left: auto !important;
-    border-left: {{nav-phone-border}} solid var(--border);
+    border-right: {{nav-phone-border}} solid var(--border);
     top: calc({{nav-phone-top}} + env(safe-area-inset-top)) !important;
     min-height: 0 !important;
     max-height: calc(100dvh - {{nav-phone-top}} - env(safe-area-inset-top)) !important;
@@ -485,17 +483,16 @@
     position: fixed;
     top: calc({{nav-phone-top}} + env(safe-area-inset-top));
     bottom: auto;
-    right: 0;
-    left: auto;
+    left: 0;
     width: min({{guide-phone}}, {{guide-phone-width}});
     height: calc(100dvh - {{nav-phone-top}} - env(safe-area-inset-top));
     max-height: none;
     padding: {{guide-pad}} {{guide-pad}} calc({{nav-phone-bottom}} + env(safe-area-inset-bottom));
     border: 0;
-    border-left: {{nav-phone-border}} solid var(--border);
+    border-right: {{nav-phone-border}} solid var(--border);
     border-radius: 0;
-    /* The portal drawer slides in from the right, under the menu button (DF-DEC-010). */
-    transform: translateX(100%);
+    /* The portal drawer slides in from the left, under the menu button (DF-DEC-013). */
+    transform: translateX(-100%);
     z-index: var(--z-drawer);
   }
   /* A closed drawer is out of the focus order and the accessibility tree. */

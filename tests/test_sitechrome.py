@@ -92,33 +92,40 @@ class SharedMarkupTests(unittest.TestCase):
             self.assertIn('aria-label="Open navigation"', markup)
             self.assertNotIn(" btn ", markup)
 
-    def test_phone_bar_has_title_theme_search_and_menu_last(self):
-        bar = site_chrome.phone_bar('A <b> "title"', "index.html", "book")
-        order = [bar.find(token) for token in
-                 ("handbook-phone-title", "quarto-color-scheme-toggle", "data-handbook-search", "handbook-phone-menu")]
-        self.assertEqual(order, sorted(order))
+    def test_phone_bar_has_menu_first_then_title_theme_and_search(self):
+        for kind in ("book", "portal"):
+            bar = site_chrome.phone_bar('A <b> "title"', "index.html", kind)
+            order = [bar.find(token) for token in
+                     ("handbook-phone-menu", "handbook-phone-title", "quarto-color-scheme-toggle", "data-handbook-search")]
+            self.assertEqual(order, sorted(order), kind)
         self.assertIn("A &lt;b&gt; &quot;title&quot;", bar)
         self.assertIn('id="handbook-phone-progress"', bar)
 
-    def test_portal_phone_bar_puts_the_menu_at_the_right_edge(self):
-        bar = site_chrome.phone_bar("Hub", "index.html", "portal")
-        order = [bar.find(token) for token in
-                 ("handbook-phone-title", "quarto-color-scheme-toggle", "data-handbook-search", "handbook-phone-menu")]
-        self.assertEqual(order, sorted(order))
-
-    def test_book_table_of_contents_opens_on_the_right(self):
+    def test_book_table_of_contents_opens_on_the_left(self):
         css = (Path(site_chrome.__file__).parent / "assets/html/reading.css").read_text(encoding="utf-8")
         rule = css[css.index("body:has(#handbook-phone-bar) #quarto-sidebar.quarto-sidebar-collapse-item {"):]
         rule = rule[:rule.index("}")]
-        self.assertIn("right: 0 !important;", rule)
-        self.assertIn("left: auto !important;", rule)
+        self.assertNotIn("right: 0", rule)
+        self.assertIn("border-right:", rule)
 
-    def test_portal_drawer_slides_in_from_the_right(self):
+    def test_portal_drawer_slides_in_from_the_left(self):
         css = (Path(site_chrome.__file__).parent / "assets/html/reading.css").read_text(encoding="utf-8")
         drawer = css[css.index("@media (max-width: {{nav-phone-max}}) {\n  .handbook-guide-sidebar {"):]
         drawer = drawer[:drawer.index("\n  }")]
-        self.assertIn("right: 0;", drawer)
-        self.assertIn("translateX(100%)", drawer)
+        self.assertIn("left: 0;", drawer)
+        self.assertNotIn("right: 0;", drawer)
+        self.assertIn("translateX(-100%)", drawer)
+
+    def test_docs_site_drawer_opens_from_the_left_with_the_button_first(self):
+        css = (Path(site_chrome.__file__).parent / "assets/site/docsite.css").read_text(encoding="utf-8")
+        phone = css[css.index("DF-DEC-013"):]
+        self.assertIn(".site-menu-toggle { order: -1; }", phone)
+        self.assertIn("position: fixed;", phone)
+        self.assertIn("left: 0;", phone)
+
+    def test_a_band_never_makes_the_page_scroll_sideways(self):
+        css = (Path(site_chrome.__file__).parent / "assets/site/components.css").read_text(encoding="utf-8")
+        self.assertIn("body:has(.site-hero) { overflow-x: clip; }", css)
 
     def test_portal_drawer_lists_the_family_but_not_the_current_site(self):
         hub = "https://cesarcastrocuba.github.io/handbooks-hub/"
@@ -462,8 +469,9 @@ def test_the_family_menu_lists_every_site_with_the_platform_first():
     item = site_chrome.family_menu()
     assert item["text"] == "Forges" and item["icon"] == "signpost-split"
     names = [entry["text"] for entry in item["menu"]]
-    assert names[0] == "Forge Platform"
-    assert {"CoreForge", "DesignForge", "DiagramForge", "HandbookForge", "DocForge", "MediaForge", "Handbook Hub"} <= set(names)
+    # The Owner's order (DF-DEC-013): platform, base, look, products, library.
+    assert names == ["Forge Platform", "CoreForge", "DesignForge", "DiagramForge", "DocForge", "MediaForge",
+                     "HandbookForge", "Handbook Hub"]
     assert all(entry["href"].startswith("https://cesarcastrocuba.github.io/") for entry in item["menu"])
 
 

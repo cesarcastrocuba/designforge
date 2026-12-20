@@ -5,6 +5,27 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-20
+
+### Changed
+
+- The phone menu opens on the left on every site (`DF-DEC-013`, superseding `DF-DEC-010`): the menu
+  button comes first in the phone bar of the books, the case sites and the portals (hub,
+  HandbookForge, DocForge), the portal drawer and a book's table of contents slide in from the
+  left, and the docs sites (platform, CoreForge, DesignForge, DiagramForge, MediaForge) show their
+  navigation as a drawer from the left with the button at the left edge, instead of a list under
+  the bar. A tap outside the drawer closes it. Every published phone look changes; books and case
+  sites show it at their next edition.
+- The Forges menu and the footer's family line list the sites in the Owner's order: Forge Platform,
+  CoreForge, DesignForge, DiagramForge, DocForge, MediaForge, HandbookForge, Handbook Hub.
+
+### Fixed
+
+- Pages with a band (`site-hero`) no longer scroll sideways by the width of the vertical scrollbar
+  (`50vw` counts it on Windows, Linux and "always show scrollbars"): the page clips that sliver.
+- A picture in a docs-site page never runs past the column (`max-width: 100%`): a wide diagram on
+  DiagramForge's architecture pack page widened the page.
+
 ## [0.14.0] - 2026-12-18
 
 ### Added
