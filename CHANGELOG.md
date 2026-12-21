@@ -5,6 +5,16 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-21
+
+### Changed
+
+- The phone chrome (the bar, the left drawer, the bottom navigation) now covers every width where
+  Quarto collapses its top bar, up to 991.98 px (`nav-phone-max`, was 768 px; `guide-tablet-min`
+  992 px, was 769 px), as `DF-DEC-013` asks: between 769 and 991 px a site no longer falls back
+  to Quarto's drop-down menu and its second breadcrumb bar (owner review, 2026-12-21). This
+  changes every published look at those widths, books and the hub included, once they repin.
+
 ## [0.16.0] - 2026-12-21
 
 ### Added

@@ -12,12 +12,6 @@
    Bootstrap's .table a breaks inside words. */
 #quarto-document-content .table a { word-break: normal; overflow-wrap: break-word; }
 
-/* Between the phone bar and the full bar, the collapsed bar keeps the theme switch and search on
-   the right, as the full bar does. */
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .navbar .navbar-container .quarto-navbar-tools { margin-left: auto; }
-  .navbar .navbar-container #quarto-search { margin-left: .25rem; }
-}
 
 /* ---- The Library card: a book cover on the left, then chips, title, one line and links. ---- */
 .site-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22.5rem), 1fr)); gap: 1.4rem; margin: 1.2rem 0 2rem; }
@@ -71,7 +65,7 @@
 
 /* ---- Phone drawer: it scrolls when its links outgrow the screen; a menu's headings are
    sub-groups under the menu's name, written once (owner review, 2026-12-21). ---- */
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
   .handbook-guide-sidebar { overflow-y: auto; overscroll-behavior: contain; }
   .handbook-site-links:has(+ .site-drawer-sub:not(.site-drawer-first)) { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
   .handbook-site-links.site-drawer-sub { padding-left: .75rem; }
