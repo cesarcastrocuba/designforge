@@ -36,8 +36,12 @@ STYLES: dict[str, Callable[[], str]] = {
     "reading.css": design.reading_css,
     "portal.css": design.portal_layout_css,
     "components.css": lambda: _site_components(),
+    "quartosite.css": lambda: _quartosite(),
 }
 """Stylesheets by file name, written under ``html/``."""
+DEFAULT_STYLES = ("design-tokens.css", "handbook.css", "reading.css", "portal.css", "components.css")
+"""What a theme stages when the caller names no stylesheets; ``quartosite.css`` is opt-in (the
+common template's sites, ``designforge.quartosite``)."""
 
 SCRIPTS: dict[str, Callable[[], str]] = {
     "handbook-table-scrollers": design.table_scrollers_js,
@@ -56,6 +60,12 @@ def _site_components() -> str:
     return components_css()
 
 
+def _quartosite() -> str:
+    from .sitetheme import quartosite_css
+
+    return quartosite_css()
+
+
 def scss_name(scheme: str) -> str:
     """File name of the Bootstrap theme for ``scheme`` (``light`` or ``dark``)."""
     return f"handbook-{scheme}.scss"
@@ -72,7 +82,7 @@ def write_scss(folder: Path) -> list[Path]:
     return written
 
 
-def write_styles(html_dir: Path, names: Sequence[str] = tuple(STYLES)) -> list[Path]:
+def write_styles(html_dir: Path, names: Sequence[str] = DEFAULT_STYLES) -> list[Path]:
     """Write the named stylesheets (keys of :data:`STYLES`) into ``html_dir``, in order."""
     html_dir.mkdir(parents=True, exist_ok=True)
     written = []
@@ -94,7 +104,7 @@ def write_fonts(fonts_dir: Path) -> list[Path]:
     return written
 
 
-def write_theme(folder: Path, styles: Sequence[str] = tuple(STYLES)) -> list[Path]:
+def write_theme(folder: Path, styles: Sequence[str] = DEFAULT_STYLES) -> list[Path]:
     """Stage a whole theme folder: the two SCSS themes, ``html/`` stylesheets and ``fonts/``."""
     return [
         *write_scss(folder),
@@ -127,7 +137,7 @@ def script_includes(ids: Iterable[str]) -> list[dict[str, str]]:
 def html_format(
     prefix: str,
     *,
-    styles: Sequence[str] = tuple(STYLES),
+    styles: Sequence[str] = DEFAULT_STYLES,
     extra_css: Sequence[str] = (),
     scripts: Iterable[str] = (),
     header: Sequence[str] = (),

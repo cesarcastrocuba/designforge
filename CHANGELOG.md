@@ -5,6 +5,30 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-21
+
+### Added
+
+- `designforge.quartosite`, the common template of the forge sites (`DF-DEC-014`), taken from
+  DocForge's site: the Library card (`shelf_card`, `shelf`), `site_hero`, `doors`,
+  `feature_cards`, `front_matter`, `page_meta`, `page_tools`, the theme staging (`write_theme`,
+  `theme_format`) and the chrome after render (`apply_chrome`, `chrome_page`), whose phone drawer
+  follows the top bar and writes a menu's name once over its sub-groups.
+- `quartosite.css` (in `quarto.STYLES`, staged only on request): the Library card, the page
+  metadata line and edit links, the code card with its language bar, the note box, the drawer's
+  sub-groups and the collapsed bar's tools.
+
+### Fixed
+
+- The phone drawer scrolls when its links outgrow the screen (it stopped at the bottom of the
+  screen, owner review 2026-12-21). Every Quarto site with a drawer changes; books and case sites
+  show it at their next edition.
+
+### Changed
+
+- `quarto.write_theme`, `write_styles` and `html_format` stage `quarto.DEFAULT_STYLES` when the
+  caller names no stylesheets (the five they staged before), so the new stylesheet is opt-in.
+
 ## [0.15.0] - 2026-12-20
 
 ### Changed

@@ -189,6 +189,12 @@ def components_css() -> str:
     return _metrics(asset_text("site/components.css"))
 
 
+def quartosite_css() -> str:
+    """The common template of the forge sites' Quarto docs sites (DF-DEC-014)."""
+
+    return _metrics(asset_text("site/quartosite.css"))
+
+
 def search_palette_css() -> str:
     """The search dialog's styles, the same rules the Quarto sites carry in handbook.css."""
 

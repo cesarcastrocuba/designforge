@@ -487,6 +487,9 @@
     width: min({{guide-phone}}, {{guide-phone-width}});
     height: calc(100dvh - {{nav-phone-top}} - env(safe-area-inset-top));
     max-height: none;
+    /* A drawer longer than the screen scrolls on its own (owner review, 2026-12-21). */
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: {{guide-pad}} {{guide-pad}} calc({{nav-phone-bottom}} + env(safe-area-inset-bottom));
     border: 0;
     border-right: {{nav-phone-border}} solid var(--border);
