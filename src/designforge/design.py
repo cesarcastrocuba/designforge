@@ -503,7 +503,7 @@ def book_scss(scheme: str) -> str:
 READING_METRICS = {"focus-width": "3px", "focus-offset": "3px", "progress-height": "3px",
                    "cover-space": "1rem", "cover-radius": "var(--control-radius)",
                    "favicon-viewbox": "0 0 64 64",
-                   "nav-phone-max": "768px", "nav-phone-bar": "48px",
+                   "nav-phone-max": "991.98px", "nav-phone-bar": "48px",
                    "nav-phone-line": "2px", "nav-phone-top": "50px",
                    "nav-phone-pad": "10px", "nav-phone-target": "44px",
                    "nav-phone-title": "13px", "nav-phone-font": "13px",
@@ -529,7 +529,7 @@ READING_METRICS = {"focus-width": "3px", "focus-offset": "3px", "progress-height
                    "guide-indent": "14px", "guide-sub-indent": "18px",
                    "guide-pad": "10px", "guide-tracking": ".06em",
                    "guide-phone-width": "86vw",
-                   "guide-tablet-min": "769px", "guide-tablet-max": "991.98px",
+                   "guide-tablet-min": "992px", "guide-tablet-max": "991.98px",
                    "guide-wide": "992px"}
 
 
