@@ -11,8 +11,10 @@ def test_write_theme_lays_out_scss_styles_and_fonts(tmp_path):
     root = tmp_path / "_theme"
     assert (root / "handbook-light.scss").read_text(encoding="utf-8") == design.book_scss("light")
     assert (root / "handbook-dark.scss").read_text(encoding="utf-8") == design.book_scss("dark")
-    for name, generate in quarto.STYLES.items():
-        assert (root / "html" / name).read_text(encoding="utf-8") == generate()
+    for name in quarto.DEFAULT_STYLES:
+        assert (root / "html" / name).read_text(encoding="utf-8") == quarto.STYLES[name]()
+    # The common template's stylesheet is opt-in, so the books and the hub keep their look.
+    assert not (root / "html" / "quartosite.css").exists()
     for relative, data in {**design.font_assets(), **design.font_licenses()}.items():
         assert (root / "fonts" / relative).read_bytes() == data
     assert all(path.is_file() for path in written)

@@ -110,6 +110,28 @@ html = quarto.html_format(
 `write_scss`, `write_styles`, `write_fonts`, `theme`, `metadata_header` and `script_includes`
 directly.
 
+## Build a docs site on the common template
+
+The forge sites share one three-column Quarto template (`DF-DEC-014`). DesignForge gives its look
+in `designforge.quartosite`; CoreForge writes the `_quarto.yml` (`coreforge.quartosite`); the site
+writes only its content and its own layer.
+
+```python
+from designforge import quartosite
+
+quartosite.write_theme(project / "_theme", layer=my_css, layer_name="forge.css",
+                       images=[favicon, social_card])
+html = quartosite.theme_format("_theme", layer_name="forge.css")   # format.html keys
+```
+
+Pages use the template's parts: `shelf_card` and `shelf` (the Library card), `site_hero`,
+`doors`, `feature_cards`, `front_matter` (a home), `page_meta` (updated date, reading time, *Copy
+page*, *View as Markdown*) and `page_tools` (*Edit this page*, *View source*, *Report an issue*).
+After `quarto render`, `quartosite.apply_chrome(site)` writes the chrome: the book chrome on pages
+with a sidebar, the portal chrome on a home, and a phone drawer that repeats the top bar in its
+order, a menu's headings as sub-groups under the menu's name. `marks`, `hero` and `finish` let a
+site recolour its sidebar, turn a page's title into the hero and add its last touch.
+
 ## Word files and social cards
 
 - **Word fonts**: `designforge.docx.embed_fonts_in_docx(data, ["Inter", "JetBrains Mono"])`
