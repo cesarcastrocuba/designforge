@@ -92,3 +92,52 @@ def test_a_home_header_is_yaml():
     lines = dict(line.split(": ", 1) for line in header.strip("-\n").splitlines())
     assert json.loads(lines["title"]) == 'A "home"' and json.loads(lines["aliases"]) == ["old.html"]
     assert json.loads(lines["sidebar"]) is False and json.loads(lines["body-classes"]) == "portal-home site-portal"
+
+
+DOCS_PAGE = (
+    f"<html><head><title>Install – Forge</title></head><body>{NAVBAR}"
+    '<div id="quarto-content" class="page-columns">'
+    '<nav id="quarto-sidebar" class="sidebar collapse"><div class="sidebar-menu-container"><ul class="list-unstyled">'
+    '<li class="sidebar-item"><a href="./install.html" class="sidebar-item-text sidebar-link active">'
+    '<span class="menu-text">Install</span></a></li></ul></div></nav>'
+    '<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block">'
+    '<div class="quarto-title"><h1 class="title">Install</h1></div></header>\n'
+    "<p>Get it running.</p>\n<p>More.</p></main></div></body></html>"
+)
+
+
+def test_home_parts_are_the_template_classes():
+    hero = quartosite.site_hero(pill="New", title="Forge", accent="docs", lede="Lede.",
+                                actions=[("Start", "a.html"), ("More", "b.html")], facts=[("3", "packs")],
+                                covers=[quartosite.Cover("K", "Title", "F", "#123456")])
+    assert 'class="site-hero site-hero-home"' in hero and "site-btn-ghost" in hero and "<dd>3</dd>" in hero
+    doors = quartosite.doors([quartosite.Door("a", "W", "T", "x", "Go", "check") for _ in range(3)])
+    assert doors.count("site-card-dark") == 1
+    cards = quartosite.feature_cards("Eye", "Why", [("check", "One", "Text")])
+    assert "home-features" in cards and "<h3>One</h3>" in cards
+
+
+def test_last_changed_reads_git(tmp_path):
+    from pathlib import Path
+
+    assert quartosite.last_changed(Path(__file__).resolve().parents[1], "README.md")
+    assert quartosite.last_changed(tmp_path, "nothing.md") is None
+
+
+def test_a_docs_page_gets_the_book_chrome_and_the_hero():
+    page = quartosite.chrome_page(DOCS_PAGE, marks=lambda h: h + "<!--marked-->", hero=True,
+                                  finish=lambda h: h + "<!--done-->")
+    assert page.endswith("<!--done-->") and "<!--marked-->" in page
+    assert sitechrome.CHROME_MARKER in page and 'bi-github' in page
+    assert quartosite.chrome_page(page) == page  # idempotent
+
+
+def test_apply_chrome_writes_every_page(tmp_path):
+    (tmp_path / "index.html").write_text(
+        f'<html><body>{NAVBAR}<div id="quarto-content" class="page-columns"><main><p>Hi</p></main></div></body></html>',
+        encoding="utf-8")
+    (tmp_path / "install.html").write_text(DOCS_PAGE, encoding="utf-8")
+    (tmp_path / "search.json").write_text("[]", encoding="utf-8")
+    assert quartosite.apply_chrome(tmp_path) == 2
+    assert (tmp_path / "search-index.js").is_file()
+    assert quartosite.apply_chrome(tmp_path) == 0
