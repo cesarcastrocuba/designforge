@@ -5,6 +5,22 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The documentation site moves to the common template of the forge sites (`DF-DEC-014`, site
+  alignment plan F4): Quarto, built by `docsite/` with CoreForge's `quartosite`, `projectsite` and
+  `sitebuild` (`0.25.0`) and this checkout's `designforge.quartosite`, in 48 pages and six sections
+  (Get started, Look, Guides, Examples, Reference, Project). The Look pages draw the tokens, the
+  page parts, the five poster models, the viewer (flashcards from the glossary and a quiz) and the
+  social card with the release being built; Reference reads the schemas, the docstrings and the
+  programs' help; Examples reads CoreForge's registry; Project follows its sources every six
+  hours. `docs/using.md` stays the source of Install and the eight guides. The old addresses
+  (`using.html` with its anchors, `themes.html`, `colors.html`, `contrast.html`,
+  `typography.html`, `components.html`, `decisions.html`, `status.html`, `changelog.html`,
+  `security.html`, `notice.html`) redirect. `site.toml` is retired. CoreForge pinned to `v0.25.1`.
+- New pages: what DesignForge is, quickstart, tokens and themes, the site template, look templates,
+  FAQ, troubleshooting, examples, glossary, onboarding, architecture and a codebase guide.
+
 ## [0.16.1] - 2026-12-21
 
 ### Changed

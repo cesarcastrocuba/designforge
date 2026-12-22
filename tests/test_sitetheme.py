@@ -106,16 +106,12 @@ def test_showcase_pages_are_generated_from_the_tokens(tmp_path: Path) -> None:
     assert "> [!NOTE]" in (tmp_path / "components.md").read_text(encoding="utf-8")
 
 
-def test_site_toml_lists_every_showcase_page() -> None:
-    import tomllib
-
+def test_the_site_has_a_page_for_every_showcase_page() -> None:
+    # DesignForge's own site (docsite/build.py) maps each showcase page to its Look page.
     root = Path(__file__).resolve().parents[1]
-    config = tomllib.loads((root / "site.toml").read_text(encoding="utf-8"))
-    sources = {page["source"] for page in config["pages"]}
+    builder = (root / "docsite" / "build.py").read_text(encoding="utf-8")
     for name in sitetheme.SHOWCASE:
-        assert f"docs/site/{name}" in sources
-    for source in sources - {f"docs/site/{name}" for name in sitetheme.SHOWCASE}:
-        assert (root / source).is_file(), source
+        assert f'"docs/site/{name}"' in builder, name
 
 
 def test_cli_exports_and_reports_unknown_themes(
