@@ -6,7 +6,8 @@
 .quarto-title .description, #title-block-header .description { display: none; }
 /* A home draws its own hero instead of Quarto's title block; its prose keeps the reading measure. */
 .site-portal #title-block-header { display: none; }
-.site-portal #quarto-document-content > :is(p, ul, ol) { max-width: var(--measure); }
+/* A component (cards, a shelf, doors) has a class and keeps the full width. */
+.site-portal #quarto-document-content > :is(p, ul, ol):not([class]) { max-width: var(--measure); }
 
 /* A link in a table breaks between words only, so a short first column keeps its word whole;
    Bootstrap's .table a breaks inside words. */
@@ -50,6 +51,9 @@
 #quarto-document-content div.sourceCode:has(> pre.toml)::before { content: "TOML"; }
 #quarto-document-content div.sourceCode:has(> pre.html)::before { content: "HTML"; }
 #quarto-document-content div.sourceCode:has(> pre.css)::before { content: "CSS"; }
+/* A block without a language (```text or a bare fence): the same card, in the scheme's text colour. */
+#quarto-document-content pre:not(.sourceCode) { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .85rem 1rem; }
+#quarto-document-content pre:not(.sourceCode) code { color: inherit; background: none; padding: 0; }
 /* A block with a file name: the name is the header bar. */
 #quarto-document-content .code-with-filename { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); margin: 0 0 1rem; }
 #quarto-document-content .code-with-filename-file { margin: 0; padding: .4rem 1rem; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--code) 55%, var(--surface)); }
