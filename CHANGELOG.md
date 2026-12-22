@@ -17,7 +17,7 @@ use semantic versioning.
   hours. `docs/using.md` stays the source of Install and the eight guides. The old addresses
   (`using.html` with its anchors, `themes.html`, `colors.html`, `contrast.html`,
   `typography.html`, `components.html`, `decisions.html`, `status.html`, `changelog.html`,
-  `security.html`, `notice.html`) redirect. `site.toml` is retired. CoreForge pinned to `v0.25.0`.
+  `security.html`, `notice.html`) redirect. `site.toml` is retired. CoreForge pinned to `v0.25.1`.
 - New pages: what DesignForge is, quickstart, tokens and themes, the site template, look templates,
   FAQ, troubleshooting, examples, glossary, onboarding, architecture and a codebase guide.
 
