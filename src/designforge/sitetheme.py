@@ -15,7 +15,8 @@ layout styles the classes of CoreForge's page template (``site-header``, ``site-
     python -m designforge.sitetheme showcase docs/site [--theme handbook]
 
 writes Markdown pages that show a theme (colours, contrast pairs, typography, callouts, the list
-of themes) as HTML generated from its tokens; DesignForge's own site lists them in ``site.toml``.
+of themes) as HTML generated from its tokens; DesignForge's own site draws the same sections
+on its Look pages (``docsite/``).
 """
 
 from __future__ import annotations

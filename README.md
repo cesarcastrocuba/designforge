@@ -36,12 +36,12 @@ designforge @ git+https://github.com/cesarcastrocuba/designforge@<40-hex commit>
 coreforge @ git+https://github.com/cesarcastrocuba/coreforge@<40-hex commit> # vX.Y.Z
 ```
 
-Documentation sites of the forges take their look from DesignForge: `python -m designforge.sitetheme
-export _theme` writes a site theme folder that CoreForge's docs-site generator applies
-(`coreforge-docsite site.toml --theme-dir _theme --out _site`). See
-[`docs/using.md`](docs/using.md) and the published site,
-<https://cesarcastrocuba.github.io/designforge/>, which shows every theme's colours, contrast pairs,
-typography and components.
+Documentation sites of the forges take their look from DesignForge: the forge sites share one
+three-column Quarto template (`designforge.quartosite`, `DF-DEC-014`), with the structure from
+CoreForge (`coreforge.quartosite`). See [`docs/using.md`](docs/using.md) and the published site,
+<https://cesarcastrocuba.github.io/designforge/>, built on that template, which draws every
+theme's colours, contrast pairs and typography, the site chrome, cards, posters, the viewer and
+the social card with each release.
 
 ## Adding a theme
 

@@ -1,12 +1,17 @@
 name: pages
 
-# Builds the DesignForge documentation site with CoreForge's docs-site generator and this
-# repository's own site theme through CoreForge's reusable Pages workflow (build, deploy to
-# https://cesarcastrocuba.github.io/designforge/, then site-check). Pull requests only build.
+# Builds the DesignForge documentation site on the common template of the forge sites
+# (DF-DEC-014: Quarto, CoreForge's coreforge.quartosite, coreforge.projectsite and
+# coreforge.sitebuild, and this checkout's designforge.quartosite) through CoreForge's reusable
+# Pages workflow: build, deploy to https://cesarcastrocuba.github.io/designforge/ from main, then
+# site-check. Pull requests only build. Every six hours the Project pages (releases, status,
+# roadmap, decisions, dependencies) follow their sources.
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "50 */6 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -21,14 +26,24 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: cesarcastrocuba/coreforge/.github/workflows/reusable-pages.yml@9d8ca7679ff2edf2a5784c87643c46ed81dece78 # v0.23.0
+    uses: cesarcastrocuba/coreforge/.github/workflows/reusable-pages.yml@055eb5081085fe290a1ad0bfa081bb2831d1fb25 # v0.25.0
     with:
+      quarto-version: "1.11.9"
+      # The Look pages draw the posters, the viewer and the social card with this checkout
+      # (Pillow draws the card). `fetch-project` gathers the Project pages' facts; a source that
+      # fails is named on its page. chrome.py is Quarto's post-render step.
       build-command: |
         python -m pip install --upgrade pip
-        python -m pip install . -r requirements-site.txt
-        python -m designforge.sitetheme export _theme
-        python -m designforge.sitetheme showcase docs/site
-        coreforge-docsite site.toml --theme-dir _theme --out _site
+        python -m pip install ".[images]" -r requirements-site.txt
+        python -m docsite fetch-project
+        python -m docsite build
+        python -m docsite check
+        quarto render _docsite
+      # The run's read-only token, so the GitHub API reads of fetch-project are not rate-limited.
+      expose-token: true
+      site-dir: _docsite/_site
       deploy: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
-      check-pages: using.html colors.html components.html
+      check-pages: >-
+        get-started/quickstart.html look/colors.html look/posters.html look/viewer.html
+        reference/python-api.html project/status.html using.html
       product: designforge
