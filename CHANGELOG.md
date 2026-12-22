@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-22
+
 ### Changed
 
 - The documentation site moves to the common template of the forge sites (`DF-DEC-014`, site
@@ -20,6 +22,15 @@ use semantic versioning.
   `security.html`, `notice.html`) redirect. `site.toml` is retired. CoreForge pinned to `v0.25.1`.
 - New pages: what DesignForge is, quickstart, tokens and themes, the site template, look templates,
   FAQ, troubleshooting, examples, glossary, onboarding, architecture and a codebase guide.
+
+### Fixed
+
+- `quartosite.css`, every site on the common template: a home's reading measure now applies only
+  to plain paragraphs and lists, so feature cards, doors and shelves on a home take the full width
+  again (they were capped at the measure and came out narrow). A code block without a language
+  (```` ```text ```` or a bare fence) is drawn as the same card as the others, in the scheme's text
+  colour; in the dark scheme its text was black on dark. Changes the published look of every site on
+  the template.
 
 ## [0.16.1] - 2026-12-21
 
