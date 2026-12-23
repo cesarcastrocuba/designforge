@@ -13,6 +13,9 @@ use semantic versioning.
   between Leitner boxes (0, 1, 3, 7, 16 and 35 days) and the ones due today come first; a finished
   quiz offers *Review the ones I missed*. The viewer dispatches `designforge-viewer:progress` on every
   change.
+- `apply_book_site(..., practice=(...))`: sidebar sections named there hold study pages, not
+  reading. They show their number of pages, carry no read dots and stay out of the reading
+  progress (`DF-DEC-016`); `reading-nav.js` skips their links (`handbook-nav-practice`).
 
 ### Fixed
 

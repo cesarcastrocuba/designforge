@@ -47,7 +47,8 @@
     };
 
     /* Book read marks: the paths live in localStorage per site folder. */
-    const pageLinks = (scope) => Array.from(scope.querySelectorAll('a.sidebar-link')).filter((link) => {
+    // Study pages (a "practice" section, DF-DEC-016) are not reading: no mark, no progress.
+    const pageLinks = (scope) => Array.from(scope.querySelectorAll('a.sidebar-link:not(.handbook-nav-practice)')).filter((link) => {
       try {
         return new URL(link.href, window.location.href).origin === window.location.origin;
       } catch (error) {

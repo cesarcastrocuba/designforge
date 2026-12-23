@@ -312,7 +312,7 @@ def _collapse_section(section: str) -> str:
                   section, count=1)
 
 
-def _decorate_section(section: str, index: int, expand: bool = True) -> str:
+def _decorate_section(section: str, index: int, expand: bool = True, practice: tuple[str, ...] = ()) -> str:
     """Mark, count and hidden label on one top-level sidebar section.
 
     Only the section that holds the current page stays open (change 0136); a reader opens any
@@ -324,7 +324,7 @@ def _decorate_section(section: str, index: int, expand: bool = True) -> str:
     if not label_match:
         return section
     label = plain_text(label_match.group(1))
-    kind = _section_kind(label)
+    kind = "practice" if label in practice else _section_kind(label)
     hrefs = [href for href in re.findall(r'<a href="([^"]+)" class="sidebar-item-text sidebar-link', section)
              if _is_local(href)]
     paths = list(dict.fromkeys(hrefs))
@@ -336,7 +336,7 @@ def _decorate_section(section: str, index: int, expand: bool = True) -> str:
         last = letters[-1] if letters else chr(ord("A") + max(0, len(paths) - 1))
         count = first if first == last else f"{first}–{last}"
         hidden, data = f"Appendices {first} to {last}", ""
-    elif kind == "front":
+    elif kind in ("front", "practice"):
         count, hidden, data = str(len(paths)), f"{len(paths)} pages", ""
     else:
         count, hidden = f"0/{len(paths)}", f"0 of {len(paths)} read"
@@ -355,7 +355,7 @@ def _decorate_section(section: str, index: int, expand: bool = True) -> str:
     return section
 
 
-def enhance_book_sidebar(sidebar: str, site: Sequence[tuple[str, str]]) -> str:
+def enhance_book_sidebar(sidebar: str, site: Sequence[tuple[str, str]], *, practice: tuple[str, ...] = ()) -> str:
     """Write sidebar option A (marks, counts, read dots, progress, phone site links) into the markup."""
     if "handbook-nav" in sidebar.split(">", 1)[0]:
         return sidebar
@@ -396,7 +396,12 @@ def enhance_book_sidebar(sidebar: str, site: Sequence[tuple[str, str]]) -> str:
     pieces, position = [], 0
     for index, (a, b) in enumerate(spans):
         pieces.append(sidebar[position:a])
-        pieces.append(_decorate_section(sidebar[a:b], index, expand=not current or index in current))
+        piece = _decorate_section(sidebar[a:b], index, expand=not current or index in current, practice=practice)
+        if practice and plain_text((re.search(r'<span class="menu-text" id="[^"]*">(.*?)</span>', piece, re.S) or [None, ''])[1]) in practice:
+            # Study pages are not reading: no read dot, no place in the reading progress.
+            piece = piece.replace('class="sidebar-item-text sidebar-link', 'class="handbook-nav-practice sidebar-item-text sidebar-link')
+            piece = piece.replace('<span class="handbook-nav-dot" aria-hidden="true"></span>', '')
+        pieces.append(piece)
         position = b
     pieces.append(sidebar[position:])
     sidebar = "".join(pieces)
@@ -494,7 +499,7 @@ def search_index_script(search_json: str) -> str:
     return "window.handbookSearchIndex = " + search_json.strip() + ";\n"
 
 
-def apply_book_chrome(html: str) -> str:
+def apply_book_chrome(html: str, *, practice: tuple[str, ...] = ()) -> str:
     """Write the phone bars and the enhanced sidebar into one rendered book page."""
     if CHROME_MARKER in html or 'id="quarto-sidebar"' not in html:
         return html
@@ -504,7 +509,7 @@ def apply_book_chrome(html: str) -> str:
     if end < 0:
         return html
     links = _navbar_links(html)
-    html = html[:start] + enhance_book_sidebar(html[start:end], links) + html[end:]
+    html = html[:start] + enhance_book_sidebar(html[start:end], links, practice=practice) + html[end:]
     brand = re.search(r'<a class="navbar-brand" href="([^"]+)"', html)
     home = unescape(brand.group(1)) if brand else None
     previous, following = _pager(html)
@@ -512,8 +517,12 @@ def apply_book_chrome(html: str) -> str:
     return _with_phone_nav(html, phone_nav(previous, following))
 
 
-def apply_book_site(directory: Path) -> int:
-    """Apply the book chrome to every rendered page that has Quarto's book sidebar."""
+def apply_book_site(directory: Path, *, practice: tuple[str, ...] = ()) -> int:
+    """Apply the book chrome to every rendered page that has Quarto's book sidebar.
+
+    ``practice`` names sidebar sections whose pages are study material rather than reading: they
+    count their pages, take no reading marks and stay out of the reading progress (``DF-DEC-016``).
+    """
     updated = 0
     root = Path(directory)
     runtime_dir = root / "site_libs" / "quarto-html"
@@ -526,7 +535,7 @@ def apply_book_site(directory: Path) -> int:
             search_index_script((root / "search.json").read_text(encoding="utf-8")), encoding="utf-8")
     for path in sorted(root.rglob("*.html")):
         html = path.read_text(encoding="utf-8")
-        changed = apply_book_chrome(html)
+        changed = apply_book_chrome(html, practice=practice)
         if changed != html:
             path.write_text(changed, encoding="utf-8")
             updated += 1
