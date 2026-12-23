@@ -5,6 +5,13 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Viewer progress in the browser (`DF-DEC-015`): a `cards` or `quiz` manifest may name a `store`;
+  the learned cards and the quiz answers are kept in `localStorage` under that name and survive a
+  reload. *Reset progress* (cards) and *Start again* (quiz) forget them. Nothing is sent anywhere.
+  Manifests without `store` behave as before.
+
 ## [0.17.0] - 2026-12-23
 
 ### Added

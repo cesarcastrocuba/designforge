@@ -217,3 +217,18 @@ def test_script_previews_sections_and_opens_other_links_in_a_new_tab() -> None:
     assert "site-viewer-exit" in js
     css = viewer.viewer_css()
     assert ".site-viewer-fullscreen .site-viewer-exit { display: inline-flex; }" in css
+
+
+def test_progress_store_is_an_optional_name() -> None:
+    # DF-DEC-013: cards and quiz keep their progress in the browser under the manifest's `store`.
+    assert viewer.manifest_problems({**QUIZ, "store": "handbook-x/ch06/quiz"}) == []
+    assert viewer.manifest_problems({**CARDS, "store": "handbook-x/ch06/cards"}) == []
+    for bad in ("", "a b", "<script>"):
+        assert any(p.startswith("store") for p in viewer.manifest_problems({**QUIZ, "store": bad})), bad
+
+
+def test_script_keeps_progress_only_in_the_browser() -> None:
+    js = viewer.viewer_js()
+    assert '"designforge.viewer:"' in js and "localStorage" in js
+    assert "site-viewer-reset" in js and "Reset progress" in js and "Borrar el progreso" in js
+    assert "fetch(" in js and js.count("fetch(") == 1  # only the manifest is fetched; progress is never sent

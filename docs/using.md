@@ -233,6 +233,13 @@ the book* button. `Esc` or × closes it. Every other link opens in a new tab, so
 an iframe never loads a page into its frame. In full screen, an *Exit full screen* button sits in
 the top corner beside `Esc` and the bar's button.
 
+A `cards` or `quiz` manifest may name a `store` (letters, digits, `.`, `_`, `/` and `-`), such as
+`handbook-x/ch06/quiz` (`DF-DEC-015`, proposed). The viewer then keeps the reader's progress in the browser's
+`localStorage`, under `designforge.viewer:` and that name: the cards marked *I know it* and each
+quiz answer, keyed by the card's front or the question's text, so a reload or a new edition keeps
+what still applies. The quiz's *Start again* and the cards' *Reset progress* button forget it.
+Nothing is sent anywhere. Use one name per document and mode.
+
 Without scripts, cards and questions show as a plain list with their answers, and the related links
 as lists under their group titles.
 

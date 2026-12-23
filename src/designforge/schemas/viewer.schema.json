@@ -40,6 +40,11 @@
       "type": "string",
       "description": "The tool and version that wrote the manifest."
     },
+    "store": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._/-]{1,200}$",
+      "description": "Optional name under which the viewer keeps the reader's progress in the browser (learned cards, quiz answers), so it survives a reload. Use one name per document and mode, for example <site>/<chapter>/quiz. Nothing leaves the browser."
+    },
     "related": {
       "type": "array",
       "description": "Groups of related links (sections, chapters, other books, cases, study material); the viewer shows them in a References panel.",

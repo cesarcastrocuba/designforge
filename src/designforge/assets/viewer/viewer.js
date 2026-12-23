@@ -9,6 +9,9 @@
  * Section preview: when the manifest carries `sections`, "Read 6.2.2" and a References link with a
  * `section` open that section's text in a panel beside the stage, with a link to the book; every
  * other link opens in a new tab, so a viewer inside an iframe never loads a page into the frame.
+ * Progress: when the manifest names a `store`, the learned cards and the quiz answers are kept in the
+ * browser (localStorage key "designforge.viewer:" + store), keyed by each item's text, so they survive
+ * a reload; "Reset progress" forgets them. Nothing leaves the browser.
  * Icons: Bootstrap Icons 1.13.1 (MIT), see NOTICE.md.
  */
 (() => {
@@ -43,7 +46,7 @@
       read: "Read", result: "Result", scored: "You answered {right} of {total} right.", reread: "Sections to reread",
       allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result.",
       refs: "References", close: "Close", inSection: "In this section", openBook: "Open in the book",
-      edition: "Edition", preview: "Section preview"
+      edition: "Edition", preview: "Section preview", reset: "Reset progress"
     },
     es: {
       prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa",
@@ -55,7 +58,7 @@
       read: "Leer", result: "Resultado", scored: "Has acertado {right} de {total}.", reread: "Secciones para releer",
       allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado.",
       refs: "Referencias", close: "Cerrar", inSection: "En esta sección", openBook: "Abrir en el libro",
-      edition: "Edición", preview: "Vista previa de la sección"
+      edition: "Edición", preview: "Vista previa de la sección", reset: "Borrar el progreso"
     },
   };
   const MODES = new Set(["slides", "cards", "quiz"]);
@@ -65,6 +68,46 @@
   function icon(name, size) {
     const s = size || 20;
     return '<svg aria-hidden="true" focusable="false" width="' + s + '" height="' + s + '" viewBox="0 0 16 16" fill="currentColor">' + (ICONS[name] || "") + "</svg>";
+  }
+
+  // Progress kept in this browser for a manifest with a `store` name; null when there is none or
+  // storage is unavailable. Items are keyed by their own text, so a new edition keeps what still applies.
+  const STORE = "designforge.viewer:";
+  function memory(data) {
+    if (typeof data.store !== "string" || !data.store) return null;
+    const key = STORE + data.store;
+    try {
+      window.localStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
+    return {
+      read() {
+        try {
+          const value = JSON.parse(window.localStorage.getItem(key) || "{}");
+          return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+        } catch (error) {
+          return {};
+        }
+      },
+      write(value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+          /* Storage is full or refused: the progress stays in this page only. */
+        }
+      },
+      clear() {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (error) {
+          /* Nothing to forget. */
+        }
+      }
+    };
+  }
+  function itemKey(item) {
+    return String(item.question || item.front || "");
   }
 
   function node(tag, className, text) {
@@ -524,6 +567,24 @@
     const learned = new Set();
     let current = -1;
     let flipped = false;
+    const saved = memory(data);
+    if (saved) {
+      const known = new Set(Array.isArray(saved.read().learned) ? saved.read().learned : []);
+      items.forEach((item, i) => { if (known.has(itemKey(item))) learned.add(i); });
+    }
+    function save() {
+      if (!saved) return;
+      saved.write({ learned: [...learned].map((i) => itemKey(items[i])), total: items.length });
+    }
+    if (saved) {
+      const resetBtn = button("site-viewer-reset", "again", t.reset);
+      ui.tools.insertBefore(resetBtn, shuffleBtn.nextSibling);
+      resetBtn.addEventListener("click", () => {
+        learned.clear();
+        saved.clear();
+        show(current);
+      });
+    }
 
     function face(el, kind, text, label) {
       el.textContent = "";
@@ -564,6 +625,7 @@
     function know() {
       if (!flipped) return;
       learned.add(order[current]);
+      save();
       if (current < order.length - 1) show(current + 1);
       else show(current);
     }
@@ -572,6 +634,7 @@
       const index = order.splice(current, 1)[0];
       order.push(index);
       learned.delete(index);
+      save();
       show(Math.min(current, order.length - 1));
     }
     function shuffle() {
@@ -616,6 +679,25 @@
     ui.middle.appendChild(bar.el);
     const chosen = items.map(() => null);
     let current = -1;
+    const saved = memory(data);
+    if (saved) {
+      const answers = saved.read().answers || {};
+      items.forEach((item, i) => {
+        const k = answers[itemKey(item)];
+        if (Number.isInteger(k) && k >= 0 && k < (item.options || []).length) chosen[i] = k;
+      });
+    }
+    function save() {
+      if (!saved) return;
+      const before = saved.read().answers || {};
+      const answers = {};
+      Object.keys(before).forEach((key) => { answers[key] = before[key]; });
+      items.forEach((item, i) => {
+        if (chosen[i] === null) delete answers[itemKey(item)];
+        else answers[itemKey(item)] = chosen[i];
+      });
+      saved.write({ answers: answers, answered: answered(), right: score(), total: items.length });
+    }
 
     function score() {
       return chosen.reduce((sum, choice, i) => sum + (choice !== null && choice === items[i].answer ? 1 : 0), 0);
@@ -708,6 +790,7 @@
       restart.type = "button";
       restart.addEventListener("click", () => {
         chosen.fill(null);
+        save();
         show(0);
       });
       box.appendChild(restart);
@@ -736,6 +819,7 @@
     function choose(i, k) {
       if (chosen[i] !== null) return;
       chosen[i] = k;
+      save();
       buttons = renderQuestion(i);
       updateBar();
       const nextBtn = ui.next;
