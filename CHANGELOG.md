@@ -5,6 +5,16 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-23
+
+### Added
+
+- `designforge.social.podcast_cover()` and `python -m designforge.social --podcast`: a podcast's
+  3000 x 3000 cover (the square Apple Podcasts and Spotify ask for) from the theme's tokens and
+  Inter: the solid accent with the kicker, the title in white set as large as fits in three lines,
+  a subtitle, and a light foot with the author. Owner choice 2026-12-23 (style B of three mockups)
+  for MediaForge's podcast feeds. New look, no change to existing ones.
+
 ## [0.16.2] - 2026-12-22
 
 ### Changed

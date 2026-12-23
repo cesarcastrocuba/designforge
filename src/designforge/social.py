@@ -7,6 +7,10 @@ so the card carries no third-party asset. The cards are committed by the sites t
 module is how they are regenerated after a change of look (it replaces HandbookForge's
 ``scripts/generate_portal_og_image.py`` and DocForge's ``scripts/generate_social_images.py``).
 
+A podcast's cover (:func:`podcast_cover`) is the square counterpart for podcast apps: 3000 x 3000
+pixels, the theme's solid accent behind the kicker, the title in white Inter Bold, a subtitle and a
+light band at the foot with the author; it is drawn to be read at the small sizes podcast apps show.
+
 A book's card is richer (series kicker, title, summary, author, edition and licence) and is drawn
 by Typst, which Quarto bundles: :func:`typst_card` returns its source, and the book build compiles it
 with ``quarto typst compile --ppi 72 --font-path <Inter folder>`` (it replaces the copy in
@@ -32,6 +36,8 @@ from .design import load_tokens
 
 WIDTH, HEIGHT = 1200, 630
 MARGIN = 80
+COVER = 3000  # Apple Podcasts asks for a square of 1400 to 3000 pixels
+COVER_MARGIN = 240
 
 
 def social_card(title: str, lines: Sequence[str], *, url: str = "", theme: str | None = None) -> Any:
@@ -57,6 +63,84 @@ def social_card(title: str, lines: Sequence[str], *, url: str = "", theme: str |
     if url:
         draw.text((MARGIN, 520), url, font=small_font, fill=colour["accent"]["light"])
     return image
+
+
+def _wrap(draw: Any, words: Sequence[str], font: Any, width: int) -> list[str]:
+    lines: list[str] = []
+    for word in words:
+        trial = f"{lines[-1]} {word}" if lines else word
+        if lines and draw.textlength(trial, font=font) <= width:
+            lines[-1] = trial
+        else:
+            lines.append(word)
+    return lines
+
+
+def podcast_cover(
+    title: str, *, kicker: str = "", subtitle: str = "", author: str = "", theme: str | None = None
+) -> Any:
+    """A podcast's square cover as a Pillow ``Image`` (``COVER`` pixels a side).
+
+    The title is wrapped on words and set as large as fits in three lines above the foot;
+    ``kicker`` (shown in capitals above it), ``subtitle`` and ``author`` are optional.
+    """
+
+    from PIL import Image, ImageDraw, ImageFont
+
+    if not title.strip():
+        raise ValueError("a podcast cover needs a title")
+    colour = {name: value["light"] for name, value in load_tokens(theme=theme)["color"].items()}
+    fonts = Path(str(asset_dir("fonts/inter")))
+    size, margin, width = COVER, COVER_MARGIN, COVER - 2 * COVER_MARGIN
+    band = size - 560  # the light foot with the author
+    image = Image.new("RGB", (size, size), colour["accent_solid"])
+    draw = ImageDraw.Draw(image)
+    y = 330
+    if kicker:
+        draw.text(
+            (margin, y),
+            kicker.upper(),
+            font=ImageFont.truetype(fonts / "Inter-SemiBold.ttf", 110),
+            fill=colour["canvas"],
+        )
+    y = 640
+    for points in range(380, 159, -20):
+        title_font = ImageFont.truetype(fonts / "Inter-Bold.ttf", points)
+        lines = _wrap(draw, title.split(), title_font, width)
+        widest = max(draw.textlength(line, font=title_font) for line in lines)
+        gap = int(points * 1.16)
+        bottom = y + len(lines) * gap + 120 + 140 + 190  # rule and subtitle under the title
+        if len(lines) <= 3 and widest <= width and bottom <= band - 140:
+            break
+    for line in lines:
+        draw.text((margin, y), line, font=title_font, fill=colour["on_solid"])
+        y += gap
+    y += 120
+    draw.rectangle((margin, y, margin + 360, y + 30), fill=colour["canvas"])
+    if subtitle:
+        draw.text(
+            (margin, y + 140),
+            subtitle,
+            font=ImageFont.truetype(fonts / "Inter-Regular.ttf", 150),
+            fill=colour["canvas"],
+        )
+    draw.rectangle((0, band, size, size), fill=colour["canvas"])
+    if author:
+        draw.text(
+            (margin, size - 360),
+            author,
+            font=ImageFont.truetype(fonts / "Inter-SemiBold.ttf", 110),
+            fill=colour["text"],
+        )
+    return image
+
+
+def write_podcast_cover(output: Path, title: str, **options: str | None) -> Path:
+    """Draw the cover and save it as a PNG at ``output`` (``options`` as :func:`podcast_cover`)."""
+
+    output = Path(output)
+    podcast_cover(title, **options).save(output, format="PNG", optimize=True)  # type: ignore[arg-type]
+    return output
 
 
 def _typst_str(value: str) -> str:
@@ -119,11 +203,30 @@ def write_social_card(
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m designforge.social", description=__doc__.splitlines()[0])
     parser.add_argument("--title", required=True)
-    parser.add_argument("--line", action="append", required=True, help="a description line (one to three)")
+    parser.add_argument(
+        "--line", action="append", default=[], help="a description line (one to three)"
+    )
     parser.add_argument("--url", default="", help="the site's address, without https://")
+    parser.add_argument(
+        "--podcast", action="store_true", help="draw a square podcast cover instead of a card"
+    )
+    parser.add_argument("--kicker", default="", help="podcast cover: the line above the title")
+    parser.add_argument("--subtitle", default="", help="podcast cover: the line under the title")
+    parser.add_argument("--author", default="", help="podcast cover: the author at the foot")
     parser.add_argument("--theme", default=None, help="theme id (default: the default theme)")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args(argv)
+    if args.podcast:
+        options = {
+            "kicker": args.kicker,
+            "subtitle": args.subtitle,
+            "author": args.author,
+            "theme": args.theme,
+        }
+        print(write_podcast_cover(args.out, args.title, **options))
+        return 0
+    if not args.line:
+        parser.error("a social card needs --line")
     print(write_social_card(args.out, args.title, args.line, url=args.url, theme=args.theme))
     return 0
 
