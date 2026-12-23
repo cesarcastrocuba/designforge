@@ -5,6 +5,19 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
+### Added
+
+- Viewer spaced repetition and a review of the misses (`DF-DEC-016`): with a `store`, cards move
+  between Leitner boxes (0, 1, 3, 7, 16 and 35 days) and the ones due today come first; a finished
+  quiz offers *Review the ones I missed*. The viewer dispatches `designforge-viewer:progress` on every
+  change.
+
+### Fixed
+
+- A quiz mounted again (its review) replaces its key handler instead of adding a second one.
+
 ## [0.18.0] - 2026-12-23
 
 ### Added

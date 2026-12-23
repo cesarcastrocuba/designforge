@@ -234,6 +234,16 @@ def test_script_keeps_progress_only_in_the_browser() -> None:
     assert "fetch(" in js and js.count("fetch(") == 1  # only the manifest is fetched; progress is never sent
 
 
+def test_cards_follow_spaced_repetition_and_quiz_reviews_misses() -> None:
+    # DF-DEC-016: Leitner boxes for cards, a review of the missed questions, a progress event.
+    js = viewer.viewer_js()
+    assert "const INTERVALS = [0, 1, 3, 7, 16, 35];" in js
+    assert "Review the ones I missed" in js and "Repasar las que fallé" in js
+    assert "{n} due today" in js and "{n} para hoy" in js
+    assert '"designforge-viewer:progress"' in js
+    assert "viewerKeys" in js  # a quiz mounted again replaces its key handler
+
+
 TOUR = {
     "schema": "designforge.viewer/1",
     "mode": "tour",
