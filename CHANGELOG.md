@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-23
+
 ### Added
 
 - Viewer progress in the browser (`DF-DEC-015`): a `cards` or `quiz` manifest may name a `store`;
