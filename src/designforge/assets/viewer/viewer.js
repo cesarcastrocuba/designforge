@@ -441,8 +441,15 @@
     return match ? Number(match[1]) - 1 : 0;
   }
 
+  // A viewer writes its position into the address only once the reader has used a viewer, or
+  // when the address already names a viewer position: a link to a section of the page (#quiz)
+  // keeps its anchor, so the browser scrolls to it.
+  let hashArmed = false;
+  ["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, () => { hashArmed = true; }, { capture: true, once: true }));
   function setHash(hashName, index) {
-    if (hashName && history.replaceState) history.replaceState(null, "", "#" + hashName + "-" + (index + 1));
+    if (!hashName || !history.replaceState) return;
+    if (location.hash && !hashArmed && !/^#[a-z]+-\d+$/.test(location.hash)) return;
+    history.replaceState(null, "", "#" + hashName + "-" + (index + 1));
   }
 
   // Slides: an image each, with thumbnails and speaker notes.

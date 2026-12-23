@@ -17,6 +17,9 @@ use semantic versioning.
 ### Fixed
 
 - A quiz mounted again (its review) replaces its key handler instead of adding a second one.
+- A link to a section of a page with viewers (`study/ch01.html#quiz`) scrolls to it again: a viewer
+  no longer replaces such an anchor with its own position (`#step-1`) when it loads, only once the
+  reader uses a viewer.
 
 ## [0.18.0] - 2026-12-23
 
