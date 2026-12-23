@@ -232,3 +232,27 @@ def test_script_keeps_progress_only_in_the_browser() -> None:
     assert '"designforge.viewer:"' in js and "localStorage" in js
     assert "site-viewer-reset" in js and "Reset progress" in js and "Borrar el progreso" in js
     assert "fetch(" in js and js.count("fetch(") == 1  # only the manifest is fetched; progress is never sent
+
+
+TOUR = {
+    "schema": "designforge.viewer/1",
+    "mode": "tour",
+    "title": "Identity architecture: guided tour",
+    "store": "handbook-x/ch06/tour",
+    "items": [
+        {"kind": "Section 6.1", "title": "6.1 Identity Lifecycle", "paragraphs": ["**Definition.** Joiner, mover, leaver."],
+         "points": ["6.1.1 Joiners"], "cite": "6.1", "link": "https://example.org/book/chapters/ch06.html#sec-6-1"},
+        {"title": "Key takeaway", "paragraphs": ["Identity is the perimeter."]},
+    ],
+}
+
+
+def test_tour_mode_walks_through_steps() -> None:
+    assert viewer.manifest_problems(TOUR) == []
+    no_text = {**TOUR, "items": [{"title": "6.1"}]}
+    assert any(p.startswith("items/0") for p in viewer.manifest_problems(no_text))
+    html = viewer.viewer_markup(TOUR)
+    assert "<strong>6.1 Identity Lifecycle</strong>" in html and "<li>6.1.1 Joiners</li>" in html
+    js = viewer.viewer_js()
+    assert "mountTour" in js and "site-viewer-steps" in js and '"Recorrido guiado"' in js
+    assert ".site-viewer-step.is-seen" in viewer.viewer_css()

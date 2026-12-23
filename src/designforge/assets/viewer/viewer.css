@@ -146,7 +146,8 @@
 .site-viewer-fullscreen .site-viewer-main { justify-items: center; }
 /* Cards and quiz: text on the stage instead of an image. */
 .site-viewer-mode-cards .site-viewer-stage,
-.site-viewer-mode-quiz .site-viewer-stage {
+.site-viewer-mode-quiz .site-viewer-stage,
+.site-viewer-mode-tour .site-viewer-stage {
   aspect-ratio: auto;
   min-height: clamp(16rem, 42vh, 26rem);
   flex-direction: column;
@@ -210,6 +211,21 @@
 .site-viewer-know:not(:disabled) { background: var(--accent-solid); color: var(--on-solid); border-color: transparent; }
 .site-viewer-know:not(:disabled):hover { background: var(--accent-solid); color: var(--on-solid); }
 .site-viewer-card-source { flex-basis: 100%; text-align: center; min-height: 1.3rem; }
+/* Tour */
+.site-viewer-mode-tour .site-viewer-stage { justify-content: flex-start; }
+.site-viewer-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; }
+.site-viewer-step {
+  min-width: 2.25rem; height: 2.25rem; padding: 0 0.5rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.site-viewer-step.is-seen { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); border-color: transparent; }
+.site-viewer-step[aria-current="step"] { background: var(--accent-solid); color: var(--on-solid); border-color: transparent; }
+.site-viewer-step:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.site-viewer-tour-step { padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; border-top: 4px solid var(--accent-solid); }
+.site-viewer-tour-text { margin: 0; line-height: 1.6; }
+.site-viewer-tour-points { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; line-height: 1.5; }
+.site-viewer-mode-tour .site-viewer-stage.site-viewer-enter .site-viewer-tour-step { animation: site-viewer-in 0.22s ease-out; }
 /* Quiz */
 .site-viewer-question { width: min(44rem, 100%); display: flex; flex-direction: column; gap: 0.8rem; }
 .site-viewer-question-text { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.35; font-weight: 600; }
@@ -392,6 +408,7 @@
   .site-viewer-card-inner { transition: none; }
   .site-viewer-mode-cards .site-viewer-stage.site-viewer-enter .site-viewer-card,
   .site-viewer-mode-quiz .site-viewer-stage.site-viewer-enter .site-viewer-question { animation: none; }
+  .site-viewer-mode-tour .site-viewer-stage.site-viewer-enter .site-viewer-tour-step { animation: none; }
   .site-viewer-progress-fill { transition: none; }
 }
 @media print {

@@ -208,6 +208,12 @@ Two more modes show study material, with the same bar, keys and full screen:
   `1`-`6` or `A`-`F`; the answer is final and shows the right option and where to read more. After
   the last question the viewer shows the score and the sections to reread. Address `#question-N`.
 
+- `tour`: a guided walk through a chapter, one step at a time. Each item has `title` and
+  `paragraphs` (a list; `**bold**` and `*italic*` allowed), and may have `kind` (such as Section
+  12.1), `points` (short lines under the paragraphs), `cite` and `link`. A row of numbered steps
+  above the stage jumps to any step and marks the ones seen; the bar counts them. Address `#step-N`.
+  With a `store`, the steps seen and the last one open are kept.
+
 Any mode may carry `related`: groups (`title`, `links`) of links (`title`, `href`, optional `meta`
 such as "3 references") to the sections, chapters, other books, worked cases and study material
 around the document. The bar then shows a References button (bookmarks icon, key `R`) that opens

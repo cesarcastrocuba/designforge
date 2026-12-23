@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cesarcastrocuba.github.io/designforge/schemas/viewer.schema.json",
   "title": "DesignForge viewer manifest",
-  "description": "What the DesignForge viewer shows (DF-DEC-007): a document's items, in order. Mode `slides` shows images one at a time (a deck), `cards` flashcards to flip, `quiz` multiple-choice questions with a score.",
+  "description": "What the DesignForge viewer shows (DF-DEC-007): a document's items, in order. Mode `slides` shows images one at a time (a deck), `cards` flashcards to flip, `quiz` multiple-choice questions with a score, `tour` a guided walk through a chapter.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,9 +19,10 @@
       "enum": [
         "slides",
         "cards",
-        "quiz"
+        "quiz",
+        "tour"
       ],
-      "description": "How the items are shown: slides (an image each, a deck), cards (front and back) or quiz (question, options and answer). A book or a document with its own web page is linked there, not shown in the viewer."
+      "description": "How the items are shown: slides (an image each, a deck), cards (front and back), quiz (question, options and answer) or tour (a guided walk through a chapter, a step at a time). A book or a document with its own web page is linked there, not shown in the viewer."
     },
     "title": {
       "type": "string",
@@ -43,7 +44,7 @@
     "store": {
       "type": "string",
       "pattern": "^[A-Za-z0-9._/-]{1,200}$",
-      "description": "Optional name under which the viewer keeps the reader's progress in the browser (learned cards, quiz answers), so it survives a reload. Use one name per document and mode, for example <site>/<chapter>/quiz. Nothing leaves the browser."
+      "description": "Optional name under which the viewer keeps the reader's progress in the browser (learned cards, quiz answers, tour steps seen), so it survives a reload. Use one name per document and mode, for example <site>/<chapter>/quiz. Nothing leaves the browser."
     },
     "related": {
       "type": "array",
@@ -255,6 +256,22 @@
           "link": {
             "$ref": "#/$defs/url",
             "description": "Where to read more, such as the book's section."
+          },
+          "paragraphs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "tour: the step's paragraphs, **bold** and *italic* allowed."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "tour: short points listed under the paragraphs."
           }
         }
       }
@@ -327,6 +344,30 @@
                 "question",
                 "options",
                 "answer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "tour"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "items": {
+              "required": [
+                "title",
+                "paragraphs"
               ]
             }
           }

@@ -46,7 +46,8 @@
       read: "Read", result: "Result", scored: "You answered {right} of {total} right.", reread: "Sections to reread",
       allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result.",
       refs: "References", close: "Close", inSection: "In this section", openBook: "Open in the book",
-      edition: "Edition", preview: "Section preview", reset: "Reset progress"
+      edition: "Edition", preview: "Section preview", reset: "Reset progress",
+      step: "Step", tour: "Guided tour", seen: "seen", tourDone: "Every step seen", steps: "Steps"
     },
     es: {
       prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa",
@@ -58,10 +59,11 @@
       read: "Leer", result: "Resultado", scored: "Has acertado {right} de {total}.", reread: "Secciones para releer",
       allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado.",
       refs: "Referencias", close: "Cerrar", inSection: "En esta sección", openBook: "Abrir en el libro",
-      edition: "Edición", preview: "Vista previa de la sección", reset: "Borrar el progreso"
+      edition: "Edición", preview: "Vista previa de la sección", reset: "Borrar el progreso",
+      step: "Paso", tour: "Recorrido guiado", seen: "vistos", tourDone: "Todos los pasos vistos", steps: "Pasos"
     },
   };
-  const MODES = new Set(["slides", "cards", "quiz"]);
+  const MODES = new Set(["slides", "cards", "quiz", "tour"]);
   const LETTERS = "ABCDEF";
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -107,7 +109,7 @@
     };
   }
   function itemKey(item) {
-    return String(item.question || item.front || "");
+    return String(item.question || item.front || item.title || "");
   }
 
   function node(tag, className, text) {
@@ -187,7 +189,7 @@
     root.classList.add("site-viewer-ready", "site-viewer-mode-" + data.mode);
     root.setAttribute("tabindex", "0");
     root.setAttribute("role", "region");
-    root.setAttribute("aria-roledescription", data.mode === "slides" ? "carousel" : data.mode === "cards" ? t.cards : t.quiz);
+    root.setAttribute("aria-roledescription", data.mode === "slides" ? "carousel" : data.mode === "cards" ? t.cards : data.mode === "tour" ? t.tour : t.quiz);
     root.setAttribute("aria-label", String(data.title || t.thumbs));
 
     const main = node("div", "site-viewer-main");
@@ -841,12 +843,110 @@
     show(Math.min(hashIndex(hashName), items.length - 1));
   }
 
+  // Tour: a guided walk through a chapter, one step at a time, with a row of numbered steps; the
+  // steps seen and the last one open are kept when the manifest names a `store`.
+  function mountTour(root, data, base, single, t) {
+    const items = data.items;
+    const hashName = root.getAttribute("data-viewer-hash") || (single ? "step" : "");
+    const ui = shell(root, data, base, t);
+    const bar = progress(t);
+    ui.middle.appendChild(bar.el);
+    const saved = memory(data);
+    const seen = new Set();
+    let resume = 0;
+    if (saved) {
+      const state = saved.read();
+      const keys = new Set(Array.isArray(state.seen) ? state.seen : []);
+      items.forEach((item, i) => {
+        if (keys.has(itemKey(item))) seen.add(i);
+        if (state.at && itemKey(item) === state.at) resume = i;
+      });
+      const resetBtn = button("site-viewer-reset", "again", t.reset);
+      ui.tools.insertBefore(resetBtn, ui.tools.firstChild);
+      resetBtn.addEventListener("click", () => {
+        seen.clear();
+        saved.clear();
+        current = -1;
+        show(0);
+      });
+    }
+    const steps = node("ol", "site-viewer-steps");
+    steps.setAttribute("aria-label", t.steps);
+    const stepButtons = items.map((item, i) => {
+      const li = node("li");
+      const b = node("button", "site-viewer-step", String(i + 1));
+      b.type = "button";
+      b.title = String(item.title || t.step + " " + (i + 1));
+      b.setAttribute("aria-label", t.step + " " + (i + 1) + ": " + String(item.title || ""));
+      b.addEventListener("click", () => show(i));
+      li.appendChild(b);
+      steps.appendChild(li);
+      return b;
+    });
+    const panel = node("div", "site-viewer-question site-viewer-tour-step");
+    ui.stage.append(steps, panel);
+
+    let current = -1;
+    function render(item, i) {
+      panel.textContent = "";
+      panel.appendChild(node("span", "site-viewer-kind", item.kind ? String(item.kind) : t.step + " " + (i + 1)));
+      panel.appendChild(node("p", "site-viewer-question-text", String(item.title || "")));
+      (Array.isArray(item.paragraphs) ? item.paragraphs : []).forEach((para) => {
+        panel.appendChild(inline(node("p", "site-viewer-tour-text"), String(para)));
+      });
+      const points = Array.isArray(item.points) ? item.points : [];
+      if (points.length) {
+        const list = node("ul", "site-viewer-tour-points");
+        points.forEach((point) => list.appendChild(inline(node("li"), String(point))));
+        panel.appendChild(list);
+      }
+      const src = source(item, base, t);
+      if (src) {
+        const foot = node("p", "site-viewer-feedback");
+        foot.appendChild(src);
+        panel.appendChild(foot);
+      }
+    }
+    function show(index) {
+      const i = Math.max(0, Math.min(items.length - 1, index));
+      current = i;
+      seen.add(i);
+      render(items[i], i);
+      stepButtons.forEach((b, k) => {
+        b.classList.toggle("is-seen", seen.has(k));
+        b.setAttribute("aria-current", k === i ? "step" : "false");
+      });
+      ui.counter.textContent = (i + 1) + " / " + items.length;
+      ui.prev.disabled = i === 0;
+      ui.next.disabled = i === items.length - 1;
+      bar.set(seen.size, items.length, seen.size === items.length ? t.tourDone : seen.size + " / " + items.length + " " + t.seen);
+      if (saved) saved.write({ seen: [...seen].map((k) => itemKey(items[k])), at: itemKey(items[i]), total: items.length });
+      ui.animate();
+      setHash(hashName, i);
+    }
+
+    ui.prev.addEventListener("click", () => show(current - 1));
+    ui.next.addEventListener("click", () => show(current + 1));
+    bindKeys(root, single, (key) => {
+      if (key === "ArrowRight" || key === "PageDown") show(current + 1);
+      else if (key === "ArrowLeft" || key === "PageUp") show(current - 1);
+      else if (key === "Home") show(0);
+      else if (key === "End") show(items.length - 1);
+      else return false;
+      return true;
+    }, ui);
+    bindSwipe(ui.stage, (step) => show(current + step));
+    const fromHash = hashIndex(hashName);
+    show(fromHash > 0 ? fromHash : resume);
+  }
+
   function mount(root, data, base, single) {
     const items = Array.isArray(data.items) ? data.items : [];
     if (!MODES.has(data.mode) || !items.length) throw new Error("unsupported manifest");
     const lang = String(data.language || document.documentElement.lang || "en").slice(0, 2);
     const t = LABELS[lang] || LABELS.en;
     if (data.mode === "cards") mountCards(root, data, base, single, t);
+    else if (data.mode === "tour") mountTour(root, data, base, single, t);
     else if (data.mode === "quiz") mountQuiz(root, data, base, single, t);
     else mountSlides(root, data, base, single, t);
   }

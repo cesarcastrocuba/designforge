@@ -11,6 +11,9 @@ use semantic versioning.
   the learned cards and the quiz answers are kept in `localStorage` under that name and survive a
   reload. *Reset progress* (cards) and *Start again* (quiz) forget them. Nothing is sent anywhere.
   Manifests without `store` behave as before.
+- Viewer mode `tour`: a guided walk through a chapter, one step (title, paragraphs, points, source)
+  at a time, with a row of numbered steps that marks the ones seen. The schema adds `paragraphs`
+  and `points` to items.
 
 ## [0.17.0] - 2026-12-23
 
