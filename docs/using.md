@@ -146,6 +146,11 @@ site recolour its sidebar, turn a page's title into the hero and add its last to
   A book's richer card (series kicker, title, summary, author, edition, licence) is
   `designforge.social.typst_card(...)`: Typst source the book build compiles with Quarto's Typst at
   every edition, so it needs no Pillow.
+- **Podcast cover**: `python -m designforge.social --podcast --title ... --kicker ... --subtitle ...
+  --author ... --out cover.png` (or `designforge.social.podcast_cover(...)`) draws a 3000 x 3000
+  square for podcast apps: the theme's solid accent with the kicker, the title in white set as
+  large as fits in three lines, a subtitle, and a light foot with the author. MediaForge draws one
+  per podcast feed.
 - **Web fonts**: `python scripts/subset_web_fonts.py` regenerates the WOFF2 subsets from the
   committed TTF files.
 
