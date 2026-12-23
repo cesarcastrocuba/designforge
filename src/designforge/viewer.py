@@ -3,7 +3,8 @@
 A forge writes a *viewer manifest* (``schemas/viewer.schema.json``): the document's title, its
 items in order and the files to download. The mode says what an item is: ``slides`` (an image
 each, with its words and notes), ``cards`` (a flashcard's front and back) or ``quiz`` (a question,
-its options and the right answer). Cards and questions may cite and link their source. The viewer's
+its options and the right answer) or ``tour`` (a guided walk: a step's title, paragraphs and points).
+Cards, questions and steps may cite and link their source. The viewer's
 script and stylesheet (``assets/viewer/``) draw it with the theme's look and both schemes:
 
     from designforge import viewer
@@ -28,8 +29,8 @@ from .assets import asset_text
 from .themes import load_theme, use_theme
 
 SCHEMA_ID = "designforge.viewer/1"
-MODES = ("slides", "cards", "quiz")
-HASH_NAMES = {"slides": "slide", "cards": "card", "quiz": "question"}
+MODES = ("slides", "cards", "quiz", "tour")
+HASH_NAMES = {"slides": "slide", "cards": "card", "quiz": "question", "tour": "step"}
 
 
 @cache
@@ -100,6 +101,11 @@ def _fallback(manifest: dict[str, Any]) -> str:
             parts.append(f'<li><img src="{escape(item["image"])}" alt="{alt}" loading="lazy" style="max-width:100%"></li>')
         elif mode == "cards":
             parts.append(f"<li><strong>{escape(item['front'])}</strong><br>{escape(item['back'])}</li>")
+        elif mode == "tour":
+            paragraphs = "".join(f"<p>{escape(p)}</p>" for p in item.get("paragraphs", []))
+            points = "".join(f"<li>{escape(p)}</li>" for p in item.get("points", []))
+            parts.append(f"<li><strong>{escape(item['title'])}</strong>{paragraphs}"
+                         + (f"<ul>{points}</ul>" if points else "") + "</li>")
         else:
             options = "".join(f"<li>{escape(option)}</li>" for option in item["options"])
             right = escape(item["options"][item["answer"]])

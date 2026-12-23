@@ -217,3 +217,42 @@ def test_script_previews_sections_and_opens_other_links_in_a_new_tab() -> None:
     assert "site-viewer-exit" in js
     css = viewer.viewer_css()
     assert ".site-viewer-fullscreen .site-viewer-exit { display: inline-flex; }" in css
+
+
+def test_progress_store_is_an_optional_name() -> None:
+    # DF-DEC-013: cards and quiz keep their progress in the browser under the manifest's `store`.
+    assert viewer.manifest_problems({**QUIZ, "store": "handbook-x/ch06/quiz"}) == []
+    assert viewer.manifest_problems({**CARDS, "store": "handbook-x/ch06/cards"}) == []
+    for bad in ("", "a b", "<script>"):
+        assert any(p.startswith("store") for p in viewer.manifest_problems({**QUIZ, "store": bad})), bad
+
+
+def test_script_keeps_progress_only_in_the_browser() -> None:
+    js = viewer.viewer_js()
+    assert '"designforge.viewer:"' in js and "localStorage" in js
+    assert "site-viewer-reset" in js and "Reset progress" in js and "Borrar el progreso" in js
+    assert "fetch(" in js and js.count("fetch(") == 1  # only the manifest is fetched; progress is never sent
+
+
+TOUR = {
+    "schema": "designforge.viewer/1",
+    "mode": "tour",
+    "title": "Identity architecture: guided tour",
+    "store": "handbook-x/ch06/tour",
+    "items": [
+        {"kind": "Section 6.1", "title": "6.1 Identity Lifecycle", "paragraphs": ["**Definition.** Joiner, mover, leaver."],
+         "points": ["6.1.1 Joiners"], "cite": "6.1", "link": "https://example.org/book/chapters/ch06.html#sec-6-1"},
+        {"title": "Key takeaway", "paragraphs": ["Identity is the perimeter."]},
+    ],
+}
+
+
+def test_tour_mode_walks_through_steps() -> None:
+    assert viewer.manifest_problems(TOUR) == []
+    no_text = {**TOUR, "items": [{"title": "6.1"}]}
+    assert any(p.startswith("items/0") for p in viewer.manifest_problems(no_text))
+    html = viewer.viewer_markup(TOUR)
+    assert "<strong>6.1 Identity Lifecycle</strong>" in html and "<li>6.1.1 Joiners</li>" in html
+    js = viewer.viewer_js()
+    assert "mountTour" in js and "site-viewer-steps" in js and '"Recorrido guiado"' in js
+    assert ".site-viewer-step.is-seen" in viewer.viewer_css()

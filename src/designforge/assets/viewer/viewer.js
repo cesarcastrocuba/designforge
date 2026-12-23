@@ -9,6 +9,9 @@
  * Section preview: when the manifest carries `sections`, "Read 6.2.2" and a References link with a
  * `section` open that section's text in a panel beside the stage, with a link to the book; every
  * other link opens in a new tab, so a viewer inside an iframe never loads a page into the frame.
+ * Progress: when the manifest names a `store`, the learned cards and the quiz answers are kept in the
+ * browser (localStorage key "designforge.viewer:" + store), keyed by each item's text, so they survive
+ * a reload; "Reset progress" forgets them. Nothing leaves the browser.
  * Icons: Bootstrap Icons 1.13.1 (MIT), see NOTICE.md.
  */
 (() => {
@@ -43,7 +46,8 @@
       read: "Read", result: "Result", scored: "You answered {right} of {total} right.", reread: "Sections to reread",
       allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result.",
       refs: "References", close: "Close", inSection: "In this section", openBook: "Open in the book",
-      edition: "Edition", preview: "Section preview"
+      edition: "Edition", preview: "Section preview", reset: "Reset progress",
+      step: "Step", tour: "Guided tour", seen: "seen", tourDone: "Every step seen", steps: "Steps"
     },
     es: {
       prev: "Anterior", next: "Siguiente", notes: "Notas del orador", full: "Pantalla completa", exit: "Salir de pantalla completa",
@@ -55,16 +59,57 @@
       read: "Leer", result: "Resultado", scored: "Has acertado {right} de {total}.", reread: "Secciones para releer",
       allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado.",
       refs: "Referencias", close: "Cerrar", inSection: "En esta sección", openBook: "Abrir en el libro",
-      edition: "Edición", preview: "Vista previa de la sección"
+      edition: "Edición", preview: "Vista previa de la sección", reset: "Borrar el progreso",
+      step: "Paso", tour: "Recorrido guiado", seen: "vistos", tourDone: "Todos los pasos vistos", steps: "Pasos"
     },
   };
-  const MODES = new Set(["slides", "cards", "quiz"]);
+  const MODES = new Set(["slides", "cards", "quiz", "tour"]);
   const LETTERS = "ABCDEF";
   const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function icon(name, size) {
     const s = size || 20;
     return '<svg aria-hidden="true" focusable="false" width="' + s + '" height="' + s + '" viewBox="0 0 16 16" fill="currentColor">' + (ICONS[name] || "") + "</svg>";
+  }
+
+  // Progress kept in this browser for a manifest with a `store` name; null when there is none or
+  // storage is unavailable. Items are keyed by their own text, so a new edition keeps what still applies.
+  const STORE = "designforge.viewer:";
+  function memory(data) {
+    if (typeof data.store !== "string" || !data.store) return null;
+    const key = STORE + data.store;
+    try {
+      window.localStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
+    return {
+      read() {
+        try {
+          const value = JSON.parse(window.localStorage.getItem(key) || "{}");
+          return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+        } catch (error) {
+          return {};
+        }
+      },
+      write(value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+          /* Storage is full or refused: the progress stays in this page only. */
+        }
+      },
+      clear() {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (error) {
+          /* Nothing to forget. */
+        }
+      }
+    };
+  }
+  function itemKey(item) {
+    return String(item.question || item.front || item.title || "");
   }
 
   function node(tag, className, text) {
@@ -144,7 +189,7 @@
     root.classList.add("site-viewer-ready", "site-viewer-mode-" + data.mode);
     root.setAttribute("tabindex", "0");
     root.setAttribute("role", "region");
-    root.setAttribute("aria-roledescription", data.mode === "slides" ? "carousel" : data.mode === "cards" ? t.cards : t.quiz);
+    root.setAttribute("aria-roledescription", data.mode === "slides" ? "carousel" : data.mode === "cards" ? t.cards : data.mode === "tour" ? t.tour : t.quiz);
     root.setAttribute("aria-label", String(data.title || t.thumbs));
 
     const main = node("div", "site-viewer-main");
@@ -524,6 +569,24 @@
     const learned = new Set();
     let current = -1;
     let flipped = false;
+    const saved = memory(data);
+    if (saved) {
+      const known = new Set(Array.isArray(saved.read().learned) ? saved.read().learned : []);
+      items.forEach((item, i) => { if (known.has(itemKey(item))) learned.add(i); });
+    }
+    function save() {
+      if (!saved) return;
+      saved.write({ learned: [...learned].map((i) => itemKey(items[i])), total: items.length });
+    }
+    if (saved) {
+      const resetBtn = button("site-viewer-reset", "again", t.reset);
+      ui.tools.insertBefore(resetBtn, shuffleBtn.nextSibling);
+      resetBtn.addEventListener("click", () => {
+        learned.clear();
+        saved.clear();
+        show(current);
+      });
+    }
 
     function face(el, kind, text, label) {
       el.textContent = "";
@@ -564,6 +627,7 @@
     function know() {
       if (!flipped) return;
       learned.add(order[current]);
+      save();
       if (current < order.length - 1) show(current + 1);
       else show(current);
     }
@@ -572,6 +636,7 @@
       const index = order.splice(current, 1)[0];
       order.push(index);
       learned.delete(index);
+      save();
       show(Math.min(current, order.length - 1));
     }
     function shuffle() {
@@ -616,6 +681,25 @@
     ui.middle.appendChild(bar.el);
     const chosen = items.map(() => null);
     let current = -1;
+    const saved = memory(data);
+    if (saved) {
+      const answers = saved.read().answers || {};
+      items.forEach((item, i) => {
+        const k = answers[itemKey(item)];
+        if (Number.isInteger(k) && k >= 0 && k < (item.options || []).length) chosen[i] = k;
+      });
+    }
+    function save() {
+      if (!saved) return;
+      const before = saved.read().answers || {};
+      const answers = {};
+      Object.keys(before).forEach((key) => { answers[key] = before[key]; });
+      items.forEach((item, i) => {
+        if (chosen[i] === null) delete answers[itemKey(item)];
+        else answers[itemKey(item)] = chosen[i];
+      });
+      saved.write({ answers: answers, answered: answered(), right: score(), total: items.length });
+    }
 
     function score() {
       return chosen.reduce((sum, choice, i) => sum + (choice !== null && choice === items[i].answer ? 1 : 0), 0);
@@ -708,6 +792,7 @@
       restart.type = "button";
       restart.addEventListener("click", () => {
         chosen.fill(null);
+        save();
         show(0);
       });
       box.appendChild(restart);
@@ -736,6 +821,7 @@
     function choose(i, k) {
       if (chosen[i] !== null) return;
       chosen[i] = k;
+      save();
       buttons = renderQuestion(i);
       updateBar();
       const nextBtn = ui.next;
@@ -757,12 +843,110 @@
     show(Math.min(hashIndex(hashName), items.length - 1));
   }
 
+  // Tour: a guided walk through a chapter, one step at a time, with a row of numbered steps; the
+  // steps seen and the last one open are kept when the manifest names a `store`.
+  function mountTour(root, data, base, single, t) {
+    const items = data.items;
+    const hashName = root.getAttribute("data-viewer-hash") || (single ? "step" : "");
+    const ui = shell(root, data, base, t);
+    const bar = progress(t);
+    ui.middle.appendChild(bar.el);
+    const saved = memory(data);
+    const seen = new Set();
+    let resume = 0;
+    if (saved) {
+      const state = saved.read();
+      const keys = new Set(Array.isArray(state.seen) ? state.seen : []);
+      items.forEach((item, i) => {
+        if (keys.has(itemKey(item))) seen.add(i);
+        if (state.at && itemKey(item) === state.at) resume = i;
+      });
+      const resetBtn = button("site-viewer-reset", "again", t.reset);
+      ui.tools.insertBefore(resetBtn, ui.tools.firstChild);
+      resetBtn.addEventListener("click", () => {
+        seen.clear();
+        saved.clear();
+        current = -1;
+        show(0);
+      });
+    }
+    const steps = node("ol", "site-viewer-steps");
+    steps.setAttribute("aria-label", t.steps);
+    const stepButtons = items.map((item, i) => {
+      const li = node("li");
+      const b = node("button", "site-viewer-step", String(i + 1));
+      b.type = "button";
+      b.title = String(item.title || t.step + " " + (i + 1));
+      b.setAttribute("aria-label", t.step + " " + (i + 1) + ": " + String(item.title || ""));
+      b.addEventListener("click", () => show(i));
+      li.appendChild(b);
+      steps.appendChild(li);
+      return b;
+    });
+    const panel = node("div", "site-viewer-question site-viewer-tour-step");
+    ui.stage.append(steps, panel);
+
+    let current = -1;
+    function render(item, i) {
+      panel.textContent = "";
+      panel.appendChild(node("span", "site-viewer-kind", item.kind ? String(item.kind) : t.step + " " + (i + 1)));
+      panel.appendChild(node("p", "site-viewer-question-text", String(item.title || "")));
+      (Array.isArray(item.paragraphs) ? item.paragraphs : []).forEach((para) => {
+        panel.appendChild(inline(node("p", "site-viewer-tour-text"), String(para)));
+      });
+      const points = Array.isArray(item.points) ? item.points : [];
+      if (points.length) {
+        const list = node("ul", "site-viewer-tour-points");
+        points.forEach((point) => list.appendChild(inline(node("li"), String(point))));
+        panel.appendChild(list);
+      }
+      const src = source(item, base, t);
+      if (src) {
+        const foot = node("p", "site-viewer-feedback");
+        foot.appendChild(src);
+        panel.appendChild(foot);
+      }
+    }
+    function show(index) {
+      const i = Math.max(0, Math.min(items.length - 1, index));
+      current = i;
+      seen.add(i);
+      render(items[i], i);
+      stepButtons.forEach((b, k) => {
+        b.classList.toggle("is-seen", seen.has(k));
+        b.setAttribute("aria-current", k === i ? "step" : "false");
+      });
+      ui.counter.textContent = (i + 1) + " / " + items.length;
+      ui.prev.disabled = i === 0;
+      ui.next.disabled = i === items.length - 1;
+      bar.set(seen.size, items.length, seen.size === items.length ? t.tourDone : seen.size + " / " + items.length + " " + t.seen);
+      if (saved) saved.write({ seen: [...seen].map((k) => itemKey(items[k])), at: itemKey(items[i]), total: items.length });
+      ui.animate();
+      setHash(hashName, i);
+    }
+
+    ui.prev.addEventListener("click", () => show(current - 1));
+    ui.next.addEventListener("click", () => show(current + 1));
+    bindKeys(root, single, (key) => {
+      if (key === "ArrowRight" || key === "PageDown") show(current + 1);
+      else if (key === "ArrowLeft" || key === "PageUp") show(current - 1);
+      else if (key === "Home") show(0);
+      else if (key === "End") show(items.length - 1);
+      else return false;
+      return true;
+    }, ui);
+    bindSwipe(ui.stage, (step) => show(current + step));
+    const fromHash = hashIndex(hashName);
+    show(fromHash > 0 ? fromHash : resume);
+  }
+
   function mount(root, data, base, single) {
     const items = Array.isArray(data.items) ? data.items : [];
     if (!MODES.has(data.mode) || !items.length) throw new Error("unsupported manifest");
     const lang = String(data.language || document.documentElement.lang || "en").slice(0, 2);
     const t = LABELS[lang] || LABELS.en;
     if (data.mode === "cards") mountCards(root, data, base, single, t);
+    else if (data.mode === "tour") mountTour(root, data, base, single, t);
     else if (data.mode === "quiz") mountQuiz(root, data, base, single, t);
     else mountSlides(root, data, base, single, t);
   }

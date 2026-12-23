@@ -208,6 +208,12 @@ Two more modes show study material, with the same bar, keys and full screen:
   `1`-`6` or `A`-`F`; the answer is final and shows the right option and where to read more. After
   the last question the viewer shows the score and the sections to reread. Address `#question-N`.
 
+- `tour`: a guided walk through a chapter, one step at a time. Each item has `title` and
+  `paragraphs` (a list; `**bold**` and `*italic*` allowed), and may have `kind` (such as Section
+  12.1), `points` (short lines under the paragraphs), `cite` and `link`. A row of numbered steps
+  above the stage jumps to any step and marks the ones seen; the bar counts them. Address `#step-N`.
+  With a `store`, the steps seen and the last one open are kept.
+
 Any mode may carry `related`: groups (`title`, `links`) of links (`title`, `href`, optional `meta`
 such as "3 references") to the sections, chapters, other books, worked cases and study material
 around the document. The bar then shows a References button (bookmarks icon, key `R`) that opens
@@ -232,6 +238,13 @@ above the chapter and section, the section's opening paragraphs, its subsections
 the book* button. `Esc` or × closes it. Every other link opens in a new tab, so a viewer embedded in
 an iframe never loads a page into its frame. In full screen, an *Exit full screen* button sits in
 the top corner beside `Esc` and the bar's button.
+
+A `cards` or `quiz` manifest may name a `store` (letters, digits, `.`, `_`, `/` and `-`), such as
+`handbook-x/ch06/quiz` (`DF-DEC-015`, proposed). The viewer then keeps the reader's progress in the browser's
+`localStorage`, under `designforge.viewer:` and that name: the cards marked *I know it* and each
+quiz answer, keyed by the card's front or the question's text, so a reload or a new edition keeps
+what still applies. The quiz's *Start again* and the cards' *Reset progress* button forget it.
+Nothing is sent anywhere. Use one name per document and mode.
 
 Without scripts, cards and questions show as a plain list with their answers, and the related links
 as lists under their group titles.
