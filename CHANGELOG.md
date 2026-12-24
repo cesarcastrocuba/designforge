@@ -5,6 +5,15 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-24
+
+### Added
+
+- `viewer.icon(name)`: one of the viewer's icons as inline SVG, so a page that draws its own control
+  bar beside a viewer (HandbookForge's mind map) shows the same glyphs. New icons: zoom in, zoom out,
+  fit, branches, search, and CSV, SVG, Markdown and text files for downloads (`format` `csv`, `svg`,
+  `md`, `txt` now show their file type; Bootstrap Icons 1.13.1, MIT).
+
 ## [0.19.0] - 2026-12-23
 
 ### Added
