@@ -198,6 +198,26 @@ class BookChromeTests(unittest.TestCase):
         self.assertIn('<a href="https://github.com/x/y"><i class="bi bi-github" aria-hidden="true"></i>'
                       '<span>Source</span></a>', sidebar)
 
+    def test_a_practice_section_counts_pages_but_stays_out_of_the_reading_progress(self):
+        practice = ('<li class="sidebar-item sidebar-item-section"><div class="sidebar-item-container">'
+                    '<button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" '
+                    'data-bs-toggle="collapse" data-bs-target="#s2"><span class="menu-text" id="s2-label">Study this book</span><i class="bi bi-chevron-right" aria-hidden="true"></i>'
+                    '</button></div><ul class="collapse list-unstyled sidebar-section depth1">'
+                    '<li class="sidebar-item"><div class="sidebar-item-container"><a href="./study.html" '
+                    'class="sidebar-item-text sidebar-link"><span class="menu-text">Overview</span></a></div></li>'
+                    '<li class="sidebar-item"><div class="sidebar-item-container"><a href="./study-exam.html" '
+                    'class="sidebar-item-text sidebar-link"><span class="menu-text">Final exam</span></a></div></li></ul></li>')
+        page = BOOK_PAGE.replace("</ul></li>\n</ul></div></nav>", "</ul></li>\n" + practice + "</ul></div></nav>", 1)
+        html = site_chrome.apply_book_chrome(page, practice=("Study this book",))
+        sidebar = html[html.find('<nav id="quarto-sidebar"'):html.find("<main")]
+        self.assertIn('class="handbook-nav-count" aria-hidden="true">2</span>', sidebar)
+        self.assertIn('class="handbook-nav-practice sidebar-item-text sidebar-link"', sidebar)
+        self.assertEqual(sidebar.count('class="handbook-nav-dot"'), 2)
+        self.assertIn('class="handbook-nav-progress-count" aria-hidden="true">0 / 2</span>', sidebar)
+        # Without the option the section reads as chapters, as before.
+        plain = site_chrome.apply_book_chrome(page)
+        self.assertIn('class="handbook-nav-progress-count" aria-hidden="true">0 / 4</span>', plain)
+
     def test_the_desktop_navbar_gets_icons_and_one_repository_link(self):
         header = self.html[self.html.find('<header id="quarto-header"'):self.html.find('</header>')]
         self.assertIn('<i class="bi bi-house" aria-hidden="true"></i><span class="menu-text">Handbook Hub', header)

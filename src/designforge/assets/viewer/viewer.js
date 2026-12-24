@@ -47,6 +47,7 @@
       allRight: "Every answer right: nothing to reread.", again2: "Start again", unanswered: "Answer every question to see the result.",
       refs: "References", close: "Close", inSection: "In this section", openBook: "Open in the book",
       edition: "Edition", preview: "Section preview", reset: "Reset progress",
+      due: "{n} due today", missed: "Review the ones I missed",
       step: "Step", tour: "Guided tour", seen: "seen", tourDone: "Every step seen", steps: "Steps"
     },
     es: {
@@ -60,6 +61,7 @@
       allRight: "Todas correctas: nada que releer.", again2: "Empezar de nuevo", unanswered: "Responde todas las preguntas para ver el resultado.",
       refs: "Referencias", close: "Cerrar", inSection: "En esta sección", openBook: "Abrir en el libro",
       edition: "Edición", preview: "Vista previa de la sección", reset: "Borrar el progreso",
+      due: "{n} para hoy", missed: "Repasar las que fallé",
       step: "Paso", tour: "Recorrido guiado", seen: "vistos", tourDone: "Todos los pasos vistos", steps: "Pasos"
     },
   };
@@ -111,6 +113,13 @@
   function itemKey(item) {
     return String(item.question || item.front || item.title || "");
   }
+  // Tells the page what changed, so it can show progress beside the viewer (DF-DEC-015).
+  function announce(root, detail) {
+    root.dispatchEvent(new CustomEvent("designforge-viewer:progress", { bubbles: true, detail: detail }));
+  }
+  // Spaced repetition: a card known again moves up a box and comes back after more days.
+  const INTERVALS = [0, 1, 3, 7, 16, 35];
+  const today = () => Math.floor(Date.now() / 86400000);
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -409,8 +418,11 @@
         event.preventDefault();
       }
     }
-    if (single) document.addEventListener("keydown", onKey);
-    else root.addEventListener("keydown", onKey);
+    // A viewer mounted again (a quiz review) replaces its keys instead of adding a second handler.
+    if (root.viewerKeys) root.viewerKeys.target.removeEventListener("keydown", root.viewerKeys.handler);
+    const target = single ? document : root;
+    target.addEventListener("keydown", onKey);
+    root.viewerKeys = { target: target, handler: onKey };
   }
 
   function bindSwipe(stage, go) {
@@ -429,8 +441,15 @@
     return match ? Number(match[1]) - 1 : 0;
   }
 
+  // A viewer writes its position into the address only once the reader has used a viewer, or
+  // when the address already names a viewer position: a link to a section of the page (#quiz)
+  // keeps its anchor, so the browser scrolls to it.
+  let hashArmed = false;
+  ["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, () => { hashArmed = true; }, { capture: true, once: true }));
   function setHash(hashName, index) {
-    if (hashName && history.replaceState) history.replaceState(null, "", "#" + hashName + "-" + (index + 1));
+    if (!hashName || !history.replaceState) return;
+    if (location.hash && !hashArmed && !/^#[a-z]+-\d+$/.test(location.hash)) return;
+    history.replaceState(null, "", "#" + hashName + "-" + (index + 1));
   }
 
   // Slides: an image each, with thumbnails and speaker notes.
@@ -570,19 +589,44 @@
     let current = -1;
     let flipped = false;
     const saved = memory(data);
+    let boxes = {};
     if (saved) {
-      const known = new Set(Array.isArray(saved.read().learned) ? saved.read().learned : []);
+      const state = saved.read();
+      boxes = state.boxes && typeof state.boxes === "object" ? state.boxes : {};
+      const known = new Set(Array.isArray(state.learned) ? state.learned : []);
       items.forEach((item, i) => { if (known.has(itemKey(item))) learned.add(i); });
+      // Cards due today first (oldest first), then cards never seen, then the ones not due yet.
+      const rank = (i) => {
+        const b = boxes[itemKey(items[i])];
+        if (!b) return [1, 0];
+        return b.due <= today() ? [0, b.due] : [2, b.due];
+      };
+      order.sort((a, b) => { const x = rank(a), y = rank(b); return x[0] - y[0] || x[1] - y[1] || a - b; });
+    }
+    function dueCount() {
+      return items.filter((item) => { const b = boxes[itemKey(item)]; return b && b.due <= today(); }).length;
+    }
+    function label() {
+      let text = learned.size + " / " + items.length + " " + t.learned;
+      if (saved && dueCount()) text += " \u00b7 " + t.due.replace("{n}", dueCount());
+      return text;
     }
     function save() {
+      announce(root, { mode: "cards", learned: learned.size, total: items.length, due: dueCount() });
       if (!saved) return;
-      saved.write({ learned: [...learned].map((i) => itemKey(items[i])), total: items.length });
+      saved.write({ learned: [...learned].map((i) => itemKey(items[i])), total: items.length, boxes: boxes });
+    }
+    function schedule(index, knew) {
+      const key = itemKey(items[index]);
+      const box = knew ? Math.min(((boxes[key] || {}).box || 0) + 1, INTERVALS.length - 1) : 0;
+      boxes[key] = { box: box, due: today() + INTERVALS[box] };
     }
     if (saved) {
       const resetBtn = button("site-viewer-reset", "again", t.reset);
       ui.tools.insertBefore(resetBtn, shuffleBtn.nextSibling);
       resetBtn.addEventListener("click", () => {
         learned.clear();
+        boxes = {};
         saved.clear();
         show(current);
       });
@@ -618,7 +662,7 @@
       ui.counter.textContent = (p + 1) + " / " + order.length;
       ui.prev.disabled = p === 0;
       ui.next.disabled = p === order.length - 1;
-      bar.set(learned.size, items.length, learned.size + " / " + items.length + " " + t.learned);
+      bar.set(learned.size, items.length, label());
       ui.animate();
       setHash(hashName, p);
     }
@@ -627,6 +671,7 @@
     function know() {
       if (!flipped) return;
       learned.add(order[current]);
+      schedule(order[current], true);
       save();
       if (current < order.length - 1) show(current + 1);
       else show(current);
@@ -636,6 +681,7 @@
       const index = order.splice(current, 1)[0];
       order.push(index);
       learned.delete(index);
+      schedule(index, false);
       save();
       show(Math.min(current, order.length - 1));
     }
@@ -673,7 +719,7 @@
   }
 
   // Quiz: one question at a time; an answer is final, shows the right option and where to read more.
-  function mountQuiz(root, data, base, single, t) {
+  function mountQuiz(root, data, base, single, t, reviewing) {
     const items = data.items;
     const hashName = root.getAttribute("data-viewer-hash") || (single ? "question" : "");
     const ui = shell(root, data, base, t);
@@ -682,7 +728,7 @@
     const chosen = items.map(() => null);
     let current = -1;
     const saved = memory(data);
-    if (saved) {
+    if (saved && !reviewing) {
       const answers = saved.read().answers || {};
       items.forEach((item, i) => {
         const k = answers[itemKey(item)];
@@ -690,15 +736,28 @@
       });
     }
     function save() {
+      announce(root, { mode: "quiz", answered: answered(), right: score(), total: items.length, review: !!reviewing });
       if (!saved) return;
-      const before = saved.read().answers || {};
+      const state = saved.read();
+      const before = state.answers || {};
       const answers = {};
       Object.keys(before).forEach((key) => { answers[key] = before[key]; });
       items.forEach((item, i) => {
         if (chosen[i] === null) delete answers[itemKey(item)];
         else answers[itemKey(item)] = chosen[i];
       });
-      saved.write({ answers: answers, answered: answered(), right: score(), total: items.length });
+      if (reviewing) {
+        // A review answers a few questions again: the chapter's totals are recounted from all answers.
+        let right = 0;
+        let count = 0;
+        (data.all || items).forEach((item) => {
+          const k = answers[itemKey(item)];
+          if (k === undefined) return;
+          count += 1;
+          if (k === item.answer) right += 1;
+        });
+        saved.write({ answers: answers, answered: count, right: right, total: state.total || items.length });
+      } else saved.write({ answers: answers, answered: answered(), right: score(), total: items.length });
     }
 
     function score() {
@@ -787,6 +846,16 @@
           });
           box.appendChild(list);
         }
+      }
+      const missedItems = answered() === items.length ? items.filter((item, i) => chosen[i] !== item.answer) : [];
+      if (missedItems.length) {
+        const review = node("button", "site-viewer-restart site-viewer-review", t.missed + " (" + missedItems.length + ")");
+        review.type = "button";
+        review.addEventListener("click", () => {
+          mountQuiz(root, Object.assign({}, data, { items: missedItems, all: data.all || items }), base, single, t, true);
+          root.focus({ preventScroll: true });
+        });
+        box.appendChild(review);
       }
       const restart = node("button", "site-viewer-restart", t.again2);
       restart.type = "button";

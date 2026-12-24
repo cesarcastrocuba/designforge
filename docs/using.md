@@ -240,11 +240,19 @@ an iframe never loads a page into its frame. In full screen, an *Exit full scree
 the top corner beside `Esc` and the bar's button.
 
 A `cards` or `quiz` manifest may name a `store` (letters, digits, `.`, `_`, `/` and `-`), such as
-`handbook-x/ch06/quiz` (`DF-DEC-015`, proposed). The viewer then keeps the reader's progress in the browser's
+`handbook-x/ch06/quiz` (`DF-DEC-015`). The viewer then keeps the reader's progress in the browser's
 `localStorage`, under `designforge.viewer:` and that name: the cards marked *I know it* and each
 quiz answer, keyed by the card's front or the question's text, so a reload or a new edition keeps
 what still applies. The quiz's *Start again* and the cards' *Reset progress* button forget it.
 Nothing is sent anywhere. Use one name per document and mode.
+
+With a `store`, the cards also follow spaced repetition (`DF-DEC-016`): *I know it* moves a card up
+one box and *Show it again later* sends it back to the first, and a card comes back after 0, 1, 3, 7,
+16 or 35 days by its box. Cards due today come first, and the bar counts them. A quiz answered to the
+end offers *Review the ones I missed*, a quiz of the questions answered wrong; its answers replace the
+earlier ones, and the totals are recounted. Each change dispatches a `designforge-viewer:progress`
+event (bubbling, with `mode`, counts and `total` in `detail`), so a page can show progress beside the
+viewer.
 
 Without scripts, cards and questions show as a plain list with their answers, and the related links
 as lists under their group titles.

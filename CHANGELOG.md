@@ -5,6 +5,25 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
+### Added
+
+- Viewer spaced repetition and a review of the misses (`DF-DEC-016`): with a `store`, cards move
+  between Leitner boxes (0, 1, 3, 7, 16 and 35 days) and the ones due today come first; a finished
+  quiz offers *Review the ones I missed*. The viewer dispatches `designforge-viewer:progress` on every
+  change.
+- `apply_book_site(..., practice=(...))`: sidebar sections named there hold study pages, not
+  reading. They show their number of pages, carry no read dots and stay out of the reading
+  progress (`DF-DEC-016`); `reading-nav.js` skips their links (`handbook-nav-practice`).
+
+### Fixed
+
+- A quiz mounted again (its review) replaces its key handler instead of adding a second one.
+- A link to a section of a page with viewers (`study/ch01.html#quiz`) scrolls to it again: a viewer
+  no longer replaces such an anchor with its own position (`#step-1`) when it loads, only once the
+  reader uses a viewer.
+
 ## [0.18.0] - 2026-12-23
 
 ### Added
