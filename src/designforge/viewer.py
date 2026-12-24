@@ -86,8 +86,9 @@ def viewer_js() -> str:
     return asset_text("viewer/viewer.js")
 
 
-def icon(name: str) -> str:
-    """One of the viewer's icons as inline SVG (1 em, ``currentColor``, hidden from assistive tech).
+def icon(name: str, size: int = 20) -> str:
+    """One of the viewer's icons as inline SVG (``size`` pixels as in its bar, ``currentColor``, hidden
+    from assistive tech).
 
     The path data lives once, in the viewer's script, so a page that draws its own control bar
     next to a viewer (a mind map, say) shows the same glyphs.
@@ -96,8 +97,8 @@ def icon(name: str) -> str:
     match = re.search(r'^\s*"' + re.escape(name) + r'": (".*?"),?$', viewer_js(), re.M)
     if not match:
         raise KeyError(f"unknown viewer icon {name!r}")
-    return ('<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" '
-            'focusable="false">' + json.loads(match.group(1)) + "</svg>")
+    return (f'<svg aria-hidden="true" focusable="false" width="{size}" height="{size}" viewBox="0 0 16 16" '
+            'fill="currentColor">' + json.loads(match.group(1)) + "</svg>")
 
 
 def _json_for_script(manifest: dict[str, Any]) -> str:

@@ -271,6 +271,6 @@ def test_tour_mode_walks_through_steps() -> None:
 def test_icons_come_from_the_viewer_script() -> None:
     for name in ("zoomIn", "zoomOut", "fit", "branches", "search", "full", "exit", "csv", "svg", "md", "txt"):
         svg = viewer.icon(name)
-        assert svg.startswith('<svg viewBox="0 0 16 16"') and "<path" in svg and 'aria-hidden="true"' in svg
+        assert 'width="20" height="20" viewBox="0 0 16 16"' in svg and "<path" in svg and 'aria-hidden="true"' in svg
     with pytest.raises(KeyError):
         viewer.icon("nope")
