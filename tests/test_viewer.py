@@ -266,3 +266,11 @@ def test_tour_mode_walks_through_steps() -> None:
     js = viewer.viewer_js()
     assert "mountTour" in js and "site-viewer-steps" in js and '"Recorrido guiado"' in js
     assert ".site-viewer-step.is-seen" in viewer.viewer_css()
+
+
+def test_icons_come_from_the_viewer_script() -> None:
+    for name in ("zoomIn", "zoomOut", "fit", "branches", "search", "full", "exit", "csv", "svg", "md", "txt"):
+        svg = viewer.icon(name)
+        assert 'width="20" height="20" viewBox="0 0 16 16"' in svg and "<path" in svg and 'aria-hidden="true"' in svg
+    with pytest.raises(KeyError):
+        viewer.icon("nope")
