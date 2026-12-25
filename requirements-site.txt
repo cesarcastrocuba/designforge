@@ -1,4 +1,4 @@
 # Builds the documentation site (.github/workflows/pages.yml): CoreForge's site template
 # (coreforge.quartosite, projectsite and sitebuild).
 # Pinned to a released CoreForge commit.
-coreforge[site] @ git+https://github.com/cesarcastrocuba/coreforge@fada6cd1b808cfe817b47dd1435ab69821d89518 # v0.25.1
+coreforge[site] @ git+https://github.com/cesarcastrocuba/coreforge@8d8420804419ab9f254071bcb0aebefc74145d6c # v0.25.2
