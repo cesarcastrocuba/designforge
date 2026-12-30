@@ -146,7 +146,7 @@ def test_apply_chrome_writes_every_page(tmp_path):
 def test_figure_block_has_tabs_copy_and_full_screen() -> None:
     html = quartosite.figure_block('<img src="a.svg" alt="A">', "type: steps\nsteps: []\n")
     assert 'data-view="drawing"' in html
-    assert html.count("data-site-view=") == 3
+    assert html.count("data-site-view=") == 2 and "Side by side" not in html
     assert 'aria-selected="true">Diagram<' in html
     assert "data-site-copy>Copy YAML<" in html
     assert "data-site-full" in html and "site-diagram" in html
@@ -162,6 +162,13 @@ def test_figure_block_takes_a_site_variant_class() -> None:
 def test_the_roadmap_bar_and_done_table_are_styled() -> None:
     css = asset_text("site/components.css")
     assert ".site-bar span" in css and "table.site-done th:last-child" in css
+
+
+def test_a_table_thumbnail_opens_the_viewer() -> None:
+    html = quartosite.viewer_thumb(href="a.html", title="Steps", drawing="<img>", source="type: steps")
+    assert html.startswith('<a class="site-viewer-thumb site-diagram" href="a.html" data-title="Steps"')
+    assert "<template>type: steps</template>" in html
+    assert ".site-viewer-thumb" in asset_text("site/figure.js")
 
 
 def test_figure_block_rejects_an_unknown_view() -> None:

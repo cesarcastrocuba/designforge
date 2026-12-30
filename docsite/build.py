@@ -493,8 +493,8 @@ def cards_page() -> str:
         + "\n\n## Feature cards {#features}\n\n`feature_cards`: a band of short claims with an icon.\n\n"
         + sb.html_block(band)
         + "\n\n## Drawing with its source {#figure}\n\n`figure_block`: a drawing and the source that "
-        "draws it, in tabs (*Diagram*, *YAML*, *Side by side*), with *Copy* and a full-screen button at the "
-        "drawing's bottom right (`DF-DEC-017`).\n\n"
+        "draws it, in tabs (*Diagram*, *YAML*), with *Copy* and a full-screen button at the drawing's bottom "
+        "right, where full screen shows both side by side (`DF-DEC-017`).\n\n"
         + sb.html_block(figure_block(_SAMPLE_DRAWING, _SAMPLE_SOURCE))
         + "\n\n## Gallery {#gallery}\n\n`gallery_card` and `gallery`: a click opens the drawing large "
         "beside its source, with previous and next.\n\n"

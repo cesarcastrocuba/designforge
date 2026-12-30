@@ -204,8 +204,6 @@ details.site-qa { display: block; }
 .site-figure-bar button:focus-visible, .site-figure-full:focus-visible, .site-gallery-card:focus-visible, .site-viewer-bar :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .site-figure-pane { display: grid; }
 .site-figure[data-view="drawing"] .site-figure-code, .site-figure[data-view="source"] .site-figure-drawing { display: none; }
-.site-figure[data-view="both"] .site-figure-pane { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.site-figure[data-view="both"] .site-figure-code { border-left: 1px solid var(--border); }
 .site-figure-drawing { position: relative; margin: 0; padding: 1rem 1rem 3.2rem; display: flex; align-items: center; justify-content: center; min-height: 10rem; overflow-x: auto; }
 .site-figure-drawing img, .site-figure-drawing svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .site-figure-code { margin: 0; padding: .9rem 1rem; max-height: 32rem; overflow: auto; font-family: var(--font-mono); font-size: .8rem; line-height: 1.55; background: transparent; border: 0; border-radius: 0; }
@@ -220,8 +218,7 @@ details.site-qa { display: block; }
 .site-figure:fullscreen .site-figure-drawing img { max-height: calc(100vh - 7rem); width: auto; }
 .site-figure:fullscreen [data-site-view] { display: none; }
 @media (max-width: 760px) {
-  .site-figure[data-view="both"] .site-figure-pane, .site-figure:fullscreen .site-figure-pane { grid-template-columns: 1fr; }
-  .site-figure-bar [data-site-view="both"] { display: none; }
+  .site-figure:fullscreen .site-figure-pane { grid-template-columns: 1fr; }
 }
 .site-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
 #quarto-document-content .site-gallery-card, .site-gallery-card { display: flex; flex-direction: column; gap: .4rem; padding: .7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: inherit; text-decoration: none; position: relative; }
@@ -289,3 +286,5 @@ table.site-done th:last-child { width: 32%; } table.site-done td:last-child { co
 .site-dot { width: .75rem; height: .75rem; border-radius: 50%; flex: none; background: var(--muted); }
 .site-dot-ok { background: #2F7D4A; } .site-dot-fail { background: #B42318; } .site-dot-other { background: #9A5B1E; }
 .site-release-list summary { cursor: pointer; }
+.site-viewer-thumb { display: inline-block; cursor: zoom-in; border-radius: 8px; }
+.site-viewer-thumb:hover, .site-viewer-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
