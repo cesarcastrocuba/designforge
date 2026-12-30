@@ -154,6 +154,16 @@ def test_figure_block_has_tabs_copy_and_full_screen() -> None:
     assert "\n" not in html and "type: steps&#10;steps: []" in html
 
 
+def test_figure_block_takes_a_site_variant_class() -> None:
+    html = quartosite.figure_block("<img>", "a: 1", classes="fp-narrow")
+    assert html.startswith('<div class="site-figure fp-narrow" data-view="drawing">')
+
+
+def test_the_roadmap_bar_and_done_table_are_styled() -> None:
+    css = asset_text("site/components.css")
+    assert ".site-bar span" in css and "table.site-done th:last-child" in css
+
+
 def test_figure_block_rejects_an_unknown_view() -> None:
     import pytest
 
