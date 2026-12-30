@@ -5,6 +5,25 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-30
+
+### Added
+
+- A drawing with its source (`DF-DEC-017`): `quartosite.figure_block(drawing, source)` draws tabs
+  *Diagram*, *YAML* and *Side by side* (the drawing first), a *Copy* button and a full-screen button
+  at the drawing's bottom right; full screen shows the drawing beside its source.
+- A gallery with a viewer: `quartosite.gallery` of `gallery_card`s. A click opens the drawing large
+  beside its source, with *Copy*, its page, and previous and next (arrow keys too).
+- `site/figure.js`, loaded by every template site as the `site-figure` script; it also runs the
+  filter chips of the Project pages (`data-site-filter` in a `data-site-filter-scope`).
+- Parts of the generated Project pages in `components.css`: filter chips, decision rows that open,
+  the roadmap board and its done table, and workflow health lights.
+
+### Fixed
+
+- A closed FAQ card (`site-qa`) kept an empty band under its question: the card's flex gap. It is a
+  block now, on every site that folds questions (the platform's FAQ too).
+
 ## [0.20.0] - 2026-12-24
 
 ### Added

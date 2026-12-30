@@ -413,7 +413,17 @@ def site_chrome_page() -> str:
 
 
 def cards_page() -> str:
-    from designforge.quartosite import Door, cover_hue, doors, feature_cards, shelf, shelf_card
+    from designforge.quartosite import (
+        Door,
+        cover_hue,
+        doors,
+        feature_cards,
+        figure_block,
+        gallery,
+        gallery_card,
+        shelf,
+        shelf_card,
+    )
 
     cards = shelf(
         shelf_card(
@@ -474,7 +484,7 @@ def cards_page() -> str:
     )
     return generated_page(
         "Cards and shelves",
-        "The Library card, doors and feature cards of the template, drawn with this release.",
+        "The Library card, doors, feature cards, drawings with their source and galleries of the template, drawn with this release.",
         "## Shelf cards {#shelf}\n\n`shelf_card` and `shelf`: the Library card, used for books, packs, guides "
         "and pages. A small cover on the left, chips, a title, one line and a link.\n\n"
         + sb.html_block(cards)
@@ -482,9 +492,30 @@ def cards_page() -> str:
         + sb.html_block(door_html)
         + "\n\n## Feature cards {#features}\n\n`feature_cards`: a band of short claims with an icon.\n\n"
         + sb.html_block(band)
+        + "\n\n## Drawing with its source {#figure}\n\n`figure_block`: a drawing and the source that "
+        "draws it, in tabs (*Diagram*, *YAML*, *Side by side*), with *Copy* and a full-screen button at the "
+        "drawing's bottom right (`DF-DEC-017`).\n\n"
+        + sb.html_block(figure_block(_SAMPLE_DRAWING, _SAMPLE_SOURCE))
+        + "\n\n## Gallery {#gallery}\n\n`gallery_card` and `gallery`: a click opens the drawing large "
+        "beside its source, with previous and next.\n\n"
+        + sb.html_block(gallery(
+            gallery_card(href="#gallery", title=title, chip=chip, drawing=_SAMPLE_DRAWING, source=_SAMPLE_SOURCE)
+            for title, chip in [("Three steps", "steps"), ("The same, again", "steps")]))
         + "\n",
         "src/designforge/quartosite.py",
     )
+
+
+_SAMPLE_SOURCE = "type: steps\ntitle: Theme a site\nsteps:\n  - Stage the theme\n  - Write the pages\n  - Apply the chrome\n"
+_SAMPLE_DRAWING = (
+    '<svg viewBox="0 0 420 90" role="img" aria-label="Three steps: stage the theme, write the pages, apply the chrome" '
+    'font-family="Inter, sans-serif" font-size="13">'
+    + "".join(
+        f'<rect x="{10 + i * 140}" y="20" width="120" height="50" rx="10" fill="#1F6F5C"/>'
+        f'<text x="{70 + i * 140}" y="50" fill="#FFFDF8" text-anchor="middle">{label}</text>'
+        for i, label in enumerate(["Stage the theme", "Write the pages", "Apply the chrome"]))
+    + "</svg>"
+)
 
 
 def _releases() -> list[tuple[str, str]]:

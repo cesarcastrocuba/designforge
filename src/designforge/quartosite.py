@@ -41,6 +41,7 @@ SCRIPTS = (
     "handbook-theme-transition",
     "handbook-page-transition",
     "handbook-reading-nav",
+    "site-figure",
 )
 """The reading scripts of a template site."""
 
@@ -507,3 +508,58 @@ def apply_chrome(site: Path, **options: Any) -> int:
             path.write_text(updated, encoding="utf-8")
             changed += 1
     return changed
+
+
+# --------------------------------------------------------------------------- drawings with their source
+
+
+FULL_ICON = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 1h4a.5.5 0 0 1 0 1H2.7'
+             'l3.65 3.65a.5.5 0 0 1-.7.7L2 2.7v2.8a.5.5 0 0 1-1 0v-4a.5.5 0 0 1 .5-.5zm9 0h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 '
+             '1-1 0V2.7l-3.65 3.65a.5.5 0 0 1-.7-.7L13.3 2h-2.8a.5.5 0 0 1 0-1zM1.5 10a.5.5 0 0 1 .5.5v2.8l3.65-3.65a.5.5 '
+             '0 0 1 .7.7L2.7 14h2.8a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5zm13 0a.5.5 0 0 1 .5.5v4a.5.5 0 '
+             '0 1-.5.5h-4a.5.5 0 0 1 0-1h2.8l-3.65-3.65a.5.5 0 0 1 .7-.7L14 13.3v-2.8a.5.5 0 0 1 .5-.5z"/></svg>')
+"""Bootstrap's ``arrows-fullscreen`` icon, for the full-screen button."""
+
+
+def figure_block(drawing: str, source: str, *, source_label: str = "YAML", drawing_label: str = "Diagram",
+                 view: str = "drawing", diagram: bool = True) -> str:
+    """A drawing with the source that draws it (``DF-DEC-017``): tabs for the drawing, the source
+    and both side by side (``view`` opens one of ``drawing``, ``source``, ``both``), a Copy button
+    and a full-screen button at the drawing's bottom right; full screen shows both. ``drawing`` is
+    an ``<img>`` or ``<svg>``; ``diagram`` turns its lines light in the dark scheme."""
+    if view not in {"drawing", "source", "both"}:
+        raise ValueError(f"unknown view {view!r}")
+    tabs = "".join(
+        f'<button type="button" role="tab" data-site-view="{name}" aria-selected="{str(name == view).lower()}">'
+        f"{text(label)}</button>"
+        for name, label in (("drawing", drawing_label), ("source", source_label), ("both", "Side by side"))
+    )
+    return (
+        f'<div class="site-figure" data-view="{view}">'
+        f'<div class="site-figure-bar" role="tablist" aria-label="{text(drawing_label)} and {text(source_label)}">{tabs}'
+        f'<span class="site-figure-gap"></span><button type="button" data-site-copy>Copy {text(source_label)}</button></div>'
+        f'<div class="site-figure-pane"><figure class="site-figure-drawing{" site-diagram" if diagram else ""}">'
+        f"{drawing.strip()}"
+        f'<button type="button" class="site-figure-full" data-site-full aria-label="Full screen" title="Full screen">'
+        f"{FULL_ICON}</button></figure>"
+        f'<pre class="site-figure-code"><code>{text(source)}</code></pre></div></div>'
+    )
+
+
+def gallery_card(*, href: str, title: str, chip: str, drawing: str, source: str, diagram: bool = True) -> str:
+    """One card of a :func:`gallery`: a drawing, its title and a chip. A click opens the gallery
+    viewer (the drawing large beside its source, Copy, its page, previous and next); with a
+    modifier key, or without script, the link opens ``href``."""
+    return (
+        f'<a class="site-gallery-card{" site-diagram" if diagram else ""}" href="{text(href)}" '
+        f'data-title="{text(title)}" data-href="{text(href)}">'
+        f'<span class="site-gallery-thumb">{drawing.strip()}</span>'
+        f'<span class="site-gallery-title">{text(title)}</span><code>{text(chip)}</code>'
+        f'<span class="site-gallery-hint" aria-hidden="true">Enlarge</span>'
+        f"<template>{text(source)}</template></a>"
+    )
+
+
+def gallery(cards: Iterable[str]) -> str:
+    """The grid of :func:`gallery_card` cards."""
+    return f'<div class="site-gallery">{"".join(cards)}</div>'
