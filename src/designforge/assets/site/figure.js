@@ -1,6 +1,7 @@
 /* Drawings with their source (DF-DEC-017): a figure's tabs (drawing, source, side by side), the
-   Copy button, full screen (Escape closes it, and shows the drawing beside its source), and the
-   gallery viewer, which opens a gallery card large with its source and steps through the cards. */
+   Copy button, full screen (Escape closes it, and shows the drawing beside its source), the
+   gallery viewer, which opens a gallery card large with its source and steps through the cards,
+   and the filter chips of the Project pages. */
 (() => {
   'use strict';
   const copy = (button, value) => {
@@ -32,6 +33,16 @@
       const code = button.closest('.site-figure, .site-viewer-dialog').querySelector('.site-figure-code code');
       if (code) copy(button, code.textContent);
     }
+  });
+  /* Filter chips (the Project pages' decisions): a chip shows the rows of its scope that carry its
+     value; the chip with an empty value shows them all. */
+  document.addEventListener('click', (event) => {
+    const chip = event.target.closest('[data-site-filter]');
+    const scope = chip && chip.closest('[data-site-filter-scope]');
+    if (!scope) return;
+    const value = chip.dataset.siteFilter;
+    scope.querySelectorAll('[data-site-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === chip)));
+    scope.querySelectorAll('[data-filter-value]').forEach((row) => { row.hidden = Boolean(value) && row.dataset.filterValue !== value; });
   });
   document.addEventListener('fullscreenchange', () => {
     document.querySelectorAll('[data-site-full]').forEach((b) => {

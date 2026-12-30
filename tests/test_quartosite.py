@@ -171,4 +171,4 @@ def test_gallery_card_opens_the_viewer_and_keeps_its_link() -> None:
 def test_template_sites_load_the_figure_script() -> None:
     assert "site-figure" in quartosite.SCRIPTS
     script = quarto.SCRIPTS["site-figure"]()
-    assert "requestFullscreen" in script and "site-viewer-dialog" in script
+    assert "requestFullscreen" in script and "site-viewer-dialog" in script and "data-site-filter" in script

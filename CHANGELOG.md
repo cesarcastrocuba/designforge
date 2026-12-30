@@ -14,7 +14,8 @@ use semantic versioning.
   at the drawing's bottom right; full screen shows the drawing beside its source.
 - A gallery with a viewer: `quartosite.gallery` of `gallery_card`s. A click opens the drawing large
   beside its source, with *Copy*, its page, and previous and next (arrow keys too).
-- `site/figure.js`, loaded by every template site as the `site-figure` script.
+- `site/figure.js`, loaded by every template site as the `site-figure` script; it also runs the
+  filter chips of the Project pages (`data-site-filter` in a `data-site-filter-scope`).
 - Parts of the generated Project pages in `components.css`: filter chips, decision rows that open,
   the roadmap board and its done table, and workflow health lights.
 
