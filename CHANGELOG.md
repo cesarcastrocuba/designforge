@@ -5,6 +5,19 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-30
+
+### Added
+
+- `quartosite.viewer_thumb`: a table's small drawing opens the gallery viewer (the drawing large
+  beside its source, *Copy*, its page, previous and next), like a gallery card (`DF-DEC-017`).
+
+### Removed
+
+- The *Side by side* tab of `figure_block` (Owner review, 2026-12-30): in a page column the drawing
+  came out too small. The tabs are *Diagram* and *YAML*; full screen still shows both side by side.
+  `view="both"` is no longer accepted.
+
 ## [0.22.0] - 2026-12-30
 
 ### Added

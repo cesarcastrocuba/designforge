@@ -1,6 +1,7 @@
-/* Drawings with their source (DF-DEC-017): a figure's tabs (drawing, source, side by side), the
+/* Drawings with their source (DF-DEC-017): a figure's tabs (drawing, source), the
    Copy button, full screen (Escape closes it, and shows the drawing beside its source), the
-   gallery viewer, which opens a gallery card large with its source and steps through the cards,
+   gallery viewer, which opens a gallery card or a table's thumbnail large with its source and steps
+   through the page's cards and thumbnails,
    and the filter chips of the Project pages. */
 (() => {
   'use strict';
@@ -53,7 +54,7 @@
   });
 
   /* The gallery viewer: one dialog per page, filled from the card that opens it. */
-  const cards = Array.from(document.querySelectorAll('.site-gallery-card'));
+  const cards = Array.from(document.querySelectorAll('.site-gallery-card, .site-viewer-thumb'));
   if (!cards.length) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'site-viewer-dialog';

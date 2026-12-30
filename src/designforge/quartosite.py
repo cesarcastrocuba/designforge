@@ -523,17 +523,17 @@ FULL_ICON = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><p
 
 def figure_block(drawing: str, source: str, *, source_label: str = "YAML", drawing_label: str = "Diagram",
                  view: str = "drawing", diagram: bool = True, classes: str = "") -> str:
-    """A drawing with the source that draws it (``DF-DEC-017``): tabs for the drawing, the source
-    and both side by side (``view`` opens one of ``drawing``, ``source``, ``both``), a Copy button
-    and a full-screen button at the drawing's bottom right; full screen shows both. ``drawing`` is
-    an ``<img>`` or ``<svg>``; ``diagram`` turns its lines light in the dark scheme; ``classes`` are
-    added to the outer block (a site's own variant, such as a narrow drawing)."""
-    if view not in {"drawing", "source", "both"}:
+    """A drawing with the source that draws it (``DF-DEC-017``): tabs for the drawing and the source
+    (``view`` opens ``drawing`` or ``source``), a Copy button and a full-screen button at the
+    drawing's bottom right; full screen shows both side by side, where there is room for them.
+    ``drawing`` is an ``<img>`` or ``<svg>``; ``diagram`` turns its lines light in the dark scheme;
+    ``classes`` are added to the outer block (a site's own variant, such as a narrow drawing)."""
+    if view not in {"drawing", "source"}:
         raise ValueError(f"unknown view {view!r}")
     tabs = "".join(
         f'<button type="button" role="tab" data-site-view="{name}" aria-selected="{str(name == view).lower()}">'
         f"{text(label)}</button>"
-        for name, label in (("drawing", drawing_label), ("source", source_label), ("both", "Side by side"))
+        for name, label in (("drawing", drawing_label), ("source", source_label))
     )
     return (
         f'<div class="{" ".join(["site-figure", *classes.split()])}" data-view="{view}">'
@@ -544,6 +544,17 @@ def figure_block(drawing: str, source: str, *, source_label: str = "YAML", drawi
         f'<button type="button" class="site-figure-full" data-site-full aria-label="Full screen" title="Full screen">'
         f"{FULL_ICON}</button></figure>"
         f'<pre class="site-figure-code"><code>{text(source)}</code></pre></div></div>'
+    )
+
+
+def viewer_thumb(*, href: str, title: str, drawing: str, source: str, diagram: bool = True) -> str:
+    """A small drawing (a table's thumbnail) that opens the gallery viewer like a :func:`gallery_card`:
+    the drawing large beside its source, Copy, its page, previous and next through the page's other
+    thumbnails and cards. With a modifier key, or without script, the link opens ``href``."""
+    return (
+        f'<a class="site-viewer-thumb{" site-diagram" if diagram else ""}" href="{text(href)}" '
+        f'data-title="{text(title)}" data-href="{text(href)}" aria-label="Enlarge {text(title)}">'
+        f"{drawing.strip()}<template>{text(source)}</template></a>"
     )
 
 
