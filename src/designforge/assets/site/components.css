@@ -247,7 +247,7 @@ details.site-qa { display: block; }
 .site-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: .3rem .8rem; font: inherit; font-size: .85rem; cursor: pointer; min-height: 36px; }
 .site-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #FFFDF8; }
 .site-dec-table { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 0 0 2rem; }
-.site-dec-head, .site-dec-row summary { display: grid; grid-template-columns: 8rem 6.5rem 6rem minmax(0, 1fr); gap: .6rem; padding: .6rem .9rem; align-items: baseline; }
+.site-dec-head, .site-dec-row summary { display: grid; grid-template-columns: 8rem 6.5rem 8.5rem minmax(0, 1fr); gap: .6rem; padding: .6rem .9rem; align-items: baseline; }
 .site-dec-head { background: var(--accent); color: #FFFDF8; font-weight: 600; font-size: .85rem; }
 .site-dec-row { border-top: 1px solid var(--border); }
 .site-dec-row summary { cursor: pointer; list-style: none; font-size: .9rem; }
@@ -277,6 +277,11 @@ table.site-done td { border-top: 1px solid var(--border); padding: .5rem .7rem; 
 table.site-done th:first-child { width: 7.5rem; }
 table.site-done td:first-child { white-space: nowrap; color: var(--muted); font-family: var(--font-mono); }
 table.site-done summary { cursor: pointer; }
+table.site-done th:last-child { width: 32%; } table.site-done td:last-child { color: var(--muted); }
+.site-bar { height: 8px; border-radius: 99px; background: rgba(var(--accent-rgb), .12); overflow: hidden; flex: none; }
+.site-bar span { display: block; height: 100%; background: #9A5B1E; border-radius: 99px; }
+#quarto-document-content .site-task p.site-bar-text { margin: 0; font-size: .82rem; }
+.site-board-wrap { margin: 1rem 0; }
 .site-more { margin-top: .6rem; } .site-more > summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
 .site-health { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .6rem; }
 .site-health li { display: flex; gap: .6rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; font-size: .9rem; }

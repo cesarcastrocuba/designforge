@@ -5,6 +5,19 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-30
+
+### Added
+
+- The roadmap progress bar of an open row (`.site-bar`, `.site-bar-text`) and the width of the done
+  table's last column, so the Forge Platform site draws its Roadmap with the shared parts instead of
+  its own copy (`DF-DEC-017`).
+- `quartosite.figure_block(..., classes=...)`: a site's own variant of a figure (a narrow drawing).
+
+### Changed
+
+- The third column of the decision rows is wider (8.5 rem), so it holds a topic as well as a status.
+
 ## [0.21.0] - 2026-12-30
 
 ### Added

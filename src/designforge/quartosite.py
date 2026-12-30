@@ -522,11 +522,12 @@ FULL_ICON = ('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><p
 
 
 def figure_block(drawing: str, source: str, *, source_label: str = "YAML", drawing_label: str = "Diagram",
-                 view: str = "drawing", diagram: bool = True) -> str:
+                 view: str = "drawing", diagram: bool = True, classes: str = "") -> str:
     """A drawing with the source that draws it (``DF-DEC-017``): tabs for the drawing, the source
     and both side by side (``view`` opens one of ``drawing``, ``source``, ``both``), a Copy button
     and a full-screen button at the drawing's bottom right; full screen shows both. ``drawing`` is
-    an ``<img>`` or ``<svg>``; ``diagram`` turns its lines light in the dark scheme."""
+    an ``<img>`` or ``<svg>``; ``diagram`` turns its lines light in the dark scheme; ``classes`` are
+    added to the outer block (a site's own variant, such as a narrow drawing)."""
     if view not in {"drawing", "source", "both"}:
         raise ValueError(f"unknown view {view!r}")
     tabs = "".join(
@@ -535,7 +536,7 @@ def figure_block(drawing: str, source: str, *, source_label: str = "YAML", drawi
         for name, label in (("drawing", drawing_label), ("source", source_label), ("both", "Side by side"))
     )
     return (
-        f'<div class="site-figure" data-view="{view}">'
+        f'<div class="{" ".join(["site-figure", *classes.split()])}" data-view="{view}">'
         f'<div class="site-figure-bar" role="tablist" aria-label="{text(drawing_label)} and {text(source_label)}">{tabs}'
         f'<span class="site-figure-gap"></span><button type="button" data-site-copy>Copy {text(source_label)}</button></div>'
         f'<div class="site-figure-pane"><figure class="site-figure-drawing{" site-diagram" if diagram else ""}">'
