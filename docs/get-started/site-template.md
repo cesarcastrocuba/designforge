@@ -31,6 +31,8 @@ scripts (table scrollers, search palette, theme and page transitions, reading na
 | Home hero with covers | `site_hero`, `Cover`, `hero_covers` | a home |
 | Doors | `doors`, `Door` | a home's main paths |
 | Feature cards | `feature_cards` | a home's band |
+| Drawing with its source | `figure_block` | a diagram and its YAML in tabs, *Copy*, full screen (`DF-DEC-017`) |
+| Gallery | `gallery_card`, `gallery` | drawings that open large beside their source |
 | Front matter | `front_matter` | any generated page |
 | Metadata line | `page_meta` | under a docs page's title: updated date, reading time, *Copy page*, *View as Markdown* |
 | Edit links | `page_tools` | at the end: *Edit this page*, *View source*, *Report an issue* |

@@ -125,7 +125,8 @@ html = quartosite.theme_format("_theme", layer_name="forge.css")   # format.html
 ```
 
 Pages use the template's parts: `shelf_card` and `shelf` (the Library card), `site_hero`,
-`doors`, `feature_cards`, `front_matter` (a home), `page_meta` (updated date, reading time, *Copy
+`doors`, `feature_cards`, `figure_block` (a drawing with its source in tabs, *Copy* and full screen),
+`gallery_card` and `gallery` (drawings that open in a viewer), `front_matter` (a home), `page_meta` (updated date, reading time, *Copy
 page*, *View as Markdown*) and `page_tools` (*Edit this page*, *View source*, *Report an issue*).
 After `quarto render`, `quartosite.apply_chrome(site)` writes the chrome: the book chrome on pages
 with a sidebar, the portal chrome on a home, and a phone drawer that repeats the top bar in its

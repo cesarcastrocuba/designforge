@@ -50,6 +50,7 @@ SCRIPTS: dict[str, Callable[[], str]] = {
     "handbook-theme-transition": design.theme_transition_js,
     "handbook-page-transition": design.page_transition_js,
     "handbook-reading-nav": lambda: asset_text("html/reading-nav.js"),
+    "site-figure": lambda: asset_text("site/figure.js"),
 }
 """Reading scripts by the ``id`` of the ``<script>`` element that carries them."""
 

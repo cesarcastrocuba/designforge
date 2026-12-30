@@ -141,3 +141,34 @@ def test_apply_chrome_writes_every_page(tmp_path):
     assert quartosite.apply_chrome(tmp_path) == 2
     assert (tmp_path / "search-index.js").is_file()
     assert quartosite.apply_chrome(tmp_path) == 0
+
+
+def test_figure_block_has_tabs_copy_and_full_screen() -> None:
+    html = quartosite.figure_block('<img src="a.svg" alt="A">', "type: steps\nsteps: []\n")
+    assert 'data-view="drawing"' in html
+    assert html.count("data-site-view=") == 3
+    assert 'aria-selected="true">Diagram<' in html
+    assert "data-site-copy>Copy YAML<" in html
+    assert "data-site-full" in html and "site-diagram" in html
+    # A newline would end Pandoc's raw block: the source keeps it as an entity.
+    assert "\n" not in html and "type: steps&#10;steps: []" in html
+
+
+def test_figure_block_rejects_an_unknown_view() -> None:
+    import pytest
+
+    with pytest.raises(ValueError):
+        quartosite.figure_block("<img>", "x", view="tabs")
+
+
+def test_gallery_card_opens_the_viewer_and_keeps_its_link() -> None:
+    card = quartosite.gallery_card(href="t.html", title="Steps", chip="steps", drawing="<img>", source="a: <b>")
+    assert card.startswith('<a class="site-gallery-card site-diagram" href="t.html"')
+    assert "<template>a: &lt;b&gt;</template>" in card
+    assert quartosite.gallery([card]).startswith('<div class="site-gallery">')
+
+
+def test_template_sites_load_the_figure_script() -> None:
+    assert "site-figure" in quartosite.SCRIPTS
+    script = quarto.SCRIPTS["site-figure"]()
+    assert "requestFullscreen" in script and "site-viewer-dialog" in script
