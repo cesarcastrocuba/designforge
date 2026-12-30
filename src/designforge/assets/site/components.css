@@ -131,6 +131,8 @@ a.site-card:hover { text-decoration: none; border-color: var(--accent); transfor
 /* Questions: a <details> card per question. */
 .site-qa { margin: .8rem 0; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   box-shadow: var(--card-shadow); }
+/* A block, not the card's flex column: a closed card would keep a gap under its question. */
+details.site-qa { display: block; }
 .site-qa summary { cursor: pointer; list-style: none; padding: 1.1rem 3rem 1.1rem 1.3rem; font-weight: 650; font-size: 1.08rem; position: relative; color: var(--heading); }
 .site-qa summary::-webkit-details-marker { display: none; }
 .site-qa summary::after { content: "+"; position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--accent); }

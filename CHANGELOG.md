@@ -19,6 +19,11 @@ use semantic versioning.
 - Parts of the generated Project pages in `components.css`: filter chips, decision rows that open,
   the roadmap board and its done table, and workflow health lights.
 
+### Fixed
+
+- A closed FAQ card (`site-qa`) kept an empty band under its question: the card's flex gap. It is a
+  block now, on every site that folds questions (the platform's FAQ too).
+
 ## [0.20.0] - 2026-12-24
 
 ### Added
