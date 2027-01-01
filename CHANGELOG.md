@@ -5,6 +5,14 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.23.1] - 2027-01-01
+
+### Fixed
+
+- Typst books: a raster figure printed below its stated size (`handbook-scale-images`) is centred in the
+  text width again. The reflowed scale kept the figure's box at the left margin, so every scaled figure
+  sat to the left (Owner review of the Security Architecture preview, 2027-01-01).
+
 ## [0.23.0] - 2026-12-30
 
 ### Added
