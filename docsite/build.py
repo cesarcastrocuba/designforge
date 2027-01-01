@@ -606,8 +606,9 @@ def poster_manifests() -> list[dict[str, Any]]:
     for version, date in releases:
         if version.endswith(".0"):
             days.setdefault(date, []).append(version)
-    # One month on the axis, so a day is a number on it: the month of the latest release.
-    month = releases[-1][1][:7]
+    # One month on the axis, so a day is a number on it: the month of the latest minor release
+    # (a patch alone in a new month puts nothing on the axis).
+    month = max(days)[:7]
     moments = [(date, versions) for date, versions in days.items() if date.startswith(month)][-8:]
     first = int(moments[0][0][-2:])
     last = int(moments[-1][0][-2:])
