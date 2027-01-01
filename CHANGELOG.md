@@ -5,6 +5,8 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.23.1] - 2027-01-01
+
 ### Fixed
 
 - Typst books: a raster figure printed below its stated size (`handbook-scale-images`) is centred in the
