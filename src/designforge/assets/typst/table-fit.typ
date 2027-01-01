@@ -85,8 +85,10 @@
     [#metadata((event: "scaled", scale: factor, fit: fit, page: here().page())) <handbook-figure-fit>]
     // A relative width resolves against the text width inside the box, not
     // against the region that reflow has already scaled.
-    // The reflowed scale is as wide as the printed figure; centre it in the text width.
-    align(center, scale(factor * 100%, reflow: true, box(width: width, align(center, im))))
+    // The reflowed scale is as wide as the printed figure; centre it in a box as wide as the text.
+    // The box is needed: a figure holds its image in an inline box that shrinks to its content, where
+    // a bare `align` centres nothing.
+    box(width: width, align(center, scale(factor * 100%, reflow: true, box(width: width, align(center, im)))))
   }
   body
 }
