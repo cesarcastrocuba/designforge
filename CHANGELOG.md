@@ -5,6 +5,13 @@ use semantic versioning.
 
 ## [Unreleased]
 
+## [0.23.2] - 2027-01-01
+
+### Fixed
+
+- Typst books: the centring of 0.23.1 had no effect inside a figure, whose image sits in an inline box
+  that shrinks to its content; the scaled figure is now centred in a box as wide as the text.
+
 ## [0.23.1] - 2027-01-01
 
 ### Fixed
