@@ -5,6 +5,14 @@ use semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- A `caution` callout role (amber) in the handbook theme, light, dark and print, optional in the
+  token schema. It is the amber of diagrams' "caution" or "medium" outcomes (DiagramForge's web
+  copies of book figures take it from the tokens). Title contrast on its tint: 5.07:1 light and
+  print, 9.52:1 dark; the accent on the canvas 4.9:1 light, 10.66:1 dark. The packaged
+  `reference.docx` gains its callout style; no existing colour changes.
+
 ## [0.23.2] - 2027-01-01
 
 ### Fixed

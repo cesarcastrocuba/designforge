@@ -32,7 +32,7 @@ class DesignTokenTests(unittest.TestCase):
         self.assertEqual(self.tokens["color"]["canvas"]["print"], "#F6F1E7")
         self.assertEqual(
             set(self.tokens["callout"]),
-            {"note", "tip", "warning", "important", "review"},
+            {"note", "tip", "warning", "important", "caution", "review"},
         )
         for name, values in self.tokens["callout"].items():
             with self.subTest(callout=name):

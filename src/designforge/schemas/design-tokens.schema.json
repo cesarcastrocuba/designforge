@@ -91,6 +91,7 @@
         "tip": { "$ref": "#/$defs/callout_role" },
         "warning": { "$ref": "#/$defs/callout_role" },
         "important": { "$ref": "#/$defs/callout_role" },
+        "caution": { "$ref": "#/$defs/callout_role" },
         "review": { "$ref": "#/$defs/callout_role" }
       }
     },
